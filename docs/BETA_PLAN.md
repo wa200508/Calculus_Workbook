@@ -1,7 +1,10 @@
-# Path to beta.1
+# First beta and reader review
 
-Recorded October 18, 2026. Updated December 29, 2026.
-The next milestone is beta.1. The development edition remains alpha.
+Recorded October 18, 2026. Updated December 30, 2026.
+At the author's request, the reviewed manuscript is the first beta,
+[v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+External reader trials originally planned before beta remain open during the
+beta period. No physical print or mobile device trial is claimed.
 
 ## Baseline and progress
 
@@ -14,7 +17,7 @@ problems, the reference chapters and both reading formats.
 The revised book has 234 pages. Analytical and editorial agent reviews,
 a full pagination survey, grayscale renderings and browser-based checks are
 recorded in the [ledger](BETA_REVIEW.md). Representative external reader
-trials and release preparation remain open.
+trials remain open.
 
 ## 1. Expand the challenging problem collection
 
@@ -93,20 +96,14 @@ Reader/usability checks include:
   and browser trials with the limitations of each check.
 - [ ] Record representative external reader trials, resolve blocking findings
   and document remaining limitations.
-- [ ] Content tests, independent mathematical checks, production site checks,
-  and standalone/embedded PDF layout checks pass for the release revision.
-- [ ] Generated sources match the manuscript; links, citations, and attribution
-  have been checked, and both final PDFs have been visually inspected.
-- [ ] Publication supports beta tags and prerelease metadata. The current PDF
-  workflow accepts only `v*-alpha.*`; its tag filter, release title/notes, and
-  hardcoded alpha labels in site and PDF sources need a consistent beta treatment.
-- [ ] The tagged release publishes the complete book and standalone quick
-  reference, and the deployed site's download links point to the verified edition.
+- [x] Verify the mathematical checks, tracked TeX, PDF layouts and edition
+  labels on the beta candidate.
+- [x] Support beta tags and require each tag to match the manuscript version.
+- [x] Configure the reading site to link to both versioned release PDFs.
 
-Beta is a prerelease for broader use and feedback. The licensing and accuracy
-notice remain applicable. No stable major release is authorized by this plan.
-Choose the beta version when the release criteria are met; keep development
-editions labelled alpha until then.
+For every release, verify the production site build and PDF workflow, download
+both published assets, and check the live links. Keep beta versions marked as
+prereleases. The licensing and accuracy notice remain applicable.
 
 ## Working rhythm and handoff
 

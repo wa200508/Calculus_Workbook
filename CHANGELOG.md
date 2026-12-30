@@ -1,6 +1,12 @@
 # Development log
 
-## Unreleased — December 29, 2026
+## 0.4.0-beta.1 — December 30, 2026
+
+The first beta collects all 92 worked problems and the corrections below.
+The release includes a 234-page workbook and a separate four-page quick
+reference. External reader and print trials remain open.
+
+### December 29, 2026
 
 - Review all 92 problems and the reference chapters. Correct intermediate signs, endpoint arguments, domain qualifications and hints. Add a second-order error bound for ellipsoid surface area.
 - Introduce paired problems and worked examples of path derivatives and symmetric increments. Revise the prose and method explanations across the book.
@@ -8,7 +14,7 @@
 - Restore missing formulas in the online methods table and improve practice navigation, search and narrow-screen reading.
 - Add tests for missing equations, incorrect hint and solution controls, misplaced headings and errors in the printed sequence. Record [the review and its limits](docs/EDITORIAL_REVIEW_2026-12-29.md).
 
-## Unreleased — November 6, 2026
+### November 6, 2026
 
 - Add another 20 complete mixed problems (92 total: 68 main problems and 24 reference exercises), completing the original proposal backlog and adding eight new subjects.
 - Add independent analytical reviews and maintained numerical checks for the second expansion, including matrix square roots, tensor transport, elliptic kernels, Gaussian moments, principal values, and Fresnel asymptotics.
@@ -18,7 +24,7 @@
 - Reject nonfinite values and invalid tolerances in numerical verification, and check reciprocal printed hint links for every chapter. Add a focused regression for the comparison helpers.
 
 
-## Unreleased — November 5, 2026
+### November 5, 2026
 
 - Add 20 fully worked mixed problems, bringing the collection to 48 main problems plus 24 reference exercises, with matrix/tensor, geometric, oscillatory, and singular-integral coverage.
 - Add maintained independent numerical checks and preserve all existing problem IDs.

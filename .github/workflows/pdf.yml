@@ -3,10 +3,10 @@ name: Build the typeset book
 on:
   push:
     branches: [main]
-    tags: ['v*-alpha.*']
-    paths: ['*.md', 'scripts/**', '.github/workflows/pdf.yml']
+    tags: ['v*-alpha.*', 'v*-beta.*']
+    paths: ['*.md', 'package.json', 'scripts/**', '.github/workflows/pdf.yml']
   pull_request:
-    paths: ['*.md', 'scripts/**', '.github/workflows/pdf.yml']
+    paths: ['*.md', 'package.json', 'scripts/**', '.github/workflows/pdf.yml']
   workflow_dispatch:
 
 permissions:
@@ -20,6 +20,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check that the tag matches the manuscript version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Expected v$version, found $GITHUB_REF_NAME"
+            exit 1
+          fi
       - name: Generate the book source
         run: python3 scripts/build_content.py
       - name: Install the TeX toolchain
@@ -39,7 +47,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: pdf
     runs-on: ubuntu-latest
     permissions:
@@ -49,24 +57,43 @@ jobs:
         with:
           name: calculus-workbook-pdf
           path: book
-      - name: Publish the alpha book as a prerelease
+      - name: Publish the workbook and quick reference as a prerelease
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           BOOK_TAG: ${{ github.ref_name }}
         shell: bash
         run: |
-          cat > notes.md <<'EOF'
-          Complete current manuscript in a single compiled PDF. **Alpha development:** the material may contain errors, and mathematical correctness is not guaranteed.
+          case "$BOOK_TAG" in
+            v*-alpha.*) stage=Alpha ;;
+            v*-beta.*) stage=Beta ;;
+            *) exit 1 ;;
+          esac
+          printf '**%s prerelease**\n\n' "$stage" > notes.md
+          if [[ "$BOOK_TAG" == v0.4.0-beta.1 ]]; then
+            cat >> notes.md <<'EOF'
+          This first beta contains 68 mixed problems and 24 shorter reference exercises. Since alpha.7, the workbook has gained 40 problems, revised derivations, clearer domain conditions and improved page breaks. All 92 problems have three hints, a worked solution and a check.
 
-          The four-page calculus quick reference is included in the main book before the problem chapters and is also provided as a separate PDF.
+          External reader trials and physical print testing are still pending. Feedback on the calculations, hints and page layout is welcome.
 
-          Includes the notation standard, worked differentiation and integration chapters, supporting tricks appendix, and notation literature review. Every included practice problem has hints, a complete solution, and a check. Supporting tricks are purple; algebra in the main chapters is dark blue.
-
-          Educational content: CC BY-SA 4.0. Software: MIT. See the repository's licenses and accuracy notice.
           EOF
-          if gh release view "$BOOK_TAG" > /dev/null 2>&1; then
-            gh release upload "$BOOK_TAG" book/calculus_workbook.pdf book/calculus_quick_reference.pdf --clobber
+          fi
+          cat >> notes.md <<'EOF'
+          Download `calculus_workbook.pdf` for the complete book. The four-page reference appears before the problem chapters and is also available separately as `calculus_quick_reference.pdf`.
+
+          Errors may remain. Please include the problem ID and step number when reporting a correction.
+
+          The educational content is licensed under CC BY-SA 4.0. The software uses the MIT license.
+          EOF
+          files=(book/calculus_workbook.pdf book/calculus_quick_reference.pdf)
+          if existing=$(gh release view "$BOOK_TAG" --json assets --jq '.assets[].name'); then
+            # Resume an interrupted upload without replacing published files.
+            for file in "${files[@]}"; do
+              if ! grep -Fxq "${file##*/}" <<< "$existing"; then
+                gh release upload "$BOOK_TAG" "$file"
+              fi
+            done
           else
-            gh release create "$BOOK_TAG" book/calculus_workbook.pdf book/calculus_quick_reference.pdf --verify-tag --prerelease --title "Calculus Workbook $BOOK_TAG — Alpha" --notes-file notes.md
+            gh release create "$BOOK_TAG" "${files[@]}" --verify-tag --prerelease \
+              --title "Calculus Workbook $BOOK_TAG — $stage" --notes-file notes.md
           fi

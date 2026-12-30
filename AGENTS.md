@@ -1,9 +1,8 @@
 # Working on Calculus Workbook
 
-The next development milestone is **beta.1**. The book remains alpha until the
-beta criteria have been met. Future substantive work should advance the content
-expansion, mathematical audit, and reader/usability review recorded in
-[docs/BETA_PLAN.md](docs/BETA_PLAN.md).
+The first beta is **v0.4.0-beta.1**. Preserve the tagged edition. During
+beta, prioritize reader feedback, corrections and the outstanding usability
+checks recorded in [docs/BETA_PLAN.md](docs/BETA_PLAN.md).
 
 Before starting work, read:
 

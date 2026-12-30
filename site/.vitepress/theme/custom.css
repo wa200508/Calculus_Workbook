@@ -10,8 +10,8 @@
   --trick-background: #f6f0fa;
 }
 .dark { --vp-c-brand-1: #aaccef; --vp-c-brand-2: #90b9e2; --trick-color: #dab4f2; --trick-background: #31243c; }
-.alpha-notice { border-left: 3px solid var(--vp-c-brand-1); padding: .65rem 1rem; margin: 0 0 1.5rem; background: var(--vp-c-brand-soft); font-size: .85rem; line-height: 1.6; }
-.alpha-notice strong { color: var(--vp-c-brand-1); }
+.edition-notice { border-left: 3px solid var(--vp-c-brand-1); padding: .65rem 1rem; margin: 0 0 1.5rem; background: var(--vp-c-brand-soft); font-size: .85rem; line-height: 1.6; }
+.edition-notice strong { color: var(--vp-c-brand-1); }
 .vp-doc { font-size: 17px; line-height: 1.85; }
 .vp-doc h1 { font-family: Georgia, serif; font-size: 2.25rem; line-height: 1.2; }
 .vp-doc p, .vp-doc li { line-height: 1.85; }
@@ -77,5 +77,5 @@
   .vp-doc .trick-step, .vp-doc .algebra-step { padding-inline: .65rem; }
   .vp-doc details.solution { border-inline: 0; padding-inline: 0; }
   .vp-doc details.solution summary { margin-inline: .4rem; }
-  .alpha-notice { padding: .35rem .65rem; font-size: .8rem; }
+  .edition-notice { padding: .35rem .65rem; font-size: .8rem; }
 }

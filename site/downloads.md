@@ -4,16 +4,20 @@ import { withBase } from 'vitepress'
 
 # Read offline or adapt the book
 
-The Markdown and LaTeX downloads are generated from the current manuscript used
-for the site. The tagged alpha.7 PDFs preserve an earlier fixed edition; they
-precede the latest corrections and 40 additional worked problems. The repository's
-PDF workflow supplies the current compiled book and reference as build artifacts.
+## First beta edition
 
-- [Read the complete current book on one HTML page](/generated/book)
-- [Download the last tagged book PDF (alpha.7)](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-alpha.7/calculus_workbook.pdf)
-- [Download the last tagged quick-reference PDF (alpha.7)](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-alpha.7/calculus_quick_reference.pdf)
+The workbook includes all 92 problems, hints and worked solutions. The same
+four-page reference is available separately for printing.
+
+<!--@include: ./generated/release.inc-->
+
+- [Read the complete book online](/generated/book)
 - [Read the quick reference online](/generated/quick-reference)
-- [Alpha release notes and files](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-alpha.7)
+
+## Editable files
+
+The following files are generated from the manuscript used for this site.
+
 - <a :href="withBase('/downloads/calculus-workbook.md')" download>Complete Markdown manuscript</a>
 - <a :href="withBase('/downloads/calculus_workbook.tex')" download>Standalone LaTeX source</a>
 - <a :href="withBase('/downloads/NOTATION_STANDARD.md')" download>Notation standard</a>
@@ -45,6 +49,5 @@ actual size, including as two double-sided sheets, or keeping open beside a prob
 You can print any reading page using your browser. The complete
 [book](/generated/book) includes all solutions without disclosure
 controls. The downloadable LaTeX source can be compiled with a TeX distribution.
-The repository's PDF workflow compiles the complete current manuscript. Alpha
-version tags publish a GitHub prerelease with the PDF attached. This includes
-all material written for that edition. Each prerelease preserves a fixed edition for offline reading.
+The two PDF links above
+preserve the tagged edition so you can refer back to the same page numbers.

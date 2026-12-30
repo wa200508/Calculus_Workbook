@@ -419,6 +419,8 @@ def hints_to_tex(problems):
 
 def build():
     version = json.loads((ROOT / 'package.json').read_text())['version']
+    release = f'https://github.com/wa200508/Calculus_Workbook/releases'
+    assets = f'{release}/download/v{version}'
     content = {name: (ROOT / name).read_text() for name in SOURCES}
     problems = collect_problems(content)
     for directory in ("site/generated", "site/problems", "site/public/downloads", "site/public/licenses"):
@@ -426,12 +428,16 @@ def build():
     for obsolete in ('site/generated/curriculum.md', 'site/generated/examples.md',
                      'site/public/downloads/CURRICULUM.md', 'site/public/downloads/PILOT_EXAMPLES.md'):
         (ROOT / obsolete).unlink(missing_ok=True)
+    (ROOT / 'site/generated/release.inc').write_text(
+        f'- [Workbook PDF]({assets}/calculus_workbook.pdf)\n'
+        f'- [Four-page quick reference PDF]({assets}/calculus_quick_reference.pdf)\n'
+        f'- [Release notes and source files for v{version}]({release}/tag/v{version})\n')
     for name, slug in SOURCES.items():
         text = site_links(content[name])
         first, rest = text.split("\n", 1)
         styled = style_algebra(style_quick_reference(rest) if slug == 'quick-reference' else rest)
         if slug == 'quick-reference':
-            styled = f'[Download the last tagged four-page PDF](https://github.com/wa200508/Calculus_Workbook/releases/download/v{version}/calculus_quick_reference.pdf)\n\n' + styled
+            styled = f'[Download the four-page PDF (v{version})]({assets}/calculus_quick_reference.pdf)\n\n' + styled
         if slug == 'tricks':
             styled = '<div class="tricks-appendix">\n\n' + styled + '\n\n</div>\n'
         (ROOT / "site/generated" / f"{slug}.md").write_text(first + "\n\n" + styled)
@@ -470,6 +476,7 @@ def build():
     (ROOT / 'calculus_quick_reference.tex').write_text(sheet)
     shutil.copyfile(ROOT / 'calculus_quick_reference.tex', ROOT / 'site/public/downloads/calculus_quick_reference.tex')
     preamble = (ROOT / "scripts/book-preamble.tex").read_text()
+    preamble = preamble.replace('@VERSION@', version)
     manuscript = preamble.replace("% WORKBOOK_INTRODUCTION", markdown_to_tex(content["INTRODUCTION.md"]))
     for filename, _, title in INTRO_SOURCES:
         manuscript += "\n\\chapter{" + title + "}\n" + (notation_to_tex(content[filename]) if filename == 'NOTATION_STANDARD.md' else methods_to_tex(content[filename])) + "\n"
@@ -484,12 +491,11 @@ def build():
     manuscript += "\n\\chapter{Literature review and notation decisions}\\label{notation:sources}\n\\markright{}\n" + markdown_to_tex(content["NOTATION_REVIEW.md"]) + "\n\\end{document}\n"
     (ROOT / "calculus_workbook.tex").write_text(manuscript)
     shutil.copyfile(ROOT / "calculus_workbook.tex", ROOT / "site/public/downloads/calculus_workbook.tex")
-    combined = '# Calculus: A Worked Review\n\nCC BY-SA 4.0 · Provided as-is; correctness is not guaranteed.\n\n'
+    combined = f'# Calculus: A Worked Review\n\nVersion {version} · CC BY-SA 4.0 · Provided as-is; correctness is not guaranteed.\n\n'
     combined += "\n\n---\n\n".join(content.values())
     (ROOT / "site/public/downloads/calculus-workbook.md").write_text(combined)
     book = '---\noutline: 2\n---\n\n# Calculus: A Worked Review\n\n'
-    version = json.loads((ROOT / 'package.json').read_text())['version']
-    book += f'[Download the last tagged alpha PDF](https://github.com/wa200508/Calculus_Workbook/releases/tag/v{version}) · [Practice with hidden solutions](/practice)\n\n'
+    book += f'[Download the workbook PDF (v{version})]({assets}/calculus_workbook.pdf) · [Practice with hidden solutions](/practice)\n\n'
     for filename, slug in SOURCES.items():
         source = style_quick_reference(content[filename]) if slug == 'quick-reference' else content[filename]
         chapter = re.sub(r'^(#{1,5}) ', r'\1# ', source, flags=re.M)

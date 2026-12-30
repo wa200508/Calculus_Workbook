@@ -43,7 +43,7 @@ jobs:
           fi
       - run: pnpm check
       - name: Require the committed LaTeX to match the manuscript
-        run: git diff --exit-code -- calculus_workbook.tex
+        run: git diff --exit-code -- calculus_workbook.tex calculus_quick_reference.tex
       - name: Save reviewable site artifact
         uses: actions/upload-artifact@v4
         with:

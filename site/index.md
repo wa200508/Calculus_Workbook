@@ -29,6 +29,6 @@ The [introduction](/start) suggests problems to try together. For a first
 example, consider [an angle near a branch cut](/problems/d3-003) or
 [a difference of exponential kernels](/problems/i4-001).
 
-The [current manuscript](/generated/book) includes 92 worked problems.
-The [last tagged PDFs](/downloads) predate 40 of them and subsequent corrections.
+The [first beta edition](/generated/book) includes 92 worked problems.
+[Download the workbook and quick reference](/downloads) for use offline.
 [Read the accuracy and sharing notice](/about).

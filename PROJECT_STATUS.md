@@ -1,7 +1,6 @@
 # Project status
 
-Updated December 29, 2026. The workbook remains in alpha development after
-the fixed 0.4.0-alpha.7 edition.
+Updated December 30, 2026. The first beta is [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
 
 ## Current manuscript
 
@@ -53,15 +52,16 @@ since alpha.7 to their published IDs.
 ## Publication and next milestone
 
 [Read the current book](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
-or use the latest successful [PDF workflow](https://github.com/wa200508/Calculus_Workbook/actions/workflows/pdf.yml)
-for the book and companion. Tagged alpha.7 files preserve the earlier
-52-problem edition. This review does not create a release tag.
+or [download the two beta PDFs](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+The first beta packages the reviewed text at `eb1e53a`. It changes edition
+labels, release links and publication tooling. The 92 problems, their hints
+and their solutions are unchanged.
 
-Next, conduct the representative external reader trials described in the
-[beta plan](docs/BETA_PLAN.md), including a physical print check and mobile
-device use. Record and resolve any blocking findings. Before beta.1, align
-release metadata, rerun the checks on the candidate revision and verify both
-published PDFs and download links. External reader feedback remains pending.
+The author requested this beta for the current manuscript. The external reader
+trials in the [beta plan](docs/BETA_PLAN.md) carry forward into the beta
+period. Test the two-sided reference on paper and the practice pages on
+physical mobile devices. Record reader feedback and corrections by ID before
+the next edition. No stable release has been designated.
 
 ## Established decisions
 
@@ -74,6 +74,6 @@ published PDFs and download links. External reader feedback remains pending.
 - The quick reference is independently readable and shares its body between
   the standalone and embedded four-page editions.
 - Educational content: CC BY-SA 4.0. Software: MIT.
-- Incremental tested commits and pushes on main; publication remains alpha.
+- Incremental tested commits and pushes on main; the first beta is a prerelease.
 
 See [development](docs/DEVELOPMENT.md) and [contributing](CONTRIBUTING.md).

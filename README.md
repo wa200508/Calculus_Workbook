@@ -5,20 +5,21 @@ problems ask you to choose a method, carry out the calculation and check
 where the answer holds. Another 24 exercises focus on individual rules.
 Each problem has three hints and a worked solution.
 
-**Alpha development edition.** The [December review](docs/EDITORIAL_REVIEW_2026-12-29.md)
-covers the mathematics, prose, print layout and online practice pages. External
-reader trials are the next step toward beta.1. Errors may remain. See the
-[accuracy notice](DISCLAIMER.md), [beta plan](docs/BETA_PLAN.md),
-[review ledger](docs/BETA_REVIEW.md) and [project status](PROJECT_STATUS.md).
+## First beta edition · v0.4.0-beta.1
 
-## Read and preview locally
+[Workbook PDF · 234 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_workbook.pdf) ·
+[Quick reference PDF · 4 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_quick_reference.pdf) ·
+[Release notes](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1)
 
-[Read the complete current book online](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
-on GitHub Pages or [practice with the answers hidden](https://wa200508.github.io/Calculus_Workbook/practice.html).
-The latest successful [PDF workflow run](https://github.com/wa200508/Calculus_Workbook/actions/workflows/pdf.yml)
-provides the 234-page book and four-page companion as a downloadable artifact.
-The [tagged alpha.7 PDFs](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-alpha.7)
-predate 40 problems and the latest corrections.
+[Read the complete book online](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
+or [practice with the answers hidden](https://wa200508.github.io/Calculus_Workbook/practice.html).
+The [December review](docs/EDITORIAL_REVIEW_2026-12-29.md) covers the mathematics,
+prose, print layout and practice pages. Errors may remain. When reporting a
+correction, please include the problem ID, step number and edition.
+[Accuracy notice](DISCLAIMER.md) · [Review ledger](docs/BETA_REVIEW.md) ·
+[Project status](PROJECT_STATUS.md)
+
+## Preview locally
 
 Requirements: Node.js 22+, Python 3.10+, and pnpm 10.11.0.
 
@@ -34,8 +35,8 @@ The single-page edition is at `/generated/book.html`; its compiled HTML file is
 `site/.vitepress/dist/generated/book.html` after `pnpm build`. Serve the built
 site with `pnpm preview` so its styles and math assets load correctly.
 
-The PDF workflow builds every manuscript checkpoint. Pushing an alpha version
-tag such as `v0.4.0-alpha.7` also publishes the PDF as a GitHub prerelease.
+The PDF workflow builds every manuscript checkpoint. Pushing a matching version
+tag such as `v0.4.0-beta.1` also publishes the PDF as a GitHub prerelease.
 
 ```sh
 pnpm check     # tests, production build, and internal-link/math checks
@@ -69,7 +70,7 @@ its layout.
 GitHub Actions checks pushes and pull requests. Successful `main` builds publish
 to GitHub Pages after its source is set to GitHub Actions. Pull requests provide a
 site artifact for review. A separate workflow produces the book and four-page reference PDFs, checks their
-printable margins and reference-sheet length, and attaches both to alpha releases. The
+printable margins and reference-sheet length, and attaches both to prereleases. The
 repository name determines the Pages base path automatically.
 
 The SSH remote is `git@github.com:wa200508/Calculus_Workbook.git`. Work is pushed

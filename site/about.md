@@ -1,8 +1,8 @@
 # Sharing, accuracy, and contributions
 
-## Alpha development
+## First beta edition
 
-Calculus Workbook is in alpha development, with no stable release. It is a graduate review text built around method selection, explicit
+Calculus Workbook is available as a beta for reader feedback. This graduate review text emphasizes method selection, explicit
 notation, and intermediate calculations. Prior study of calculus is assumed. Its source is designed to remain useful
 for reading, printing, tutoring, and adaptation.
 

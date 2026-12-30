@@ -53,7 +53,10 @@ If built for `/repository-name/`, put the extracted files inside a directory nam
 The separate `pdf.yml` workflow regenerates the manuscript, installs the TeX
 compiler, builds both PDFs, and provides a `calculus-workbook-pdf` artifact
 containing the book and four-page companion. Both are attached to
-alpha prereleases. After compiling both PDFs locally, run
+alpha and beta prereleases. The tag must equal `v` followed by the version in
+`package.json`. Update that version before regenerating both TeX files and
+the site. Verify the title, date, edition labels and release links, then
+check both assets after publication. After compiling both PDFs locally, run
 `python3 scripts/check_pdf_layout.py`. It uses Poppler to check margins,
 reference-sheet length, notation groups, problem and solution order, printed
 step numbers, headers and the reciprocal page numbers for all hints. Also
