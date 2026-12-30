@@ -5,10 +5,11 @@ then `pnpm dev` and open the printed local URL. Theme edits refresh immediately.
 After editing a root manuscript file, run `pnpm content` in another terminal;
 the server picks up the generated pages.
 
-Run `pnpm check` for tests, the production build, and internal link, asset, anchor,
-and MathJax rendering-error checks. Use `pnpm preview` to serve that production
-output. Inspect changed equations visually too; checks do not certify the book's
-mathematical correctness.
+Run `pnpm check` to exercise the tests, build the production site and verify
+internal links, assets, anchors, formula counts, heading placement and practice
+controls. Use `pnpm preview` to serve the production output. Inspect changed
+equations visually and review the underlying argument. The automated checks
+can detect missing formulas but cannot certify mathematical correctness.
 
 The production build allows a 6 GiB Node heap for the expanded single-page book
 and its rendered mathematics. This allowance is part of `pnpm build`, so local
@@ -52,9 +53,12 @@ If built for `/repository-name/`, put the extracted files inside a directory nam
 The separate `pdf.yml` workflow regenerates the manuscript, installs the TeX
 compiler, builds both PDFs, and provides a `calculus-workbook-pdf` artifact
 containing the book and four-page companion. Both are attached to
-alpha prereleases. The workflow checks printable margins and the reference-sheet
-page count with Poppler after compilation. Layout changes still require visual
-inspection; see QUICK_REFERENCE_DESIGN.md.
+alpha prereleases. After compiling both PDFs locally, run
+`python3 scripts/check_pdf_layout.py`. It uses Poppler to check margins,
+reference-sheet length, notation groups, problem and solution order, printed
+step numbers, headers and the reciprocal page numbers for all hints. Also
+inspect the rendered pages and follow the clickable links in both directions.
+See [the reference design](QUICK_REFERENCE_DESIGN.md) for the print criteria.
 
 ## Routine work
 

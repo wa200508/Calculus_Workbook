@@ -4,7 +4,7 @@
 
 ### I4-001 — A difference of exponential kernels
 
-**Objects and dependencies.** $x>0$ is a real integration coordinate. Fixed real scalars $a,b>0$ define the real scalar integral
+**Objects and dependencies.** $x>0$ is a real integration coordinate. The positive real parameters $a,b$ are held fixed during integration and define the real scalar integral
 
 $$
 J(a,b)=\int_0^\infty\frac{\exp(-ax)-\exp(-bx)}{x}\,dx.
@@ -24,7 +24,7 @@ with the continuous endpoint value at $x=0$. Determine its parameter derivative,
 
 ### I4-003 — A damped difference of oscillatory kernels
 
-**Objects and dependencies.** $x\ge0$ is a real integration coordinate. Fixed real parameters satisfy $a>0$ and $b,c\ge0$. Determine the real scalar integral
+**Objects and dependencies.** $x\ge0$ is a real integration coordinate. The real parameters $a>0$ and $b,c\ge0$ are held fixed during integration. Determine the real scalar integral
 
 $$
 K(a,b,c)=\int_0^\infty\exp(-ax)\frac{\cos(bx)-\cos(cx)}{x}\,dx.
@@ -54,7 +54,7 @@ The independent spatial coordinates are real. The real vector field is $\mathbf 
 
 ### I4-006 — A panel kernel at positive observation distance
 
-**Objects and dependencies.** Independent real dimensionless coordinates satisfy $0\le y\le x\le1$. The independent real dimensionless observation parameter is $h>0$. Evaluate the real scalar integral
+**Objects and dependencies.** Independent real dimensionless coordinates satisfy $0\le y\le x\le1$. The dimensionless observation distance is $h>0$. Evaluate the real scalar integral
 
 $$
 K(h)=\int_0^1\int_0^x\frac{1}{\sqrt{x^2+y^2+h^2}}\,dy\,dx.
@@ -72,7 +72,7 @@ $$
 
 Give a formula for every real $h$, including the full-volume and zero-volume cases. Determine its first derivative, including at the two tangent-plane offsets, and its relation to the area of the planar section. The vector $\mathbf n$ is not assumed to be a unit vector.
 
-### I4-008 — Two nearby poles off the real axis
+### I4-008 — Two pairs of poles off the real axis
 
 **Objects and dependencies.** The integration coordinate $x\ge0$ and the parameters $a,b>0$ are dimensionless real scalars. Determine
 
@@ -80,11 +80,11 @@ $$
 J(a,b)=\int_0^\infty\frac{1}{(x^2+a^2)(x^2+b^2)}\,dx
 $$
 
-in a form that remains well conditioned when $a$ and $b$ are nearly equal. Evaluate the coincident case directly by a parameter derivative, find $\frac{\partial}{\partial a}(J(a,b))$ with $b$ fixed, and describe the behavior as $a\downarrow0$ with positive $b$ fixed.
+in a form that avoids subtracting nearly equal quantities when $a$ and $b$ are nearly equal. Evaluate the coincident case directly by a parameter derivative, find $\frac{\partial}{\partial a}(J(a,b))$ with $b$ fixed, and describe the behavior as $a\downarrow0$ with positive $b$ fixed.
 
 ### I4-009 — An accumulated matrix response
 
-**Objects and dependencies.** $n$ is a fixed positive integer, $\mathbf I_n$ is the real $n\times n$ identity, and $\mathbf A$ is a real symmetric positive-definite $n\times n$ matrix. The real coordinate $s\ge0$ is integrated entrywise. All quantities are dimensionless. Determine the real matrix
+**Objects and dependencies.** $n$ is a fixed positive integer, $\mathbf I_n$ is the real $n\times n$ identity, and $\mathbf A$ is a real symmetric positive-definite $n\times n$ matrix. Integration in the real coordinate $s\ge0$ acts on each matrix entry. All quantities are dimensionless. Determine the real matrix
 
 $$
 \mathbf M(\mathbf A)=\int_0^\infty(\mathbf A+s\mathbf I_n)^{-2}\,ds,
@@ -150,7 +150,7 @@ $$
 W(a,b)=\oint_{\mathcal C}x^2\,ds,
 $$
 
-where $ds$ is Euclidean arc length, not oriented displacement. Give a representation using complete elliptic integrals defined locally with the parameter convention $m=1-b^2/a^2$. With $a$ fixed, obtain the nearly circular expansion through order $m^2$ and an explicit remainder bound uniform for $0\le m\le m_0<1$, where $m_0$ is fixed. Resolve the circular limit without subtracting nearly equal elliptic-integral terms.
+where $\mathcal C$ is the ellipse and $ds$ denotes Euclidean arc length. Give a representation using complete elliptic integrals defined locally with the parameter convention $m=1-b^2/a^2$. With $a$ fixed, obtain the nearly circular expansion through order $m^2$ and an explicit remainder bound uniform for $0\le m\le m_0<1$, where $m_0$ is fixed. Resolve the circular limit without subtracting nearly equal elliptic-integral terms.
 
 ### I4-015 — A Gaussian matrix moment
 
@@ -186,7 +186,7 @@ Establish absolute convergence, determine which endpoints have finite continuous
 
 ### I4-001
 
-1. The numerator cancels at the singular endpoint.
+1. How fast does the numerator vanish as $x\downarrow0$?
 2. The quotient can be expressed as an integral of $\exp(-sx)$ over the parameter interval from $a$ to $b$.
 3. The order of integration is justified by a fixed sign, or by absolute integrability on the compact positive parameter interval.
 
@@ -198,7 +198,7 @@ Establish absolute convergence, determine which endpoints have finite continuous
 
 ### I4-003
 
-1. The cosine difference is quadratic at the zero endpoint.
+1. The constant terms in the two cosine expansions cancel. What is the first term that can survive?
 2. Differentiation with respect to one frequency removes the reciprocal coordinate.
 3. The integration constant can be fixed at equal frequencies.
 
@@ -216,15 +216,15 @@ Establish absolute convergence, determine which endpoints have finite continuous
 
 ### I4-006
 
-1. The triangle-to-square coordinate $x=u,y=uv$ separates the radial distance from direction.
-2. Integration in $u$ leaves a one-dimensional integral involving $\sqrt{1+v^2+h^2}$.
+1. For $x>0$, the ratio $v=y/x$ describes direction and runs from zero to one.
+2. With $x=u$ and $y=uv$, the Jacobian contributes a factor of $u$. Integrate in $u$ first.
 3. The difference of square roots gives an explicit quadratic remainder bound and reveals the endpoint parameter slope.
 
 ### I4-007
 
 1. Scale the ellipsoid to a unit ball and transform the plane at the same time.
 2. A rotation aligns the transformed plane normal with one coordinate without changing volume.
-3. Integrate the circular sections from the normalized plane offset to one; the derivative includes the length of the original normal.
+3. Integrate the circular sections from the normalized offset to one. How much does the physical plane move when $h$ increases by one unit?
 
 ### I4-008
 
@@ -236,7 +236,7 @@ Establish absolute convergence, determine which endpoints have finite continuous
 
 1. Differentiate the resolvent in the integration coordinate $s$ first.
 2. The derivative of the square in the perturbation parameter has two ordered product terms.
-3. A uniform positive eigenvalue bound gives integrable domination; those two terms are also an $s$ derivative of an ordered product.
+3. A uniform positive lower bound on the eigenvalues controls the derivative. Look for a product whose derivative in $s$ gives both ordered terms.
 
 ### I4-010
 
@@ -276,9 +276,9 @@ Establish absolute convergence, determine which endpoints have finite continuous
 
 ### I4-016
 
-1. Integrate $x^s$ in the parameter $s$ between $b$ and $a$ before integrating in $x$.
-2. A compact parameter interval above minus one supplies an integrable power bound, including when the endpoint kernel is unbounded.
-3. The final answer depends on the ratio of the distances of $a$ and $b$ from minus one, rather than those distances separately.
+1. What factor appears when $x^s$ is differentiated with respect to $s$?
+2. Integrate $x^s$ from $s=b$ to $s=a$. The smallest exponent on this interval gives an integrable upper bound for $x^s$.
+3. As both exponents approach $-1$, compare paths along which $(a+1)/(b+1)$ takes different constant values.
 
 ## Complete solutions
 
@@ -286,7 +286,7 @@ Establish absolute convergence, determine which endpoints have finite continuous
 
 **Step 1 — SETUP.** The parameters $a,b$ are positive and fixed, and $x$ is the integration coordinate. At zero, expansion of the numerator gives $(b-a)x+O(x^2)$, so the kernel has the finite limit $b-a$. At infinity its absolute value is bounded by $2\exp(-\min(a,b)x)/x$ beyond $x=1$.
 
-**Step 2 — CHOICE.** The parameter representation removes the apparent reciprocal singularity before either exponential integral is separated. The two separate integrals would each diverge at zero.
+**Step 2 — CHOICE.** Both exponentials approach one at zero. Integrating in the decay rate keeps their difference intact and removes the factor $1/x$ that would make each separate integral diverge.
 
 **Step 3 — CALCULUS.** With $x>0$ fixed,
 
@@ -301,17 +301,17 @@ J(a,b)=\int_a^b\left(\int_0^\infty\exp(-sx)\,dx\right)ds
 =\int_a^b\frac1s\,ds=\ln(b/a).
 $$
 
-**Step 4 — DOMAIN.** As $a\downarrow0$, the answer tends to $+\infty$. At $a=0,b>0$, the numerator tends to one at infinity, leaving a nonintegrable $1/x$ tail. Tonelli's theorem still permits the interchange for this nonnegative kernel, but both iterated integrals have value $+\infty$; it does not produce a finite integral at the endpoint.
+**Step 4 — DOMAIN.** As $a\downarrow0$, the answer tends to $+\infty$. At $a=0,b>0$, the numerator tends to one at infinity, leaving a nonintegrable $1/x$ tail. Tonelli's theorem still permits the interchange for this nonnegative kernel, but both iterated integrals have value $+\infty$.
 
-**Step 5 — CHECK.** $J(a,a)=0$ and $J(a,b)=-J(b,a)$. For $b>a$ the original integrand is nonnegative and the logarithm is positive. Differentiation with respect to $b>0$ gives $1/b$, also obtained directly by integrating $\exp(-bx)$.
+**Step 5 — CHECK.** $J(a,a)=0$ and $J(a,b)=-J(b,a)$. For $b>a$ the original integrand is nonnegative and the logarithm is positive. The derivative of the logarithm with respect to $b$ is $1/b$. Differentiating the original kernel gives $\exp(-bx)$, whose integral is also $1/b$. Near any $b_0>0$, the bound $\exp(-b_0x/2)$ for $b\ge b_0/2$ justifies this check.
 
-**Discussion.** Cancellation within an integrand can be essential to its existence. Separating the canceled terms before integration can create two undefined quantities.
+**Discussion.** The cancellation at zero is visible in the parameter integral. The loss of convergence as $a\downarrow0$ occurs at the opposite end, where the slower exponential no longer decays.
 
 ### I4-002
 
 **Step 1 — SETUP.** For $a>-1$, $1+ax$ remains positive on the interval, and the quotient has limiting value $a$ as $x$ tends to zero. The output is real and dimensionless.
 
-**Step 2 — CHOICE.** Parameter differentiation removes the logarithm and supplies a useful representation even though an elementary primitive of the original kernel is unavailable.
+**Step 2 — CHOICE.** Differentiating in $a$ turns the logarithmic quotient into a rational function of $x$. The value $J(0)=0$ then fixes the integration constant.
 
 **Step 3 — CALCULUS.** On a neighborhood of each $a>-1$, the denominator $1+ax$ has a positive uniform lower bound. Consequently,
 
@@ -337,15 +337,15 @@ $$
 J(a)=\sum_{n=1}^\infty\frac{(-1)^{n+1}a^n}{n^2}.
 $$
 
-**Step 5 — CALCULUS: special-function representation.** For a real scalar $z<1$, the real dilogarithm is defined by
+**Step 5 — CALCULUS: special-function representation.** For real $z\le1$, the real dilogarithm is defined by
 
 $$
 \operatorname{Li}_2(z)=-\int_0^z\frac{\ln(1-u)}{u}\,du,
 $$
 
-where the quotient $\ln(1-u)/u$ has limiting value $-1$ at zero. The minus sign outside the integral is part of the definition. The coordinate $u=-ax$ gives $J(a)=-\operatorname{Li}_2(-a)$ for $a\ne0$, and both expressions vanish at $a=0$. This integral definition also covers $a>1$, where the displayed power series cannot be used.
+where the quotient $\ln(1-u)/u$ has limiting value $-1$ at zero. At $z=1$ the integral is improper and converges by the endpoint estimate below. The coordinate $u=-ax$ gives $J(a)=-\operatorname{Li}_2(-a)$ for $a\ne0$, and both expressions vanish at $a=0$. This integral definition also covers $a>1$, where the displayed power series cannot be used.
 
-**Step 6 — DOMAIN AND CHECK.** At $a=-1$, the logarithmic endpoint is integrable: near $x=1$, $1/x$ is bounded and $|\ln(1-x)|$ has a finite integral. For $a=-r$ with $0<r<1$, the nonnegative kernels $-\ln(1-rx)/x$ increase as $r$ tends to one. Monotone convergence therefore identifies the endpoint integral with the series limit $J(-1)=-\sum_{n=1}^\infty1/n^2$. However, $\ln(1+a)/a\to+\infty$ as $a\downarrow-1$. A finite function value does not provide a finite endpoint parameter derivative. The first series coefficient is one, agreeing with the derivative at zero. The dilogarithm convention follows [NIST DLMF 25.12](https://dlmf.nist.gov/25.12).
+**Step 6 — DOMAIN AND CHECK.** At $a=-1$ the logarithmic singularity is integrable because $1/x$ stays bounded near $x=1$ and $|\ln(1-x)|$ has a finite integral. For $a=-r$ with $0<r<1$, the nonnegative kernels $-\ln(1-rx)/x$ increase as $r$ tends to one. Monotone convergence therefore identifies the endpoint integral with the series limit $J(-1)=-\sum_{n=1}^\infty1/n^2=-\pi^2/6$. However, $\ln(1+a)/a\to+\infty$ as $a\downarrow-1$. By the mean value theorem, the right difference quotients at $-1$ also tend to $+\infty$. The first series coefficient is one, agreeing with the derivative at zero. The dilogarithm convention follows [NIST DLMF 25.12](https://dlmf.nist.gov/25.12).
 
 **Discussion.** The domain of an exact integral representation can exceed the convergence domain of its local series. Parameter differentiation can strengthen an endpoint singularity.
 
@@ -353,9 +353,9 @@ where the quotient $\ln(1-u)/u$ has limiting value $-1$ at zero. The minus sign 
 
 **Step 1 — SETUP.** The parameters are fixed inside the integral. Near zero the cosine difference is $(c^2-b^2)x^2/2+O(x^4)$; division by $x$ leaves an integrable linear behavior. Positive damping ensures absolute convergence at infinity.
 
-**Step 2 — CHOICE.** The derivative with respect to $c$ has an elementary damped sine integral. The condition $K(a,b,b)=0$ fixes the parameter integration constant.
+**Step 2 — CHOICE.** Differentiating in $c$ cancels $1/x$ and leaves a damped sine integral. The condition $K(a,b,b)=0$ fixes the parameter integration constant.
 
-**Step 3 — CALCULUS.** The parameter derivative integrand is bounded by $\exp(-ax)$, independently of nearby $c$, so
+**Step 3 — CALCULUS.** With $a,b$ fixed, the derivative of the integrand in $c$ has magnitude at most $\exp(-ax)$ for every real $c$. This integrable bound justifies differentiation even at $c=0$ by extending the cosine to negative frequencies. Thus
 
 $$
 \frac{\partial}{\partial c}\left(K(a,b,c)\right)
@@ -379,7 +379,7 @@ $$
 =\frac{2f_a(R)}{q}\le\frac{2}{qR}.
 $$
 
-The equality uses that $f_a$ is decreasing. The bound applies uniformly in $a\ge0$ and makes both positive-frequency tails small. On each finite interval, the cosine difference divided by $x$ extends continuously to zero and is dominated independently of $a\ge0$. Finite-interval dominated convergence and the tail bounds therefore identify the damping limit with the ordinary undamped integral. If $b=0<c$, the limit diverges to $+\infty$; if $c=0<b$, it diverges to $-\infty$. If both vanish, the integral is identically zero.
+Since $f_a$ is decreasing, the integral of the absolute derivative equals $f_a(R)-f_a(S)$. The bound applies uniformly in $a\ge0$ and makes both positive-frequency tails small. On each finite interval, the cosine difference divided by $x$ extends continuously to zero and is dominated independently of $a\ge0$. Finite-interval dominated convergence and the tail bounds therefore identify the damping limit with the ordinary undamped integral. If $b=0<c$, the limit diverges to $+\infty$; if $c=0<b$, it diverges to $-\infty$. If both vanish, the integral is identically zero.
 
 **Step 6 — CHECK.** Interchanging $b,c$ negates both the original integrand and the logarithmic answer. At equal frequencies both vanish. The logarithm's argument is positive for $a>0$, including zero frequencies.
 
@@ -401,7 +401,7 @@ $$
 
 For each interior parameter, a local positive lower bound on the denominator justifies the derivative interchange.
 
-**Step 4 — ALGEBRA.** For $\lambda\ne0$, the integrand is $\lambda^{-1}(1-(1+\lambda\cos\theta)^{-1})$. The real coordinate $u=\tan(\theta/2)$ has inverse derivative $2/(1+u^2)$ and bounds zero to infinity. It gives
+**Step 4 — ALGEBRA.** For $\lambda\ne0$, the integrand is $\lambda^{-1}(1-(1+\lambda\cos\theta)^{-1})$. The substitution $u=\tan(\theta/2)$ takes the bounds to zero and infinity. Its inverse $\theta=2\arctan u$ gives $d\theta=2\,du/(1+u^2)$ and $\cos\theta=(1-u^2)/(1+u^2)$. Hence
 
 $$
 \int_0^\pi\frac{1}{1+\lambda\cos\theta}\,d\theta
@@ -411,13 +411,22 @@ $$
 
 Both quadratic coefficients are positive on the assumed domain; scaling $u$ by $\sqrt{(1-\lambda)/(1+\lambda)}$ reduces the final evaluation to an arctangent.
 
-**Step 5 — CALCULUS.** Thus the derivative for nonzero interior $\lambda$ is $\pi(1-1/\sqrt{1-\lambda^2})/\lambda$. The condition $J(0)=0$ fixes its primitive:
+**Step 5 — CALCULUS.** For $0<|\lambda|<1$, write $s(\lambda)=\sqrt{1-\lambda^2}$. Multiplying by $1+s(\lambda)$ in numerator and denominator gives
+
+$$
+\begin{aligned}
+\frac{d}{d\lambda}\left(J(\lambda)\right)
+&=\pi\frac{s(\lambda)-1}{\lambda s(\lambda)}
+=-\frac{\pi\lambda}{s(\lambda)(1+s(\lambda))}\\
+&=\pi\frac{d}{d\lambda}\left(\ln(1+s(\lambda))\right).
+\end{aligned}
+$$
+
+At $\lambda=0$ the angular derivative integrates to $\int_0^\pi\cos\theta\,d\theta=0$, agreeing with the last expression. Thus a single constant, fixed by $J(0)=0$, works throughout the interval. The result is
 
 $$
 J(\lambda)=\pi\ln\left(\frac{1+\sqrt{1-\lambda^2}}{2}\right),\qquad |\lambda|<1.
 $$
-
-Differentiation of this expression and multiplication by the conjugate of $1+\sqrt{1-\lambda^2}$ verifies the derivative.
 
 **Step 6 — DOMAIN.** At $\lambda=1$, the angular logarithm near $\theta=\pi$ behaves as $2\ln(\pi-\theta)-\ln2$, which is integrable. At $\lambda=-1$ the same occurs at zero. The limits of the interior integral equal the endpoint integrals: for $1/2\le\lambda\le1$ and $0\le\theta<\pi$,
 
@@ -432,17 +441,17 @@ $$
 \le\ln2+\left|\ln\left(\frac{1+\cos\theta}{2}\right)\right|.
 $$
 
-The right-hand side is integrable and independent of $\lambda$. Dominated convergence justifies the limit at $\lambda=1$; reflection gives the limit at $\lambda=-1$. Both endpoint values are $-\pi\ln2$. The derivative instead diverges negatively at $\lambda\uparrow1$ and positively at $\lambda\downarrow-1$; the derivative kernels are not integrable at the singular endpoint.
+The right-hand side is integrable and independent of $\lambda$. Dominated convergence justifies the limit at $\lambda=1$, and reflection gives the limit at $\lambda=-1$. Both endpoint values are $-\pi\ln2$. At $\lambda=1$ the differentiated kernel behaves as $-2/(\pi-\theta)^2$ near $\pi$. At $\lambda=-1$ it behaves as $2/\theta^2$ near zero. Neither is integrable, and the interior derivatives tend to $-\infty$ and $+\infty$, respectively.
 
 **Step 7 — CHECK.** Reflection $x\mapsto-x$ gives $J(-\lambda)=J(\lambda)$. The answer is even and vanishes at zero. Expansion gives $J(\lambda)=-\pi\lambda^2/4+O(\lambda^4)$, agreeing with the first nonzero term obtained by integrating the logarithm series against the even weight.
 
-**Discussion.** A geometric weight may identify a coordinate, while a parameter derivative identifies a second reduction. Existence of endpoint integrals does not establish endpoint derivative interchange.
+**Discussion.** The angular coordinate removes the square-root weight at every parameter value. At the limiting parameters the logarithm is still integrable, but differentiating it creates a second-order pole.
 
 ### I4-005
 
 **Step 1 — SETUP.** The surface is smooth and compact. The origin is not on it because $d\ne\pm a$, so the real scalar flux exists as an ordinary surface integral. The source is inside precisely when $d^2/a^2<1$.
 
-**Step 2 — CHOICE.** The geometric placement of the excluded source determines whether the classical divergence theorem applies directly. Surface parameterization would introduce unnecessary algebra without resolving that regularity issue.
+**Step 2 — CHOICE.** The field is radial about the origin, while the ellipsoid is centered at $(d,0,0)$. The divergence theorem lets us evaluate flux on a sphere centered at the source whenever the ellipsoid encloses it.
 
 **Step 3 — CALCULUS.** The distance from the origin is $R(x,y,z)=\sqrt{x^2+y^2+z^2}>0$. Coordinate differentiation gives
 
@@ -460,19 +469,19 @@ $$
 -\iint_{R(x,y,z)=\epsilon}\mathbf F(x,y,z)\cdot\mathbf n_{\rm radial}(x,y,z)\,dS.
 $$
 
-The inner boundary has the negative radial orientation relative to the punctured volume. On its sphere, the radial field component is $1/\epsilon^2$ and the area is $4\pi\epsilon^2$, so the outward ellipsoid flux is $4\pi$.
+Here $\mathbf n$ is the outward unit normal on the ellipsoid and $\mathbf n_{\rm radial}$ points away from the source. The outward normal of the punctured volume points toward the source on the inner sphere, which accounts for the minus sign. On its sphere, the radial field component is $1/\epsilon^2$ and the area is $4\pi\epsilon^2$, so the outward ellipsoid flux is $4\pi$.
 
 **Step 5 — RESULT AND CHECK.** The flux is $4\pi$ for $|d|<a$ and zero for $|d|>a$. Consequently the limits at $d=a$ are $4\pi$ from below and zero from above. A continuous deformation preserving the source placement preserves the answer. At $d=a$ the source reaches the surface and the ordinary smooth-field hypotheses used above fail; this excluded case is not assigned either value by substitution. The point-source flux principle is documented in [MIT, Electrostatics and Potentials](https://ocw.mit.edu/ans7870/18/18.013a/textbook/HTML/chapter28/section04.html).
 
-**Discussion.** A zero classical divergence away from a source does not imply zero flux through a surface enclosing that source. Domain topology and orientation can replace a difficult explicit surface integral.
+**Discussion.** A zero classical divergence away from a source does not imply zero flux through a surface enclosing that source. The inner sphere keeps the flux $4\pi$ however small its radius becomes.
 
 ### I4-006
 
-**Step 1 — SETUP.** For each $h>0$ the kernel is real and continuous on the closed triangle. The output is a real scalar. The limiting kernel at zero has the integrable vertex singularity studied in I3-007.
+**Step 1 — SETUP.** For each $h>0$ the kernel is real and continuous on the closed triangle. At zero distance the kernel has the integrable vertex singularity studied in I3-007.
 
-**Step 2 — CHOICE.** A triangle-to-square map exposes the area Jacobian and permits the radial coordinate to be integrated first. The remaining expression supports both exact evaluation and a uniform small-distance estimate.
+**Step 2 — CHOICE.** Along each ray $y=vx$, the squared distance in the panel is $(1+v^2)x^2$. The area factor in these coordinates makes the radial integral elementary, leaving a single integral in the slope $v$.
 
-**Step 3 — CALCULUS.** With real $x(u,v)=u$, $y(u,v)=uv$ on the unit square, the absolute Jacobian is $u$. Integration in $u$ gives
+**Step 3 — CALCULUS.** The map $x(u,v)=u$, $y(u,v)=uv$ on the unit square has absolute Jacobian $u$. It is one-to-one for $u>0$, and the collapsed edge at $u=0$ has zero area. Integration in $u$ gives
 
 $$
 K(h)=\int_0^1\int_0^1\frac{u}{\sqrt{u^2(1+v^2)+h^2}}\,du\,dv
@@ -511,7 +520,7 @@ $$
 
 Here $h>0$ is fixed during integration, and $C$ is independent of $w$.
 
-**Step 5 — CALCULUS.** Since $t=\operatorname{arsinh}(v/\sqrt A)$ and $w=v/\sqrt{A+v^2}$, endpoint evaluation gives
+**Step 5 — CALCULUS.** At $v=0$ both $t$ and $w$ vanish. At $v=1$ they equal $\operatorname{arsinh}(1/\sqrt A)$ and $1/\sqrt{A+1}$, respectively. The last term in Step 3 contributes $-h\int_0^1(1+v^2)^{-1}\,dv=-\pi h/4$. Combining the terms gives
 
 $$
 K(h)=\operatorname{arsinh}\left(\frac1{\sqrt{1+h^2}}\right)
@@ -534,7 +543,15 @@ E(h)&=\int_0^1\frac{h^2}{(1+v^2)(\sqrt{1+v^2+h^2}+\sqrt{1+v^2})}\,dv,\\
 \end{aligned}
 $$
 
-**Step 7 — DOMAIN AND CHECK.** The extension has $K(0)=\ln(1+\sqrt2)$ and right derivative $-\pi/4$. At each positive $h$, differentiation under the original finite area integral is valid and its kernel derivative is $-h(x^2+y^2+h^2)^{-3/2}$. At every nonzero spatial point that derivative tends to zero as $h\downarrow0$. Passing that pointwise limit through the area integral would give zero, contradicting the established slope. No integrable domination uniform through the source limit is available. Direct quadrature at fixed positive distances verifies the closed form; the remainder bound verifies the endpoint derivative without differentiating an asymptotic error symbol.
+**Step 7 — DOMAIN AND CHECK.** The bound on $E(h)$ gives $K(0)=\ln(1+\sqrt2)$ and right derivative $-\pi/4$. The limit of the derivatives for $h>0$ requires a separate calculation. In the single integral from Step 3, the derivative of the integrand has magnitude at most $1/(1+v^2)$. Differentiation and passage to the limit are therefore justified there, and
+
+$$
+0\le \frac{d}{dh}(K(h))+\frac{\pi}{4}
+=\int_0^1\frac{h}{(1+v^2)\sqrt{1+v^2+h^2}}\,dv
+\le\frac{h}{\sqrt2}.
+$$
+
+In the original area integral the kernel derivative is $-h(x^2+y^2+h^2)^{-3/2}$. For $h$ near any fixed positive distance it is uniformly bounded on the triangle. As $h\downarrow0$ it tends to zero at every point except the vertex, yet its integral tends to $-\pi/4$. Thus the limit cannot pass through the original area integral.
 
 **Discussion.** Near-singular parameter limits can concentrate a derivative in an arbitrarily small spatial region. The coordinate reduction makes that contribution visible.
 
@@ -542,7 +559,7 @@ $$
 
 **Step 1 — SETUP.** The ellipsoid is compact, and its cap has finite nonnegative volume for every real $h$. Define the fixed real diagonal matrix $\mathbf D=\operatorname{diag}(a,b,c)$ and the real column vectors $\mathbf x=[x,y,z]^{\mathsf T}$ and $\mathbf u=[u_1,u_2,u_3]^{\mathsf T}$. The coordinate map $\mathbf x=\mathbf D\mathbf u$ has positive volume Jacobian $abc$.
 
-**Step 2 — CHOICE.** Scaling removes the unequal semiaxes, while an orthogonal rotation can then remove the obliquity of the plane. The plane normal must undergo the scaling along with the ellipsoid; using $\|\mathbf n\|$ alone would lose the dependence on its direction relative to the semiaxes.
+**Step 2 — CHOICE.** Scaling turns the ellipsoid into a ball. A rotation can then make the cutting plane horizontal. To locate that plane in the ball, we need its transformed normal, which depends on the direction of $\mathbf n$ relative to the original axes.
 
 **Step 3 — ALGEBRA.** In the scaled coordinates the region satisfies
 
@@ -565,7 +582,7 @@ V(h)&=\pi abc\int_\zeta^1(1-s^2)\,ds\\
 \end{aligned}
 $$
 
-The factored last form avoids subtracting nearly equal constant and linear terms when the cap is small. The full result is
+As $\zeta\uparrow1$ the three terms in the cubic nearly cancel. The factored form displays the small cap height explicitly. The full result is
 
 $$
 V(h)=\begin{cases}
@@ -586,7 +603,7 @@ $$
 
 Outside this interval the derivative is zero. The factored formula shows that the disappearing cap volume is quadratic in the distance to the tangent offset; by reflection the missing volume at the opposite endpoint is also quadratic. Thus the derivative exists and equals zero at both $h=\pm\rho$. It is continuous everywhere. The interior second derivative $2\pi abc h/\rho^3$ has nonzero one-sided limits at those endpoints, whereas the exterior second derivative is zero; the volume function is not twice differentiable there.
 
-**Step 6 — CHECK: physical sections.** Let $A_{\rm sec}(h)$ be the ordinary planar area of the section at $\mathbf n^{\mathsf T}\mathbf x=h$ for $|h|<\rho$. Its planes move a perpendicular distance $dh/\|\mathbf n\|$ when their offsets increase by $dh$. Resolving Euclidean volume into sections therefore gives
+**Step 6 — CHECK: physical sections.** For $|h|<\rho$, let $A_{\rm sec}(h)$ denote the area of the section cut by $\mathbf n^{\mathsf T}\mathbf x=h$. Increasing the offset by $dh$ moves the plane a perpendicular distance $dh/\|\mathbf n\|$. Resolving Euclidean volume into sections therefore gives
 
 $$
 -\frac{d}{dh}(V(h))=\frac{A_{\rm sec}(h)}{\|\mathbf n\|},
@@ -594,15 +611,15 @@ $$
 A_{\rm sec}(h)=\frac{\pi abc\|\mathbf n\|}{\rho}\left(1-\frac{h^2}{\rho^2}\right).
 $$
 
-The normal-length factor is required because $\mathbf n$ need not be a unit vector. Independently, central symmetry implies $V(h)+V(-h)=4\pi abc/3$, which the formula satisfies. For a sphere of radius $a=b=c=R$ with a unit normal and cap height $H=R-h$, it reduces to $\pi H^2(3R-H)/3$ on $0\le H\le2R$.
+At and beyond tangency the section has zero area, so the derivative relation holds for every $h$. The factor $\|\mathbf n\|$ would disappear for a unit normal. Independently, central symmetry implies $V(h)+V(-h)=4\pi abc/3$, which the formula satisfies. For a sphere of radius $a=b=c=R$ with a unit normal and cap height $H=R-h$, it reduces to $\pi H^2(3R-H)/3$ on $0\le H\le2R$.
 
 **Discussion.** A linear scaling changes both the integration measure and the plane normal. The tangent cases are best checked with the cap volume itself, rather than by extending a formula beyond the region that produced it.
 
 ### I4-008
 
-**Step 1 — SETUP.** For positive $a,b$ the integrand is continuous at zero with value $1/(a^2b^2)$. For $x\ge1$ it is bounded by $x^{-4}$, so the improper integral converges absolutely. No pole lies on the real integration interval.
+**Step 1 — SETUP.** For positive $a,b$ the integrand is continuous at zero with value $1/(a^2b^2)$. For $x\ge1$ it is bounded by $x^{-4}$, so the improper integral converges absolutely. The poles are at $\pm\mathrm i a$ and $\pm\mathrm i b$. When $a=b$ each pair of coincident simple poles becomes a double pole, still off the integration interval.
 
-**Step 2 — CHOICE.** Partial fractions reduce the unequal-parameter case to two familiar convergent integrals. Their combined expression should be simplified before evaluating nearby parameters. A parameter derivative handles the repeated denominator without dividing by a small parameter difference.
+**Step 2 — CHOICE.** Partial fractions reduce the unequal-parameter case to two familiar convergent integrals. Combining those values symbolically avoids loss of precision as $b$ approaches $a$. A parameter derivative handles the repeated denominator without dividing by a small parameter difference.
 
 **Step 3 — CALCULUS.** For $a\ne b$,
 
@@ -635,7 +652,7 @@ $$
 
 and the repeated-denominator integral is $J(a,a)=\pi/(4a^3)$. Thus the stable expression applies for every positive pair, including equality.
 
-**Step 6 — CALCULUS AND DOMAIN.** Local positive lower bounds on both parameters also dominate the derivative of the original integrand. With $b$ held fixed,
+**Step 6 — CALCULUS AND DOMAIN.** For $0<m\le a,b\le M$, the magnitude of the derivative in $a$ is at most $2M/(x^2+m^2)^3$. This integrable bound justifies differentiation under the integral. With $b$ held fixed,
 
 $$
 \begin{aligned}
@@ -645,9 +662,9 @@ $$
 \end{aligned}
 $$
 
-For instance, on $m\le a,b\le M$ the first derivative kernel is bounded by $2M/(x^2+m^2)^3$. This justifies the displayed interchange locally. As $a\downarrow0$ with $b>0$ fixed, $J(a,b)$ behaves as $\pi/(2ab^2)$ and diverges. At $a=0$ the original kernel has a nonintegrable $x^{-2}$ singularity at zero; the positive-parameter domain is essential.
+As $a\downarrow0$ with $b>0$ fixed, $J(a,b)$ behaves as $\pi/(2ab^2)$ and diverges. At $a=0$ the original kernel has a nonintegrable $x^{-2}$ singularity at zero; the positive-parameter domain is essential.
 
-**Step 7 — CHECK.** The formula is symmetric in $a,b$ and decreases strictly as either parameter increases, in agreement with the positive integrand. Scaling both parameters by $\lambda>0$ and setting $x=\lambda u$ multiplies the integral by $\lambda^{-3}$, which the result respects. At equality, the partial derivative with $b$ held fixed is $-3\pi/(8a^4)$. The derivative of $J(a,a)=\pi/(4a^3)$ along the diagonal is twice that value, since both parameters then vary. Direct quadrature checks unequal and nearly coincident cases without using the partial-fraction subtraction.
+**Step 7 — CHECK.** The formula and the integrand share two properties. Both are symmetric in $a,b$, and both decrease strictly as either parameter increases. Scaling both parameters by $\lambda>0$ and setting $x=\lambda u$ multiplies the integral by $\lambda^{-3}$, which the result respects. At equality, the partial derivative with $b$ held fixed is $-3\pi/(8a^4)$. The derivative of $J(a,a)=\pi/(4a^3)$ along the diagonal is twice that value, since both parameters then vary.
 
 **Discussion.** A removable singularity in a derived expression may be numerically damaging even when the original integral is regular. Algebraic simplification and an independent parameter calculation resolve different parts of that issue.
 
@@ -662,7 +679,7 @@ $$
 
 The latter bound is integrable over the half-line and bounds every matrix entry. The improper matrix integral is therefore well defined entrywise and in this norm.
 
-**Step 2 — CHOICE.** The square of the inverse is the derivative of a simpler resolvent in the scalar integration coordinate. This gives a matrix primitive without choosing eigenvectors that might vary with the later perturbation parameter.
+**Step 2 — CHOICE.** The square $\mathbf R(s)^2$ is the negative of the derivative of $\mathbf R(s)$ with respect to $s$. This gives a primitive without choosing eigenvectors that might vary along the matrix path.
 
 **Step 3 — CALCULUS.** Differentiating $(\mathbf A+s\mathbf I_n)\mathbf R(s)=\mathbf I_n$ with $\mathbf A$ held fixed gives
 
@@ -691,7 +708,7 @@ $$
 =-\mathbf R(t,s)\frac{d}{dt}(\mathbf A(t))\mathbf R(t,s).
 $$
 
-At $t=t_0$, abbreviate $\mathbf R_0(s)=\mathbf R(t_0,s)$. The product rule then gives two distinct ordered terms:
+At $t=t_0$, abbreviate $\mathbf R_0(s)=\mathbf R(t_0,s)$. The product rule keeps the factors in their original order and gives
 
 $$
 \left.\frac{\partial}{\partial t}(\mathbf R(t,s)^2)\right|_{t=t_0}
@@ -719,16 +736,16 @@ $$
 -\mathbf R_0(s)\mathbf H\mathbf R_0(s)^2.
 $$
 
-Its value tends to zero as $s\to\infty$, by the bound $\|\mathbf H\|/(m_*+s)^2$. Integrating the ordered derivative terms therefore gives
+The product $\mathbf R_0(s)\mathbf H\mathbf R_0(s)$ has norm at most $\|\mathbf H\|/(m_*+s)^2$ and tends to zero as $s\to\infty$. Integrating the ordered derivative terms therefore gives
 
 $$
 \left.\frac{d}{dt}(\mathbf M(\mathbf A(t)))\right|_{t=t_0}
 =-\mathbf A_0^{-1}\mathbf H\mathbf A_0^{-1}.
 $$
 
-**Step 7 — CHECK.** Differentiating the independently established identity $\mathbf A(t)\mathbf M(\mathbf A(t))=\mathbf I_n$ also yields this ordered formula. In a fixed eigenbasis of $\mathbf A_0$ with positive eigenvalues $\lambda_i$, write $\widetilde{\mathbf H}$ for the perturbation in that basis. The derivative's $(i,j)$ entry is $-\widetilde H_{ij}/(\lambda_i\lambda_j)$, which shows why replacing the product by $-\mathbf A_0^{-2}\mathbf H$ would fail for a noncommuting perturbation. For $n=1$ the answer reduces to the scalar derivative of $1/A_0$.
+**Step 7 — CHECK.** Differentiating the independently established identity $\mathbf A(t)\mathbf M(\mathbf A(t))=\mathbf I_n$ also yields this ordered formula. In a fixed eigenbasis of $\mathbf A_0$ with positive eigenvalues $\lambda_i$, write $\widetilde{\mathbf H}$ for the perturbation in that basis. The derivative's $(i,j)$ entry is $-\widetilde H_{ij}/(\lambda_i\lambda_j)$, which shows why replacing the product by $-\mathbf A_0^{-2}\mathbf H$ would fail for a noncommuting perturbation. For $n=1$ the derivative reduces to $-H/A_0^2$, as follows by differentiating $1/A(t)$ at $t_0$.
 
-**Discussion.** A scalar integration parameter can provide a useful matrix primitive. A later perturbation requires ordered product rules and a uniform spectral gap; scalar division rules do not supply either condition.
+**Discussion.** In the $s$ derivative, the identity matrix commutes with every resolvent. The $t$ derivative introduces $\mathbf H$ instead. The two product terms retain different orders even though they combine into a single $s$ derivative.
 
 ### I4-010
 
@@ -736,7 +753,7 @@ $$
 
 **Step 2 — CHOICE.** A coordinate following the Gaussian center transfers all parameter dependence to one integration endpoint. The original-coordinate Leibniz rule gives a separate check on the cancellation between boundary motion and kernel motion.
 
-**Step 3 — CALCULUS: a relative coordinate.** Set $u=t-x$ with $t$ held fixed during integration. At $x=-L$ the new coordinate is $u=t+L$, and at $x=t$ it is zero; the derivative $dx/du=-1$ reverses the bounds. Thus, with orientation preserved for either sign of $t+L$,
+**Step 3 — CALCULUS: a relative coordinate.** For fixed $t$ the coordinate $u=t-x$ has inverse $x=t-u$. At $x=-L$ the new coordinate is $u=t+L$, and at $x=t$ it is zero. The differential $dx=-du$ reverses the bounds. Thus, with orientation preserved for either sign of $t+L$,
 
 $$
 G(t;L)=\int_0^{t+L}\exp(-u^2)\,du
@@ -796,24 +813,33 @@ $$
 
 Here $\operatorname{sgn}(v)$ is one for $v>0$ and minus one for $v<0$. The bound describes either distant limit and is not asserted at $t=-L$, where $G(-L;L)=0$ exactly.
 
-**Step 7 — CHECK.** The first derivative is strictly positive, and the second derivative changes sign at $t=-L$. Both facts agree with the shifted integral: as its upper endpoint increases it accumulates a positive Gaussian, with its largest slope at the Gaussian center. The identity $G(-L+v;L)=-G(-L-v;L)$ and the value $\frac{d}{dt}(G(t;L))|_{t=-L}=1$ check both orientation and translation. Direct original-coordinate quadrature and finite differences provide a separate numerical check.
+**Step 7 — CHECK.** The first derivative is strictly positive, and the second derivative changes sign at $t=-L$. The shifted integral explains both facts. Its slope is the value of the positive Gaussian at the upper bound and reaches its maximum when that bound equals zero. The identity $G(-L+v;L)=-G(-L-v;L)$ and the value $\left.\frac{d}{dt}(G(t;L))\right|_{t=-L}=1$ check both orientation and translation.
 
 **Discussion.** A moving integration bound can reverse the sign of an integral without invalidating its definition. Moving the coordinate with the kernel reveals a derivative that is partly concealed by cancellation in the original coordinate.
 
 ### I4-011
 
-**Step 1 — SETUP.** The aperture domain is compact and the complex integrand has magnitude one. The integral exists absolutely and has units of area, with $|F(q;a)|\le\pi a^2$. The angular reflection that reverses $\cos\theta$ conjugates the exponential, so the imaginary parts cancel. Thus $F(q;a)$ is real and even in real $q$.
+**Step 1 — SETUP.** The aperture is compact, and the exponential has magnitude one. The factor $r$ belongs to the polar area measure. The integral exists absolutely and has units of area, with $|F(q;a)|\le\pi a^2$. The angular reflection that reverses $\cos\theta$ conjugates the exponential, so the imaginary parts cancel. Thus $F(q;a)$ is real and even in real $q$.
 
 **Step 2 — CHOICE.** The exponential series converges absolutely and uniformly for $0\le r\le a$ and $0\le\theta\le2\pi$ at each fixed $q$. Its angular moments select only even powers. This identifies the special function while also producing a regular formula at zero.
 
-**Step 3 — CALCULUS: angular moments.** Odd cosine moments vanish by reflection. For nonnegative integers $m$, integration by parts gives the recurrence for even moments and its iterated value:
+**Step 3 — CALCULUS: angular moments.** Odd cosine moments vanish by reflection. For integers $m\ge0$, let $C_m=\int_0^{2\pi}(\cos\theta)^{2m}\,d\theta$. For $m\ge1$, integrating one factor of $\cos\theta$ by parts produces a vanishing boundary term and gives
 
 $$
-\int_0^{2\pi}(\cos\theta)^{2m}\,d\theta
-=2\pi\frac{(2m)!}{2^{2m}(m!)^2}.
+\begin{aligned}
+C_m&=(2m-1)\int_0^{2\pi}(\cos\theta)^{2m-2}\sin^2\theta\,d\theta\\
+&=(2m-1)(C_{m-1}-C_m).
+\end{aligned}
 $$
 
-For $m\ge1$ the recurrence multiplies the preceding even moment by $(2m-1)/(2m)$, starting from $2\pi$ at $m=0$. Integrating the exponential series termwise therefore gives
+Solving for $C_m$ and iterating from $C_0=2\pi$ yields
+
+$$
+C_m=\frac{2m-1}{2m}C_{m-1}
+=2\pi\frac{(2m)!}{2^{2m}(m!)^2},\qquad m\ge1.
+$$
+
+Integrating the exponential series termwise therefore gives
 
 $$
 \int_0^{2\pi}\exp(\mathrm i z\cos\theta)\,d\theta
@@ -852,7 +878,7 @@ $$
 
 **Step 5 — DOMAIN.** The series gives $J_1(z)=z/2+O(z^3)$ at zero, so the quotient has the stated removable limit. The oddness of $J_1$ makes this quotient even in signed $q$, as the original integral requires. No absolute value needs to be inserted into the signed denominator. The finite-domain integral and its series are smooth for every real $q$; differentiating under the integral is locally dominated by bounded powers of $r$.
 
-**Step 6 — TRICK: an explicit small-wavenumber error.** For every real $v$, the Taylor estimate for the cosine gives $|\cos v-1+v^2/2|\le v^4/24$. Also $\cos v\ge1-v^2/2$, so the same remainder is nonnegative. Applying these inequalities to $v=qr\cos\theta$ and integrating yields
+**Step 6 — TRICK: an explicit small-wavenumber error.** For every real $v$, the Taylor estimate in [T-002](TRICKS_APPENDIX.md#t-002-taylor-expansions) gives $|\cos v-1+v^2/2|\le v^4/24$. Also $\cos v\ge1-v^2/2$, so the same remainder is nonnegative. Applying these inequalities to $v=qr\cos\theta$ and integrating yields
 
 $$
 F(q;a)=\pi a^2-\frac{\pi a^4q^2}{8}+E(q;a),
@@ -872,13 +898,13 @@ $$
 
 The inequality holds for all real $q$, while it is a useful small-parameter estimate when $|qa|$ is small. Its error relative to the aperture area is at most $(qa)^4/192$.
 
-**Step 7 — CHECK.** At zero the original integrand is one, so the answer is the geometric disk area. Independently, differentiating the original integral twice at zero gives minus the disk's $x$-coordinate second moment, $-\pi a^4/4$. This agrees with the quadratic coefficient above. Scaling $r=a u$ gives $F(q;a)=a^2F(qa;1)$, also respected by the Bessel formula and the error bound. Direct angular/radial quadrature checks both signs of $q$ and the oscillatory cases.
+**Step 7 — CHECK.** At $q=0$ the exponential is one, and integrating $r\,d\theta\,dr$ gives the disk area. Independently, differentiating the original integral twice at zero gives minus the disk's $x$-coordinate second moment, $-\pi a^4/4$. This agrees with the quadratic coefficient above. Scaling $r=a u$ gives $F(q;a)=a^2F(qa;1)$, also respected by the Bessel formula and the error bound.
 
 **Discussion.** A special-function quotient can be regular at a parameter value where its displayed denominator vanishes. A series identifies that value, while a direct Taylor estimate controls the approximation without relying on a formal truncation.
 
 ### I4-012
 
-**Step 1 — SETUP.** The spectral theorem gives $\mathbf Q=\mathbf U\boldsymbol\Lambda\mathbf U^{\mathsf T}$, where $\mathbf U$ is a real orthogonal $3\times3$ matrix and $\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$ has strictly positive entries. Its unique symmetric positive-definite square root and inverse are
+**Step 1 — SETUP.** The spectral theorem gives $\mathbf Q=\mathbf U\boldsymbol\Lambda\mathbf U^{\mathsf T}$, where $\mathbf U$ is a real orthogonal $3\times3$ matrix and $\boldsymbol\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$ has strictly positive entries. The unique symmetric positive-definite square root of $\mathbf Q$ and the inverse of that root are
 
 $$
 \mathbf S=\mathbf Q^{1/2}
@@ -888,7 +914,7 @@ $$
 
 The ellipsoid is bounded, and the positive integrand is continuous on it. The original integral is finite.
 
-**Step 2 — CHOICE.** The coordinate $\mathbf u=\mathbf S\mathbf x$ converts both the quadratic form and its sublevel domain to their Euclidean versions. This treats the rotation and unequal principal axes in one map, without presuming that the original coordinates are eigenvector coordinates.
+**Step 2 — CHOICE.** The map $\mathbf u=\mathbf S\mathbf x$ turns the ellipsoid into the unit ball and the exponent into $-\|\mathbf u\|^2$. Both the rotation and the axis lengths are accounted for by the same map.
 
 **Step 3 — CALCULUS: the volume scale.** Since $\mathbf S^{\mathsf T}\mathbf S=\mathbf Q$,
 
@@ -925,7 +951,7 @@ $$
 
 Then $N(\mathbf Q)=C/\sqrt{\det\mathbf Q}$. Positivity follows from its defining positive radial integral, even though the displayed evaluation is a difference of two terms.
 
-**Step 5 — CALCULUS: a moving domain.** For every $t$ in the positive-definite interval, the same coordinate construction gives $N(\mathbf Q(t))=C(\det\mathbf Q(t))^{-1/2}$. To differentiate the determinant without a commutation assumption, factor a small symmetric perturbation as
+**Step 5 — CALCULUS: a moving domain.** For every $t$ in the positive-definite interval, the same coordinate construction gives $N(\mathbf Q(t))=C(\det\mathbf Q(t))^{-1/2}$. Factoring out $\mathbf Q_0$ in the determinant of a small symmetric perturbation gives
 
 $$
 \det(\mathbf Q_0+\epsilon\mathbf H)
@@ -944,7 +970,7 @@ This calculation includes domain motion by transforming the domain at every inpu
 
 **Step 6 — DOMAIN.** On a sufficiently small closed neighborhood of $t_0$, positive definiteness and continuous differentiability give a uniform lower eigenvalue bound $\mu>0$ and a bound on the path derivative. The determinant is then at least $\mu^3$, its reciprocal square root and derivative are bounded, and the transformed unit-ball integrand is bounded by a fixed integrable constant. Differentiating the transformed integral is therefore justified. A zero eigenvalue would produce an unbounded cylindrical sublevel set with no Gaussian decay in its null direction, giving an infinite integral; it is outside the domain used here.
 
-**Step 7 — CHECK: an off-diagonal path.** The stated matrix has eigenvalues $3+t$, $1-t$, and four, so its full positive-definite interval is $-3<t<1$. Directly,
+**Step 7 — CHECK: an off-diagonal path.** The stated matrix has eigenvalues $3+t$, $1-t$, and $4$, so its full positive-definite interval is $-3<t<1$. Directly,
 
 $$
 N(\mathbf Q(t))=\frac{C}{2\sqrt{4-(1+t)^2}},
@@ -968,7 +994,7 @@ $$
 
 The boundary consists of a smooth lateral band and two planar disks. Their joining circles have zero surface area, so they add no separate flux term. The field is smooth throughout the bounded solid and a neighborhood of its boundary.
 
-**Step 2 — CHOICE.** Circular sections give the volume directly. The lateral surface requires its own vector area element: its normal is not horizontal, and the field's axial component contributes to that flux. The cap normals are treated separately before the divergence theorem checks the total.
+**Step 2 — CHOICE.** Circular sections give the volume directly. Except at $z=0$, the lateral normal has an axial component, so the field’s axial component contributes to the flux. The cap normals are treated separately before the divergence theorem checks the total.
 
 **Step 3 — CALCULUS: the volume.** Integrating the cross-sectional areas gives
 
@@ -981,7 +1007,7 @@ $$
 \end{aligned}
 $$
 
-**Step 4 — CALCULUS: an outward lateral normal.** Parameterize the lateral band by the real column vector
+**Step 4 — CALCULUS: an outward lateral normal.** A parameterization of the lateral band is
 
 $$
 \mathbf p(\theta,z)=\begin{bmatrix}R(z)\cos\theta\\R(z)\sin\theta\\z\end{bmatrix},
@@ -1049,7 +1075,7 @@ $$
 
 The last equality uses quadrant symmetry and $\theta=\pi/2-t$ within one quadrant. The result has units of length cubed.
 
-**Step 2 — CHOICE.** The extra square of a coordinate leaves a weighted elliptic integral. A relation obtained by integrating a vanishing endpoint derivative reduces this weight to two basic complete elliptic integrals. The nearly circular limit is handled directly in the regular weighted integral, where no division by $m$ occurs.
+**Step 2 — CHOICE.** The extra square of a coordinate leaves a weighted elliptic integral. Integrating the derivative of a function that vanishes at both endpoints relates the weighted integral to two standard complete elliptic integrals. The nearly circular limit is handled directly in the regular weighted integral, where no division by $m$ occurs.
 
 **Step 3 — SETUP: the parameter convention.** For real $0\le m<1$, define
 
@@ -1059,7 +1085,7 @@ K(m)=\int_0^{\pi/2}\frac{1}{\sqrt{1-m\sin^2\theta}}\,d\theta,
 E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2\theta}\,d\theta.
 $$
 
-These are complete elliptic integrals with parameter $m$, rather than modulus $\sqrt m$; the two conventions differ in their arguments. For $j=0,1,2$ define the real auxiliary moments
+Here the argument is the parameter $m$. In the modulus convention, the argument for the same integrals would be $\sqrt m$. For $j=0,1,2$ define the real auxiliary moments
 
 $$
 L_j(m)=\int_0^{\pi/2}\frac{(\sin\theta)^{2j}}{\sqrt{1-m\sin^2\theta}}\,d\theta.
@@ -1081,7 +1107,7 @@ $$
 
 Integrating this derivative gives $K-2(1+m)L_1+3mL_2=0$.
 
-**Step 5 — ALGEBRA: reduction to complete integrals.** For $m>0$, use the two relations to eliminate the moments:
+**Step 5 — ALGEBRA: reduction to complete integrals.** For $m>0$, the moment relation determines $mL_2$. Substituting it first, followed by $L_1=(K-E)/m$, gives
 
 $$
 \begin{aligned}
@@ -1100,14 +1126,14 @@ W(a,b)=\frac{4a^3}{3m}\left((1-m)K(m)+(2m-1)E(m)\right),
 \qquad m=1-b^2/a^2\in(0,1).
 $$
 
-The numerator vanishes with $m$ near a circle, so this exact expression should not be evaluated by subtracting nearly equal terms when $m$ is very small.
+Near a circle, both $K(m)$ and $E(m)$ approach $\pi/2$. The numerator then subtracts nearly equal terms and division by $m$ amplifies the rounding error.
 
-**Step 6 — TRICK: a uniform nearly circular expansion.** Let $m_0<1$ be fixed and assume $0\le m\le m_0$. For real $0\le z\le m_0$, Taylor's theorem gives
+**Step 6 — TRICK: a uniform nearly circular expansion.** Let $m_0<1$ be fixed and assume $0\le m\le m_0$. For real $0\le z\le m_0$, Taylor’s theorem from [T-002](TRICKS_APPENDIX.md#t-002-taylor-expansions) gives
 
 $$
-\sqrt{1-z}=1-\frac z2-\frac{z^2}{8}+R_3(z),
+\sqrt{1-z}=1-\frac z2-\frac{z^2}{8}+R_2(z;0),
 \qquad
--\frac{z^3}{16(1-m_0)^{5/2}}\le R_3(z)\le0,
+-\frac{z^3}{16(1-m_0)^{5/2}}\le R_2(z;0)\le0,
 $$
 
 since the third derivative is $-3/(8(1-z)^{5/2})$. The angular even moments follow by integration by parts from $\int_0^{\pi/2}1\,d\theta=\pi/2$; the values needed here are
@@ -1142,7 +1168,7 @@ The bound includes the factor $\sin^2\theta$ from the coordinate weight; omittin
 
 **Step 1 — SETUP.** Write $\mathbf y=\mathbf x-\mathbf m$. Translation has Jacobian one, and the whole-space domain is unchanged. If $\lambda>0$ is the smallest eigenvalue of $\mathbf A$, then $\mathbf y^{\mathsf T}\mathbf A\mathbf y\ge\lambda\|\mathbf y\|^2$. The normalization kernel is bounded by $\exp(-\lambda\|\mathbf y\|^2)$, and the norm of the moment kernel is at most $\|\mathbf y\|^2\exp(-\lambda\|\mathbf y\|^2)$. Both are integrable on $\mathbb R^3$, so every matrix entry is absolutely integrable. Neither answer depends on the fixed center.
 
-**Step 2 — CHOICE.** The positive square root $\mathbf S=\mathbf A^{1/2}$ turns the exponent into an isotropic Gaussian. The coordinate vectors in the moment transform along with the measure; transforming only the exponential would lose its anisotropic matrix structure.
+**Step 2 — CHOICE.** The positive square root $\mathbf S=\mathbf A^{1/2}$ turns the density into an isotropic Gaussian in the transformed coordinates. The two factors of $\mathbf y$ in the moment will each contribute an inverse square root, preserving the directional dependence of the original density.
 
 **Step 3 — CALCULUS: normalization.** Set $\mathbf u=\mathbf S\mathbf y$. As for any positive-definite square root, $\det\mathbf S=\sqrt{\det\mathbf A}>0$ and $\mathbf y=\mathbf S^{-1}\mathbf u$. Fubini's theorem for the absolutely integrable Gaussian gives
 
@@ -1152,7 +1178,7 @@ Z(\mathbf A)=\frac{1}{\sqrt{\det\mathbf A}}
 =\frac{\pi^{3/2}}{\sqrt{\det\mathbf A}}.
 $$
 
-Here the one-dimensional integral equals $\sqrt\pi$: squaring its positive half-line version and using polar coordinates in the first quadrant gives $\pi/4$, so the full-line integral is twice $\sqrt\pi/2$.
+As in I4-010, squaring the half-line integral and using polar coordinates in the first quadrant gives $\pi/4$. The full-line integral is therefore $2\sqrt{\pi/4}=\sqrt\pi$.
 
 **Step 4 — CALCULUS AND ALGEBRA: the matrix moment.** For indices $i,j\in\{1,2,3\}$, the isotropic integral of $u_i u_j\exp(-\|\mathbf u\|^2)$ vanishes when $i\ne j$, by oddness in one coordinate and absolute integrability. Its diagonal entries use
 
@@ -1183,7 +1209,16 @@ $$
 =\frac12\mathbf A^{-1}.
 $$
 
-At any fixed path input $t_0$, write $\mathbf A_0=\mathbf A(t_0)$, $Z_0=Z(\mathbf A_0)$, and $\mathbf H=\left.\frac{d}{dt}(\mathbf A(t))\right|_{t=t_0}$. The determinant expansion and the differentiated inverse identity give, respectively,
+At any fixed path input $t_0$, write $\mathbf A_0=\mathbf A(t_0)$, $Z_0=Z(\mathbf A_0)$, and $\mathbf H=\left.\frac{d}{dt}(\mathbf A(t))\right|_{t=t_0}$. The determinant calculation in I4-012 and the inverse derivative in I4-009 apply here. With $\epsilon=t-t_0$, the first-order changes are
+
+$$
+\begin{aligned}
+\det\mathbf A(t)&=\det\mathbf A_0\left(1+\epsilon\operatorname{tr}(\mathbf A_0^{-1}\mathbf H)+o(\epsilon)\right),\\
+\mathbf A(t)^{-1}&=\mathbf A_0^{-1}-\epsilon\mathbf A_0^{-1}\mathbf H\mathbf A_0^{-1}+o(\epsilon).
+\end{aligned}
+$$
+
+The chain rule for $Z$ and the product rule for $\mathbf M$ now give
 
 $$
 \begin{aligned}
@@ -1199,13 +1234,13 @@ $$
 
 The first term in the moment derivative is the change of total Gaussian mass; normalization removes it from the covariance derivative. The factors containing $\mathbf H$ keep their order, so no assumption of simultaneous eigenvectors is needed.
 
-**Step 6 — DOMAIN: differentiating whole-space integrals.** Continuous positive definiteness supplies a fixed $\mu>0$ with $\mathbf A(t)\ge\mu\mathbf I_3$ on a sufficiently small closed neighborhood of $t_0$. Continuous differentiability also supplies $K$ with $\|\frac{d}{dt}(\mathbf A(t))\|\le K$ there, using the Euclidean operator norm. The normalization derivative kernel is bounded by $K\|\mathbf y\|^2\exp(-\mu\|\mathbf y\|^2)$, while the moment derivative kernel has matrix norm bounded by
+**Step 6 — DOMAIN: differentiating whole-space integrals.** Continuity of the positive-definite path supplies a fixed $\mu>0$ with $\mathbf A(t)\ge\mu\mathbf I_3$ on a sufficiently small closed neighborhood of $t_0$. Continuous differentiability also supplies $K$ with $\|\frac{d}{dt}(\mathbf A(t))\|\le K$ there, using the Euclidean operator norm. The normalization derivative kernel is bounded by $K\|\mathbf y\|^2\exp(-\mu\|\mathbf y\|^2)$, while the moment derivative kernel has matrix norm bounded by
 
 $$
 K\|\mathbf y\|^4\exp(-\mu\|\mathbf y\|^2).
 $$
 
-These are integrable: in spherical coordinates the latter bound has radial integral proportional to $\int_0^\infty r^6\exp(-\mu r^2)\,dr<\infty$. Differentiation under each integral is therefore justified. In particular,
+Both bounds are integrable. In spherical coordinates the second has radial integral proportional to $\int_0^\infty r^6\exp(-\mu r^2)\,dr<\infty$. Differentiation under each integral is therefore justified. In particular,
 
 $$
 \left.\frac{d}{dt}(\mathbf M(\mathbf A(t)))\right|_{t=t_0}
@@ -1215,7 +1250,7 @@ $$
 
 A zero eigenvalue would remove all Gaussian decay in its eigendirection, so the normalization and at least one second moment would diverge. A negative eigenvalue would instead cause exponential growth in an open cone. Those cases cannot be assigned the positive-definite formulas by substitution.
 
-**Step 7 — CHECK: a fourth-moment identity.** Comparing the differentiated integral with the explicit moment derivative gives the independently useful contraction
+**Step 7 — CHECK: a fourth-moment identity.** Comparing the integral in Step 6 with the result of Step 5 yields
 
 $$
 \iiint_{\mathbb R^3}\mathbf y\mathbf y^{\mathsf T}
@@ -1225,9 +1260,16 @@ $$
 +2\mathbf A_0^{-1}\mathbf H\mathbf A_0^{-1}\right).
 $$
 
-For $\mathbf A_0=\alpha\mathbf I_3$ and $\mathbf H=\mathbf I_3$, taking the trace reduces this to a radial fourth moment, and the covariance derivative becomes $-\mathbf I_3/(2\alpha^2)$ as required by differentiating $\mathbf I_3/(2\alpha)$.
+For $\mathbf A_0=\alpha\mathbf I_3$ with $\alpha>0$ and $\mathbf H=\mathbf I_3$, the trace on the right is $15Z_0/(4\alpha^2)$. On the left the trace is a radial fourth moment. Two integrations by parts recover the same value,
 
-**Step 8 — CHECK: off-diagonal covariance.** For the stated path, the full positive-definite interval is $|1+t|<\sqrt6$, since its upper block has first diagonal entry three and determinant $6-(1+t)^2$, and the third eigenvalue is four. Its off-diagonal covariance entry is
+$$
+4\pi\int_0^\infty r^6\exp(-\alpha r^2)\,dr
+=\frac{5}{2\alpha}\frac{3}{2\alpha}
+\,4\pi\int_0^\infty r^2\exp(-\alpha r^2)\,dr
+=\frac{15Z_0}{4\alpha^2}.
+$$
+
+**Step 8 — CHECK: off-diagonal covariance.** For the stated path, the full positive-definite interval is $|1+t|<\sqrt6$, since its upper block has first diagonal entry three and determinant $6-(1+t)^2$, and the third eigenvalue is four. Writing $\Sigma_{12}(t)$ for entry $(1,2)$ of $\boldsymbol\Sigma(\mathbf A(t))$ gives
 
 $$
 \Sigma_{12}(t)=-\frac{1+t}{2(6-(1+t)^2)},
@@ -1237,7 +1279,7 @@ $$
 \left.\frac{d}{dt}(\Sigma_{12}(t))\right|_{t=0}=-\frac7{50}.
 $$
 
-At zero the inverse upper block is $\frac15\begin{bmatrix}2&-1\\-1&3\end{bmatrix}$ and $Z_0=\pi^{3/2}/(2\sqrt5)$. Thus $M_{12}(\mathbf A_0)=-Z_0/10$. With the off-diagonal perturbation $\mathbf H$, the $(1,2)$ entry of $\mathbf A_0^{-1}\mathbf H\mathbf A_0^{-1}$ is $7/25$, yielding the same covariance derivative. This off-diagonal moment would be lost by treating the matrix inverse as entrywise reciprocation.
+At zero the inverse upper block is $\frac15\begin{bmatrix}2&-1\\-1&3\end{bmatrix}$ and $Z_0=\pi^{3/2}/(2\sqrt5)$. Thus $M_{12}(\mathbf A_0)=-Z_0/10$. With the off-diagonal perturbation $\mathbf H$, the $(1,2)$ entry of $\mathbf A_0^{-1}\mathbf H\mathbf A_0^{-1}$ is $7/25$, yielding the same covariance derivative. By symmetry, entry $(2,1)$ is identical. The remaining off-diagonal entries and their derivatives vanish because the matrix is block diagonal along the entire path.
 
 **Discussion.** A Gaussian's total mass and its normalized spread respond differently to a changing quadratic form. The centered matrix moment contains both effects; a uniform spectral gap justifies separating them through differentiation.
 
@@ -1245,7 +1287,7 @@ At zero the inverse upper block is $\frac15\begin{bmatrix}2&-1\\-1&3\end{bmatrix
 
 **Step 1 — SETUP.** For fixed $a,b>-1$ and $0<x<1$, the quotient is real and well defined. If $a=b$ its numerator is identically zero. Otherwise its sign is constant: it is positive when $a>b$ and negative when $a<b$, because real powers decrease with their exponent on this interval while $\ln x<0$.
 
-**Step 2 — CHOICE.** The apparent logarithmic denominator is removed by integrating in the exponent parameter. Keeping the difference intact also prevents the artificial endpoint divergences that would arise by separating its two terms near $x=1$.
+**Step 2 — CHOICE.** Integrating a power in its exponent creates the factor $1/\ln x$ and keeps the two powers together. Separating them would produce two divergent integrals near $x=1$.
 
 **Step 3 — CALCULUS: a parameter representation.** For fixed $x\in(0,1)$, differentiation in a real exponent $s$ gives $\frac{\partial}{\partial s}(x^s)=x^s\ln x$. Hence, with oriented parameter limits,
 
@@ -1285,7 +1327,7 @@ $$
 
 If $\alpha\ge0$, this tends to zero, including the case $\alpha=0$; the kernel has continuous value zero at that endpoint. If $-1<\alpha<0$, it tends to positive infinity, because $x^\alpha/|\ln x|\to\infty$. The signed kernel then tends to $+\infty$ when $a>b$ and $-\infty$ when $a<b$, although the power bound above proves integrability. Along the diagonal $a=b$, the kernel is identically zero and has zero continuous values at both endpoints even for negative equal exponents.
 
-**Step 6 — CALCULUS: the first partial derivatives.** With the other exponent fixed, the derivatives of the quotient for $0<x<1$ are $x^a$ and $-x^b$. On a sufficiently small closed parameter neighborhood, both exponents are at least a fixed $\gamma>-1$, so their absolute values are bounded by the integrable function $x^\gamma$. Differentiation under the integral gives
+**Step 6 — CALCULUS: the first partial derivatives.** With the other exponent fixed, the derivatives of the quotient for $0<x<1$ are $x^a$ and $-x^b$. On a sufficiently small closed parameter neighborhood, both exponents are at least a fixed $\gamma>-1$, so both derivative kernels have magnitude at most the integrable function $x^\gamma$. Differentiation under the integral gives
 
 $$
 \frac{\partial}{\partial a}(I(a,b))=\int_0^1x^a\,dx=\frac1{a+1},
@@ -1299,13 +1341,13 @@ These agree with differentiating the explicit logarithmic answer. Along a differ
 
 On the exact diagonal, the unsplit numerator cancels for every interior $x$, even at the separately specified boundary pair $a=b=-1$, so that zero kernel would have integral zero. This single cancellation does not prescribe a joint limit. If just $a=-1<b$, the uncanceled kernel has a negative nonintegrable $1/(x|\ln x|)$ leading behavior at zero; with just $b=-1<a$ the divergence is positive. The local domination valid strictly above minus one cannot pass uniformly through these boundary limits.
 
-**Step 8 — CHECK.** Interchanging $a,b$ negates both the integrand and answer. Equality gives zero, and the answer increases in its first argument and decreases in its second, as its kernel does. The independent coordinate $x=\exp(-u)$, with bounds $u=\infty$ to zero and reversed differential, gives
+**Step 8 — CHECK.** Interchanging $a,b$ negates both the integrand and answer. Equality gives zero, and the answer increases in its first argument and decreases in its second, as its kernel does. The substitution $x=\exp(-u)$ gives $dx=-\exp(-u)\,du$ and takes the bounds from $u=\infty$ to zero. Reversing these bounds gives
 
 $$
 I(a,b)=\int_0^\infty
 \frac{\exp(-(b+1)u)-\exp(-(a+1)u)}{u}\,du.
 $$
 
-This is a convergent difference of positive-decay exponential kernels and has value $\ln((a+1)/(b+1))$, consistent with the parameter calculation. Separating its terms would again destroy the cancellation that ensures convergence at its zero endpoint.
+This is the exponential difference in I4-001 with decay rates $b+1$ and $a+1$, in that order. Its value $\ln((a+1)/(b+1))$ confirms the sign of the answer. Separating its terms would again destroy the cancellation that ensures convergence at its zero endpoint.
 
 **Discussion.** An integrable kernel can be unbounded at an endpoint, and exact diagonal cancellation can coexist with a nonexistent joint parameter limit. A positive distance from the parameter boundary is part of the domination argument, not merely a condition on the final logarithm.

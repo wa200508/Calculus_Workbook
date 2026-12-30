@@ -1,27 +1,24 @@
 # Calculus: A Worked Review
 
-An open, graduate-oriented review book with explicit notation, method selection, domain analysis,
-and explicit intermediate calculations. Prior study of calculus is assumed.
+A graduate workbook for readers who have studied calculus. The 68 mixed
+problems ask you to choose a method, carry out the calculation and check
+where the answer holds. Another 24 exercises focus on individual rules.
+Each problem has three hints and a worked solution.
 
-**Alpha development — no stable release:** notation conventions, a comprehensive calculus methods reference,
-68 problems in four mixed sets, 24 optional reference exercises, and a purple appendix of supporting tools. Material is
-provided as-is; mathematical correctness is not guaranteed. See [the accuracy notice](DISCLAIMER.md).
-
-## Next milestone
-
-Development is now directed toward beta.1: expansion of the challenging problem
-collection, a complete mathematical audit, and reader/usability validation.
-[Beta plan](docs/BETA_PLAN.md) · [Review ledger](docs/BETA_REVIEW.md) ·
-[Current project status](PROJECT_STATUS.md).
+**Alpha development edition.** The [December review](docs/EDITORIAL_REVIEW_2026-12-29.md)
+covers the mathematics, prose, print layout and online practice pages. External
+reader trials are the next step toward beta.1. Errors may remain. See the
+[accuracy notice](DISCLAIMER.md), [beta plan](docs/BETA_PLAN.md),
+[review ledger](docs/BETA_REVIEW.md) and [project status](PROJECT_STATUS.md).
 
 ## Read and preview locally
 
 [Read the complete current book online](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
-on GitHub Pages. [Download the alpha PDF](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-alpha.7)
-for the last tagged, compiled edition. The current manuscript includes subsequent
-corrections and 40 additional problems; the PDF workflow provides the current
-compiled book as a build artifact. Each printed problem is followed immediately by
-its worked solution, with hints and page references in a separate appendix.
+on GitHub Pages or [practice with the answers hidden](https://wa200508.github.io/Calculus_Workbook/practice.html).
+The latest successful [PDF workflow run](https://github.com/wa200508/Calculus_Workbook/actions/workflows/pdf.yml)
+provides the 234-page book and four-page companion as a downloadable artifact.
+The [tagged alpha.7 PDFs](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-alpha.7)
+predate 40 problems and the latest corrections.
 
 Requirements: Node.js 22+, Python 3.10+, and pnpm 10.11.0.
 

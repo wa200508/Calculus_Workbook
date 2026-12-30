@@ -1,40 +1,28 @@
 # Mixed problem sets
 
-The problems below combine nonlinear functions, geometric constraints, parameter
-dependence, and convergence questions. Their statements specify the objects and
-the result sought; deciding how to reach that result is part of the work. Each
-problem has three hints and a complete solution that can be opened separately.
+Choose any of the 68 problems below. Each opens with its statement and three
+hints you can reveal one at a time. The worked solution explains the choice of
+method, shows the algebra, and checks the result against the original question.
 
-The [methods reference](/generated/methods) is available when a formula or its
-hypotheses need to be checked. Within a solution, the CHOICE passages explain why
-an approach is promising, while the amber DOMAIN passages examine where it is
-valid. Intermediate algebra is retained in blue, and supporting identities and
-approximations appear in purple.
+Keep the [quick reference](/generated/quick-reference) nearby, or consult the
+[methods reference](/generated/methods) for the assumptions behind a rule.
+On a narrow screen, scroll sideways within a long equation or table to see the rest.
 
-The [four-page quick reference](/generated/quick-reference) collects the notation,
-formulas, and applicability conditions used throughout these calculations.
+## Problems to try together
 
-## Selected problems
+- **Near a source.** Start with [a singular vertex](/problems/i3-007), move
+  the observation point [above the panel](/problems/i4-006), then
+  [vary the weight](/problems/i3-018). Which features of the limit survive?
+- **Matrix functions.** Compare [a matrix exponential](/problems/d4-010),
+  [a positive square root](/problems/d3-016), and
+  [an accumulated response](/problems/i4-009). Where does the order of the factors matter?
+- **Oscillation.** Compare [a finite aperture](/problems/i3-004) with
+  [one that has quadratic phase](/problems/i3-019). What changes when the
+  phase stops increasing?
 
-- [A variable power near an excluded input](/problems/d4-001)
-- [A coupled quadric and a constrained path](/problems/d4-004)
-- [An integral with two moving endpoints](/problems/d4-006)
-- [A logarithm with a parameter](/problems/i4-002)
-- [An angularly weighted logarithm](/problems/i4-004)
-- [Flux through a translated ellipsoid](/problems/i4-005)
-- [A near-source triangular panel](/problems/i4-006)
-- [A matrix exponential across a change of regime](/problems/d4-010)
-- [Energy carried by coupled tensor components](/problems/d3-009)
-- [An accumulated matrix response](/problems/i4-009)
-- [An interior-source triangular panel](/problems/i3-014)
-- [A positive matrix branch with coupled entries](/problems/d3-016)
-- [A logarithmic kernel with a moving interior pole](/problems/i3-015)
-- [A finite aperture with quadratic phase](/problems/i3-019)
-
-## Main sets: 68 worked problems
+## All 68 mixed problems
 
 <!--@include: ./generated/practice-table.inc-->
 
-Another [24 optional reference exercises](/reference-exercises) retain simpler
-local examples of individual operations. The [complete manuscript](/generated/book)
-includes all 92 problems and solutions. This workbook remains in alpha development.
+The [24 reference exercises](/reference-exercises) focus on individual rules.
+The [complete manuscript](/generated/book) includes all 92 problems and solutions.

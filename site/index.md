@@ -2,38 +2,33 @@
 layout: home
 hero:
   name: Calculus Workbook
-  text: Mixed problems. Complete worked solutions.
-  tagline: A calculus review for graduates. Explicit dependencies, method selection, domain analysis, and complete worked calculations.
+  text: A worked review
+  tagline: Practice choosing a method, carrying out the calculation, and checking where your answer holds.
   actions:
     - theme: brand
-      text: Read the full book
-      link: /generated/book
-    - theme: alt
       text: Try a problem
       link: /practice
+    - theme: alt
+      text: Read the full book
+      link: /generated/book
 features:
-  - title: Functional dependencies
-    details: Every function shows its inputs. Every operation identifies its variable. Scalars, vectors, matrices, and tensors are declared explicitly.
-    link: /generated/notation
-  - title: Method and domain analysis
-    details: Method choices and domain conditions are highlighted. Intermediate algebra is displayed in dark blue; supporting identities and approximations are purple.
-    link: /problems/i4-006
-  - title: Graduated problem support
-    details: Problem statements, three graduated hints, and complete solutions are presented separately. Stable identifiers support precise references to individual calculations.
+  - title: 68 mixed problems
+    details: Work through derivatives, fields, geometry, and integrals. Open a hint when you need one, or compare your reasoning with the full solution.
     link: /practice
+  - title: 24 reference exercises
+    details: Revisit a single calculation, from the difference quotient to a substitution that reverses the bounds of an integral.
+    link: /reference-exercises
+  - title: Four-page quick reference
+    details: Look up a formula and the conditions under which it applies. The same reference is included in the printed workbook.
+    link: /generated/quick-reference
 ---
 
-## Alpha development: a book we can keep improving
+## Where to begin
 
-The current edition contains notation conventions, a consolidated calculus methods
-reference, and 92 fully worked problems. Four mixed sets contain 68 main problems;
-24 simpler reference exercises appear in the appendices. The main sets include
-nonlinear functions, moving endpoints, complex responses, electromagnetic kernels,
-ellipsoids, hyperboloids, matrix functions, tensor contractions, singularities,
-and convergence. Supporting tricks are purple.
-This alpha workbook is provided as-is; mathematical correctness is not guaranteed.
+The [introduction](/start) suggests problems to try together. For a first
+example, consider [an angle near a branch cut](/problems/d3-003) or
+[a difference of exponential kernels](/problems/i4-001).
+
+The [current manuscript](/generated/book) includes 92 worked problems.
+The [last tagged PDFs](/downloads) predate 40 of them and subsequent corrections.
 [Read the accuracy and sharing notice](/about).
-
-[Download the last tagged alpha PDF](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-alpha.7)
-or [read the entire current manuscript on one page](/generated/book).
-The current manuscript includes corrections and 40 problems added after that fixed PDF edition.

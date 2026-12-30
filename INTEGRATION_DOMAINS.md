@@ -4,15 +4,15 @@
 
 ### I3-001 — Sine over a half-period
 
-**Objects and dependencies.** $x\in[0,\pi]$ is an independent real scalar angle in radians and the integration variable. The real scalar integrand is $q(x)=\sin x$. Evaluate $\int_0^\pi q(x)\,dx$. Assess whether the coordinate $u=g(x)=\sin x$ permits evaluation over one transformed interval without a branch partition.
+**Objects and dependencies.** The integration variable $x\in[0,\pi]$ is a real angle in radians. The real integrand is $q(x)=\sin x$. Evaluate $\int_0^\pi q(x)\,dx$. Assess whether the coordinate $u=g(x)=\sin x$ permits evaluation over one transformed interval without a branch partition.
 
 ### I3-002 — An oscillatory ratio on a finite interval
 
-**Objects and dependencies.** $x\in[0,L]$ is a real scalar integration coordinate. The fixed length $L>0$ and fixed real wavenumber $k$ satisfy $kx$ dimensionless. For $x>0$ let $q(x;k)=\sin(kx)/x$. Evaluate the real scalar number $J(k,L)=\int_0^Lq(x;k)\,dx$, stating the extension at $x=0$, the case $k=0$, and a small-$|kL|$ approximation with an error bound. The semicolon separates the varying coordinate from the fixed parameter inside the integrand.
+**Objects and dependencies.** $x\in[0,L]$ is a real scalar integration coordinate. The upper limit $L>0$ is a fixed length. The fixed real wavenumber $k$ has units of inverse length, so $kx$ is dimensionless. For $x>0$ let $q(x;k)=\sin(kx)/x$. Evaluate the dimensionless scalar $J(k,L)=\int_0^Lq(x;k)\,dx$, stating the extension at $x=0$, the case $k=0$, and a small-$|kL|$ approximation with an error bound.
 
-### I3-003 — Damping a conditionally convergent oscillatory integral
+### I3-003 — A sine kernel with vanishing damping
 
-**Objects and dependencies.** $x\ge0$ is the real integration coordinate; $k>0$ is a fixed real wavenumber. The real scalar damping parameter $\epsilon>0$ has the same units as $k$. The scalar integrand has its removable value $k$ at zero. Define
+**Objects and dependencies.** $x\ge0$ is the real integration coordinate; $k>0$ is a fixed real wavenumber. The variable damping parameter $\epsilon>0$ has the same units as $k$. The scalar integrand has its removable value $k$ at zero. Define
 
 $$
 F(\epsilon;k)=\int_0^\infty \exp(-\epsilon x)\frac{\sin(kx)}{x}\,dx.
@@ -22,7 +22,7 @@ Evaluate $F(\epsilon;k)$ using differentiation with respect to $\epsilon$. Deter
 
 ### I3-004 — A finite aperture integral at phase matching
 
-**Objects and dependencies.** $z\in[0,L]$ is a real integration coordinate and $L>0$ a fixed length. The independent real scalar $\Delta$ is a wavenumber mismatch. $\mathrm{i}^2=-1$ is fixed. Evaluate the complex scalar amplitude
+**Objects and dependencies.** $z\in[0,L]$ is a real integration coordinate and $L>0$ a fixed length. The real wavenumber mismatch $\Delta$ has units of inverse length, and $\mathrm{i}$ denotes the imaginary unit. Evaluate the complex scalar amplitude
 
 $$
 A(\Delta;L)=\int_0^L\exp(\mathrm{i}\Delta z)\,dz
@@ -32,9 +32,9 @@ including $\Delta=0$, and obtain a form that makes its magnitude and phase cente
 
 ### I3-005 — A reciprocal kernel with an interior pole
 
-**Objects and dependencies.** $x$ is a dimensionless real integration coordinate on $[-1,1]$. A fixed real scalar $a$ satisfies $-1<a<1$. The real scalar function $q(x;a)=1/(x-a)$ is undefined at $x=a$. Determine whether $\int_{-1}^1q(x;a)\,dx$ exists as an ordinary improper integral, and evaluate its Cauchy principal value with equal exclusions $a-\delta,a+\delta$ for real $\delta>0$ small enough. Describe what happens when $a$ is an endpoint.
+**Objects and dependencies.** $x$ is a dimensionless real integration coordinate on $[-1,1]$. A fixed real scalar $a$ satisfies $-1<a<1$. The real scalar function $q(x;a)=1/(x-a)$ is undefined at $x=a$. Determine whether $\int_{-1}^1q(x;a)\,dx$ exists as an ordinary improper integral, and evaluate its Cauchy principal value by excluding $(a-\delta,a+\delta)$ and taking $\delta\downarrow0$. Describe what happens when $a$ is an endpoint.
 
-### I3-006 — Near a line source: differentiation under an integral
+### I3-006 — The potential near a finite line source
 
 **Objects and dependencies.** $s\in[-L,L]$ is a real scalar source coordinate, with fixed real length $L>0$. The independent real scalar observation distance is $\rho>0$. The real dimensionless scalar kernel integral is
 
@@ -42,11 +42,11 @@ $$
 P(\rho;L)=\int_{-L}^L\frac{1}{\sqrt{\rho^2+s^2}}\,ds.
 $$
 
-Evaluate $P(\rho;L)$, find $\frac{\partial}{\partial\rho}\left(P(\rho;L)\right)$ with $L$ held fixed both from the closed form and under the integral sign, and describe the limit $\rho\downarrow0$. A constant charge and permittivity prefactor would convert $P$ into an electrostatic potential.
+For a uniformly charged segment, the electrostatic potential is proportional to $P(\rho;L)$. Evaluate $P(\rho;L)$ and describe its behavior as $\rho\downarrow0$. With $L$ fixed, calculate $\frac{\partial}{\partial\rho}\left(P(\rho;L)\right)$ both from the closed form and by differentiating under the integral sign.
 
 ### I3-007 — A weakly singular CEM panel integral
 
-**Objects and dependencies.** Independent real dimensionless coordinates $x,y$ describe the triangle $T=\{(x,y):0\le y\le x\le1\}$. The real scalar integrand is $q(x,y)=1/\sqrt{x^2+y^2}$ away from $(0,0)$. Evaluate
+**Objects and dependencies.** In a model from computational electromagnetics (CEM), independent dimensionless real coordinates $x,y$ describe the triangle $T=\{(x,y):0\le y\le x\le1\}$. The real scalar integrand is $q(x,y)=1/\sqrt{x^2+y^2}$ away from $(0,0)$. Evaluate
 
 $$
 K=\int_0^1\int_0^x\frac{1}{\sqrt{x^2+y^2}}\,dy\,dx
@@ -62,17 +62,17 @@ $$
 W(a,b,c)=\iiint_E\exp(-q(x,y,z))\,dx\,dy\,dz.
 $$
 
-The error function, if needed, is defined for real scalar $s$ by $\operatorname{erf}(s)=\frac{2}{\sqrt\pi}\int_0^s\exp(-t^2)\,dt$, where $t$ is a dummy real integration variable. Show the transformed domain and the volume Jacobian, not only the transformed exponential.
+The error function, if needed, is defined for real scalar $s$ by $\operatorname{erf}(s)=\frac{2}{\sqrt\pi}\int_0^s\exp(-t^2)\,dt$, where $t$ is a dummy real integration variable. Show the transformed domain, volume Jacobian, and exponential.
 
-### I3-009 — Finite and infinite surface area of a hyperboloid
+### I3-009 — A band on a one-sheet hyperboloid
 
-**Objects and dependencies.** The fixed real length is $\ell>0$ and the fixed real cutoff parameter is $U\ge0$. Independent dimensionless real parameters satisfy $-U\le u\le U$, $0\le v<2\pi$. Define the real column vector
+**Objects and dependencies.** The fixed parameters are a length $\ell>0$ and a dimensionless cutoff $U\ge0$. Independent dimensionless real parameters satisfy $-U\le u\le U$, $0\le v<2\pi$. Define the real column vector
 
 $$
 \mathbf r(u,v)=\begin{bmatrix}\ell\cosh(u)\cos(v)\\\ell\cosh(u)\sin(v)\\\ell\sinh(u)\end{bmatrix}.
 $$
 
-Find the real scalar area $S(U;\ell)$ of this band on $x^2+y^2-z^2=\ell^2$. Determine whether the complete one-sheet hyperboloid has finite area. The angular seam is counted once.
+Find the real scalar area $S(U;\ell)$ of this band on $x^2+y^2-z^2=\ell^2$. Determine whether the complete one-sheet hyperboloid has finite area. Count the angular seam once.
 
 ### I3-010 — A squared aperture kernel
 
@@ -86,7 +86,7 @@ with the integrand extended to $a^2$ at $x=0$. Evaluate $Q(a)$ for every real $a
 
 ### I3-011 — A logarithmic moment at an endpoint
 
-**Objects and dependencies.** $x\in(0,1]$ is a dimensionless real integration coordinate. The requested output is the real scalar improper integral
+**Objects and dependencies.** $x\in(0,1]$ is a dimensionless real integration coordinate. Consider the real improper integral
 
 $$
 M=\int_0^1\frac{\ln^2x}{1+x}\,dx.
@@ -130,7 +130,7 @@ $$
 K(x_0,y_0)=\iint_T\frac{1}{\sqrt{(x-x_0)^2+(y-y_0)^2}}\,dx\,dy.
 $$
 
-Partition the panel around its source and specify a map, domain, and Jacobian for each part. Reduce the integral to nonsingular one-dimensional integrals and obtain an explicit real expression. Justify the treatment of the source and provide an independent check; merely applying the vertex map from I3-007 to the whole panel is insufficient.
+Partition the panel around its source and specify a map, domain, and Jacobian for each part. Reduce the integral to nonsingular one-dimensional integrals and obtain an explicit real expression. Justify the treatment of the source and check the answer independently.
 
 ### I3-015 — A logarithmic kernel with a moving interior pole
 
@@ -161,14 +161,14 @@ using a complete elliptic integral whose convention is defined explicitly. Find 
 
 ### I3-018 — A panel with a linearly varying weight
 
-**Objects and dependencies.** Independent real dimensionless coordinates describe $T=\{(x,y):0\le y\le x\le1\}$. The real scalars $\alpha,\beta,\gamma$ are fixed and need not be positive. The independent real observation distance is $h\ge0$. Define the real scalar
+**Objects and dependencies.** Independent real dimensionless coordinates describe $T=\{(x,y):0\le y\le x\le1\}$. The real scalars $\alpha,\beta,\gamma$ are fixed and need not be positive. The independent real observation distance $h\ge0$ is measured in the same dimensionless coordinates. Define the real scalar
 
 $$
 L(h;\alpha,\beta,\gamma)=\iint_T
 \frac{\alpha+\beta x+\gamma y}{\sqrt{x^2+y^2+h^2}}\,dx\,dy.
 $$
 
-At $h=0$ the origin is excluded and the integral is interpreted as an absolutely convergent improper integral when it exists. Evaluate all three zero-distance moments exactly. For positive $h$, reduce the calculation to nonsingular one-dimensional quadrature by performing the radial integrations explicitly. Determine the right derivative at zero and give a quantitative bound explaining how vanishing weight at the vertex changes the local regularity. State when taking a parameter derivative under the original area integral at zero is justified.
+At $h=0$, exclude the origin and establish absolute convergence. Evaluate the three moments corresponding to the weights $1$, $x$, and $y$ exactly at this distance. For positive $h$, reduce the calculation to nonsingular one-dimensional quadrature by performing the radial integrations explicitly. Determine the right derivative at zero and give a quantitative bound explaining how vanishing weight at the vertex changes the local regularity. State when taking a parameter derivative under the original area integral at zero is justified.
 
 ### I3-019 — A finite aperture with quadratic phase
 
@@ -210,7 +210,7 @@ Give an exact representation in terms of Fresnel functions defined locally. For 
 
 1. The two sides of the pole must have finite limits separately for the ordinary improper integral to exist.
 2. The antiderivative on either side is $\ln|x-a|$.
-3. Equal logarithmic divergences cancel only under the specified principal-value prescription.
+3. Before taking limits, write the sum with separate left and right cutoffs. Which term vanishes when they are equal?
 
 ### I3-006
 
@@ -222,7 +222,7 @@ Give an exact representation in terms of Fresnel functions defined locally. For 
 
 1. On the triangle, $v=y/x$ runs from zero to one for $x>0$.
 2. The absolute determinant of the coordinate Jacobian is $u$.
-3. One power of $u$ cancels the $1/R$ singularity. A $1/R^2$ kernel retains a logarithmically divergent $u$ integral.
+3. The distance from the origin is $u\sqrt{1+v^2}$. Compare the powers of $u$ left after including the Jacobian in each case.
 
 ### I3-008
 
@@ -269,8 +269,8 @@ Give an exact representation in terms of Fresnel functions defined locally. For 
 ### I3-015
 
 1. Subtract $\ln a$ from the numerator before treating the pole; the resulting quotient has a removable value at $x=a$.
-2. The coordinate $t=x/a$ turns the regularized numerator into $\ln t$. A primitive of $\ln t/(t-1)$ is a real dilogarithm with argument $1-t$.
-3. Differentiating suitable combinations of dilogarithms proves the identities needed to expose the endpoint limits without complex logarithms.
+2. The coordinate $t=x/a$ turns the regularized numerator into $\ln t$. Check the sign by differentiating $-\operatorname{Li}_2(1-t)$ using the definition in I4-002.
+3. To replace the large negative argument, differentiate $\operatorname{Li}_2(1-1/a)+\operatorname{Li}_2(1-a)$ and determine the integration constant as $a\uparrow1$.
 
 ### I3-016
 
@@ -300,11 +300,11 @@ Give an exact representation in terms of Fresnel functions defined locally. For 
 
 ### I3-001
 
-**Step 1 — SETUP.** The input and integration variable is the real angle $x\in[0,\pi]$, and the output integral is a real number. The function $\sin x$ is continuous throughout this interval.
+**Step 1 — SETUP.** The continuous function $\sin x$ is positive on $0<x<\pi$, so its integral over this half-period is a finite positive number.
 
-**Step 2 — CHOICE.** The map $g(x)=\sin x$ is not one-to-one on the full interval. The substitution rule for an integrand $h(g(x))\frac{d}{dx}(g(x))$ cannot be applied directly: the original integrand is $\sin x$, not $h(\sin x)\cos x$ for a single globally defined $h$ here. An inverse-coordinate substitution instead needs two branches.
+**Step 2 — CHOICE.** The points $x$ and $\pi-x$ have the same sine and opposite cosines. An integrand of the form $h(\sin x)\cos x$ would therefore cancel between the two halves of the interval. Here the contributions add. To use $u=\sin x$ as a coordinate we must account for both inverse branches.
 
-**Step 3 — CALCULUS.** On $0\le x<\pi/2$, the inverse is $x_1(u)=\arcsin u$, with derivative $1/\sqrt{1-u^2}$ and limits $u=0$ to $u=1$. On $\pi/2<x\le\pi$, the inverse is $x_2(u)=\pi-\arcsin u$, with derivative $-1/\sqrt{1-u^2}$ and limits $u=1$ to $u=0$. The inverse derivatives are singular at $u=1$, so both transformed integrals are improper there:
+**Step 3 — CALCULUS AND DOMAIN.** On $0\le x<\pi/2$, the inverse is $x_1(u)=\arcsin u$, with derivative $1/\sqrt{1-u^2}$ and limits $u=0$ to $u=1$. On $\pi/2<x\le\pi$, the inverse is $x_2(u)=\pi-\arcsin u$, with derivative $-1/\sqrt{1-u^2}$ and limits $u=1$ to $u=0$. The inverse derivatives are singular at $u=1$, so both transformed integrals are improper there:
 
 $$
 \int_0^\pi\sin x\,dx
@@ -319,7 +319,7 @@ $$
 =2\lim_{b\uparrow1}\left(-\sqrt{1-b^2}+1\right)=2.
 $$
 
-**Step 5 — CHECK.** Direct integration gives $[-\cos x]_0^\pi=2$. The integral represents a positive area. The equal transformed endpoints arose because the coordinate map retraced its values, not because the two halves of the integral canceled. By contrast, $\int_0^\pi\sin x\cos x\,dx=0$ legitimately follows from the direct chain-rule substitution, which does not require an inverse map.
+**Step 5 — CHECK.** Direct integration gives $\left.-\cos x\right|_{x=0}^{x=\pi}=2$. The equal transformed endpoints reflect the fact that the coordinate retraces its values. For the related integral $\int_0^\pi\sin x\cos x\,dx=\int_0^0u\,du=0$, the extra cosine supplies the derivative required by the chain rule. That substitution needs no inverse.
 
 **Discussion.** Equal transformed endpoints are meaningful only after the transformed integrand and the applicable substitution theorem have been identified. A folding coordinate map can conceal multiplicity and orientation.
 
@@ -327,7 +327,7 @@ $$
 
 **Step 1 — SETUP.** $x$ is a real length coordinate, $k$ and $L$ are fixed, and the integral is a real dimensionless scalar. The defining formula at $x>0$ has a continuous extension $q(0;k)=k$, including $k=0$.
 
-**Step 2 — CHOICE.** The numerator's derivative does not match a substitution that turns this into an elementary sine primitive. The ratio leads to a special function instead. For $k\ne0$, $u=g(x;k)=kx$ is a valid invertible linear coordinate, with real scalar inverse $x=h(u;k)=u/k$.
+**Step 2 — CHOICE.** For $k\ne0$ the dimensionless coordinate $u=g(x;k)=kx$ has inverse $x=h(u;k)=u/k$. The factor $1/k$ in the differential cancels the factor $k$ in $1/x$, so the parameters enter only through the transformed upper limit.
 
 **Step 3 — CALCULUS.** With $k$ held fixed, the coordinate derivatives are $\frac{\partial}{\partial x}\left(g(x;k)\right)=k$ and $\frac{\partial}{\partial u}\left(h(u;k)\right)=1/k$. The transformed bounds are $u=0$ to $u=kL$. Thus
 
@@ -350,7 +350,7 @@ J(k,L)=kL-\frac{k^3L^3}{18}+E(k,L),\qquad
 |E(k,L)|\le\frac{|k|^5L^5}{600}.
 $$
 
-**Step 5 — CHECK.** With respect to the real endpoint $L$, the fundamental theorem gives $\frac{\partial}{\partial L}(J(k,L))=\sin(kL)/L$ for $L>0$. This agrees with the special-function expression. The integral is odd in $k$, and the approximation preserves that property. Small $|kL|$ controls the stated error; a small value of $k$ alone is insufficient when $L$ is large.
+**Step 5 — CHECK.** Allowing $L$ to vary with $k$ held fixed, the fundamental theorem gives $\frac{\partial}{\partial L}(J(k,L))=\sin(kL)/L$ for $L>0$. This agrees with the special-function expression. The integral is odd in $k$, and the approximation preserves that property. Small $|kL|$ controls the stated error; a small value of $k$ alone is insufficient when $L$ is large.
 
 **Discussion.** A familiar sine inside a ratio need not have an elementary antiderivative. A special-function definition and a controlled approximation are valid, distinct forms of a solution.
 
@@ -385,7 +385,7 @@ $$
 F(\epsilon;k)=\frac{\pi}{2}-\arctan(\epsilon/k)=\arctan(k/\epsilon).
 $$
 
-**Step 7 — DOMAIN: the undamped limit.** Absolute domination by $|\sin(kx)|/x$ is unavailable on the infinite interval. For any real $A>0$, let $f_\epsilon(x)=\exp(-\epsilon x)/x$, including $\epsilon=0$. This positive function decreases to zero. Integration by parts against the bounded primitive $-\cos(kx)/k$ gives, for $B>A$,
+**Step 7 — DOMAIN: the undamped limit.** The natural bound $|\sin(kx)|/x$ is not integrable on the half-line, as Step 8 shows. Instead, we estimate the signed tails. For any real $A>0$, let $f_\epsilon(x)=\exp(-\epsilon x)/x$, including $\epsilon=0$. This positive function decreases to zero. Integration by parts against the bounded primitive $-\cos(kx)/k$ gives, for $B>A$,
 
 $$
 \left|\int_A^B f_\epsilon(x)\sin(kx)\,dx\right|
@@ -393,14 +393,14 @@ $$
 =\frac{2f_\epsilon(A)}{k}\le\frac{2}{kA}.
 $$
 
-The same uniform tail bound holds as $B\to\infty$. On the finite interval $[0,A]$, the integrands converge under a bounded domination as $\epsilon\downarrow0$. Finite-interval convergence plus the uniform tail bound justifies the limit:
+Because $2/(kA)$ tends to zero independently of $B$ and $\epsilon$, the Cauchy criterion gives convergence even without damping. On $[0,A]$ the integrands are bounded by $k$, so dominated convergence applies there. Combining the finite interval and tail estimates gives
 
 $$
 \int_0^\infty\frac{\sin(kx)}{x}\,dx
 =\lim_{\epsilon\downarrow0}F(\epsilon;k)=\frac{\pi}{2},\qquad k>0.
 $$
 
-**Step 8 — CHECK: absolute convergence fails.** In the coordinate $u=kx$, each interval $[n\pi+\pi/6,n\pi+5\pi/6]$ has $|\sin u|\ge1/2$. For integers $n\ge1$, its contribution to $\int|\sin u|/u\,du$ is at least $1/[3(n+1)]$. The harmonic lower bound diverges. Thus the undamped integral is conditionally convergent. Its differentiated damping integral at $\epsilon=0$ would contain $\int_0^\infty\sin(kx)\,dx$, whose ordinary limit does not exist. The interchange valid for positive damping is not valid at the endpoint.
+**Step 8 — CHECK: absolute convergence fails.** In the coordinate $u=kx$, each interval $[n\pi+\pi/6,n\pi+5\pi/6]$ has $|\sin u|\ge1/2$. For integers $n\ge1$, its contribution to $\int|\sin u|/u\,du$ is at least $1/[3(n+1)]$. The harmonic lower bound diverges. Thus the undamped integral is conditionally convergent. The closed form gives the right derivative $-1/k$ at $\epsilon=0$. Differentiating the kernel there would give a truncated integral $\int_0^B-\sin(kx)\,dx=(\cos(kB)-1)/k$, which has no limit as $B\to\infty$. The endpoint derivative exists even though differentiation under the integral fails.
 
 **Discussion.** Oscillatory cancellation can make an integral converge without absolute convergence. A limit at the edge of a parameter domain needs its own argument.
 
@@ -408,7 +408,7 @@ $$
 
 **Step 1 — SETUP.** The real coordinate $z$ is integrated from zero to the fixed length $L$. The mismatch $\Delta$ is a real parameter. The amplitude is complex scalar-valued and has units of length.
 
-**Step 2 — CHOICE.** A complex exponential can be integrated componentwise with respect to the real coordinate. The case $\Delta=0$ is separated before division by the parameter.
+**Step 2 — CHOICE.** A complex exponential can be integrated componentwise with respect to the real coordinate. Division by $\Delta$ in the primitive requires a separate calculation at phase matching.
 
 **Step 3 — CALCULUS.** For $\Delta\ne0$, a primitive in $z$ is $\exp(\mathrm{i}\Delta z)/(\mathrm{i}\Delta)$, so
 
@@ -433,7 +433,7 @@ A(\Delta;L)=L\exp(\mathrm{i}\Delta L/2)\operatorname{sinc}_0(\Delta L/2),\qquad
 |A(\Delta;L)|=L|\operatorname{sinc}_0(\Delta L/2)|.
 $$
 
-**Step 6 — CHECK.** The limiting value at zero is $L$, and $|A|\le L$ follows independently from the triangle inequality for the original integral. The exponential locates the phase center at the midpoint; when the real sinc factor is negative it contributes an additional phase of $\pi$. At its zeros the amplitude is zero and its phase is undefined.
+**Step 6 — CHECK.** The limiting value at zero is $L$, and $|A|\le L$ follows independently from the triangle inequality for the original integral. The exponential locates the phase center at the midpoint $z=L/2$. A negative sinc factor adds $\pi$ to the phase. At $\Delta=2\pi n/L$ for a nonzero integer $n$, the amplitude vanishes and its phase is undefined.
 
 **Discussion.** A quotient singularity introduced by a parameterized antiderivative may be removable even though the formula with division is undefined there. Phase still needs separate treatment at amplitude zeros.
 
@@ -441,9 +441,9 @@ $$
 
 **Step 1 — SETUP.** $x$ is the integration variable; the fixed real pole location $a$ is inside $(-1,1)$. The scalar function is continuous on each side of $a$ but not at $a$.
 
-**Step 2 — CHOICE.** The ordinary improper integral requires two separate finite limits. The antiderivative $\ln|x-a|$ is valid on each connected side, and does not justify crossing the pole in one endpoint subtraction.
+**Step 2 — CHOICE.** The ordinary improper integral requires two separate finite limits. The antiderivative $\ln|x-a|$ applies on each side separately. A single endpoint subtraction across $a$ would conceal both divergences.
 
-**Step 3 — CALCULUS.** For positive real cutoffs $\delta_-,\delta_+$,
+**Step 3 — CALCULUS.** With $0<\delta_-<1+a$ and $0<\delta_+<1-a$, the separate limits as the cutoffs decrease to zero are
 
 $$
 \begin{aligned}
@@ -452,7 +452,7 @@ $$
 \end{aligned}
 $$
 
-The ordinary integral does not exist. The expression $-\infty+\infty$ has no assigned value.
+Adding the truncated expressions leaves $\ln(\delta_-/\delta_+)$ in addition to the endpoint terms. The two independent limits fail, so the ordinary integral does not exist.
 
 **Step 4 — ALGEBRA: the specified principal value.** Setting both cutoffs equal to a real scalar $\delta$ before taking the limit gives
 
@@ -464,7 +464,7 @@ $$
 
 The ratio is positive for $-1<a<1$.
 
-**Step 5 — CHECK.** At $a=0$, the principal value is zero by odd symmetry. If instead $\delta_-=\lambda\delta_+$ with a fixed real $\lambda>0$, the coupled limit differs by $\ln\lambda$. This shows why a limiting prescription matters. At $a=1$ or $a=-1$, only a one-sided endpoint divergence remains and the stated interior symmetric principal value is unavailable. A finite-part regularization would be another explicitly defined operation.
+**Step 5 — CHECK.** At $a=0$, the principal value is zero by odd symmetry. If instead $\delta_-=\lambda\delta_+$ with a fixed real $\lambda>0$, the coupled limit differs by $\ln\lambda$. This shows why a limiting prescription matters. At $a=1$ the integral diverges to $-\infty$, and at $a=-1$ it diverges to $+\infty$. There is no second side at either endpoint to form the stated symmetric principal value. A finite-part regularization would be another explicitly defined operation.
 
 **Discussion.** Cancellation of divergences is a prescription, not proof that an ordinary improper integral exists. Symmetry is useful only after the definition of the integral is fixed.
 
@@ -508,11 +508,9 @@ $$
 The derivative with respect to $s$ of $s/\sqrt{\rho^2+s^2}$ is $\rho^2/(\rho^2+s^2)^{3/2}$, with $\rho$ fixed. Endpoint evaluation thus gives
 
 $$
--\frac{1}{\rho}\left[\frac{s}{\sqrt{\rho^2+s^2}}\right]_{s=-L}^{s=L}
+-\frac{1}{\rho}\left.\frac{s}{\sqrt{\rho^2+s^2}}\right|_{s=-L}^{s=L}
 =-\frac{2L}{\rho\sqrt{\rho^2+L^2}}.
 $$
-
-The square brackets here delimit endpoint evaluation, not a derivative operand or an object type.
 
 **Step 6 — CHECK AND DOMAIN.** For small positive $\rho/L$, the potential grows like $2\ln(2L/\rho)$ and its derivative like $-2/\rho$. At $\rho=0$ the original kernel is $1/|s|$ and its integral diverges. The positive-distance justification is not uniform through the line source. For large $\rho/L$, $P(\rho;L)$ behaves like $2L/\rho$, as expected from the nearly constant kernel across the short source segment.
 
@@ -522,7 +520,7 @@ The square brackets here delimit endpoint evaluation, not a derivative operand o
 
 **Step 1 — SETUP.** The integral is a real nonnegative area integral on the triangle, with the origin excluded and approached by a limit. The dimensionless map is $x(u,v)=u$, $y(u,v)=uv$. It is one-to-one for $u>0$, with inverse $u=x$, $v=y/x$.
 
-**Step 2 — CHOICE.** The new coordinate $u$ measures distance toward the singular vertex while $v$ describes direction inside the triangle. The Jacobian may compensate the kernel's singularity. The edge $u=0$ collapses to the vertex and is handled by a limit.
+**Step 2 — CHOICE.** For each slope $v$, the coordinate $u$ is proportional to the distance from the singular vertex. The Jacobian may compensate the kernel's singularity. The edge $u=0$ collapses to the vertex and is handled by a limit.
 
 **Step 3 — CALCULUS.** The real $2\times2$ coordinate Jacobian is
 
@@ -554,7 +552,7 @@ $$
 
 No oscillatory or signed cancellation is available in this nonnegative example.
 
-**Step 6 — CHECK.** The transformed $1/R$ integrand is bounded between $1/\sqrt2$ and one on a unit square, so the answer lies between those numbers; $\ln(1+\sqrt2)$ does. This vertex example illustrates the Duffy coordinate idea used in singular panel integration. More general CEM kernels, interior source positions, and vector testing functions require their own transformations and convergence analysis.
+**Step 6 — CHECK.** The transformed integrand $1/\sqrt{1+v^2}$ is bounded between $1/\sqrt2$ and one on a unit square, so the answer lies between those numbers; $\ln(1+\sqrt2)$ does. This vertex example illustrates the Duffy coordinate idea used in singular panel integration. For an interior source, the rays hit three different edges. I3-014 shows how the map changes in that case.
 
 **Discussion.** The word singular does not determine integrability. The kernel, the dimension of the integration measure, and the coordinate Jacobian must be considered together.
 
@@ -562,7 +560,7 @@ No oscillatory or signed cancellation is available in this nonnegative example.
 
 **Step 1 — SETUP.** The independent Cartesian coordinates are real. The integrand is a positive scalar and the answer has units of volume. All semiaxes are fixed and positive, so the domain is compact with no integrand singularity.
 
-**Step 2 — CHOICE.** The ellipsoidal quadratic form suggests scaling to the unit ball, followed by spherical coordinates. The transformed domain and measure are changed along with the function.
+**Step 2 — CHOICE.** The ellipsoidal quadratic form suggests scaling to the unit ball, followed by spherical coordinates. The scaling contributes the product of the three semiaxes, and spherical coordinates supply the radial weight.
 
 **Step 3 — CALCULUS: coordinate map.** Independent real coordinates satisfy $0\le r\le1$, $0\le\theta\le\pi$, $0\le\varphi<2\pi$. Define
 
@@ -614,7 +612,7 @@ $$
 W(a,b,c)=abc\left(\pi^{3/2}\operatorname{erf}(1)-\frac{2\pi}{\exp(1)}\right).
 $$
 
-On the ellipsoid, $0\le q\le1$, so the result must lie between $4\pi abc/(3\exp(1))$ and the unweighted volume $4\pi abc/3$. The dimensionless coefficient is approximately $2.381$, within those bounds. A determinant without its absolute value would incorrectly make volume depend on orientation if a coordinate direction were reversed.
+On the ellipsoid, $0\le q\le1$, so the result must lie between $4\pi abc/(3\exp(1))$ and the unweighted volume $4\pi abc/3$. The dimensionless coefficient rounds to $2.381$ to three decimal places, within those bounds. A determinant without its absolute value would incorrectly make volume depend on orientation if a coordinate direction were reversed.
 
 **Discussion.** A nonlinear integrand can become radial after a linear geometric change. The Jacobian supplies the volume scale and the radial power; dropping either changes the problem.
 
@@ -655,7 +653,7 @@ $$
 S(U;\ell)=2\pi\ell^2\left(T\sqrt{1+2T^2}+\frac{\operatorname{arsinh}(\sqrt2T)}{\sqrt2}\right),\qquad T=\sinh U.
 $$
 
-**Step 7 — CHECK AND DOMAIN.** Differentiation of $B(t)$ with respect to $t$ gives $\sqrt{1+2t^2}$, verifying the primitive. At $U=0$ the area is zero, and for small $U$ it behaves as $4\pi\ell^2U$. As $U\to\infty$, $T\to\infty$ and already $T\sqrt{1+2T^2}\to\infty$, so the complete surface has infinite area. The finite-band calculation cannot supply a finite area for the unbounded surface by leaving off its limits.
+**Step 7 — CHECK AND DOMAIN.** Differentiation of $B(t)$ with respect to $t$ gives $\sqrt{1+2t^2}$, verifying the primitive. At $U=0$ the area is zero, and for small $U$ it behaves as $4\pi\ell^2U$. As $U\to\infty$, $T\to\infty$ and already $T\sqrt{1+2T^2}\to\infty$, so the complete surface has infinite area. In fact the dominant term is $2\sqrt2\pi\ell^2T^2$, since $\operatorname{arsinh}(\sqrt2T)$ grows only logarithmically.
 
 **Discussion.** A regular surface can have infinite total area. Coordinate smoothness and convergence of an integral over a noncompact domain answer different questions.
 
@@ -701,14 +699,14 @@ The right difference quotient at zero is $\pi/2$ and the left one is $-\pi/2$. T
 
 **Step 5 — DOMAIN: the parameter derivative.** For each fixed $x>0$, differentiation of the kernel gives $\sin(2ax)/x$, with limiting value $2a$ at $x=0$. If $a\ne0$, its ordinary improper integral is $\pi\operatorname{sgn}(a)/2$, agreeing with the evaluated derivative. Here $\operatorname{sgn}(a)$ equals one for positive $a$ and minus one for negative $a$.
 
-This derivative integral is conditionally, rather than absolutely, convergent. Nevertheless, differentiation can be justified locally away from zero. For $A>0$, integration by parts against a bounded cosine primitive gives
+By I3-003 this derivative integral converges conditionally. Nevertheless, differentiation can be justified locally away from zero. For $A>0$, integration by parts against a bounded cosine primitive gives
 
 $$
 \left|\int_A^\infty\frac{\sin(2ax)}x\,dx\right|
 \le\frac1{|a|A}.
 $$
 
-On a neighborhood of a fixed $a_0\ne0$, $|a|\ge|a_0|/2$, so these derivative tails converge uniformly. Finite-interval differentiation followed by this uniform tail limit is valid. At zero that argument fails: the pointwise kernel derivative is zero, but the integral has no two-sided derivative. There is also no integrable absolute domination of all derivative kernels near zero. For any fixed $b>0$ and $x\ge\pi/(4b)$, the admissible choice $a=\pi/(4x)$ gives $|\sin(2ax)|/x=1/x$.
+On a neighborhood of a fixed $a_0\ne0$, $|a|\ge|a_0|/2$, so the derivative tails converge uniformly. The truncated integrals converge at $a_0$ by Step 1. The theorem on uniform convergence of derivatives therefore permits differentiation of their limit on this neighborhood. At zero the pointwise kernel derivative vanishes, but the integral has no two-sided derivative. There is also no integrable absolute domination of all derivative kernels near zero. On any interval $0\le a\le b$ with $b>0$, the choice $a=\pi/(4x)$ gives $|\sin(2ax)|/x=1/x$ whenever $x\ge\pi/(4b)$. Even if a common majorant is assumed only almost everywhere for each $a$, the same bound follows by taking a countable dense set of parameters and using continuity in $a$.
 
 **Step 6 — CHECK.** For a finite positive cutoff $L$, positivity and the tail bound give the directly usable estimate
 
@@ -718,7 +716,7 @@ $$
 
 As a separate finite-interval check, the expansion $\sin(ax)/x=a+O(a^3x^2)$ at fixed $L$ gives the truncated integral $a^2L+O(a^4L^3)$ as $a\to0$. It has zero slope at zero, while the full integral has a cusp. The missing behavior comes from lengths comparable to $1/|a|$, which leave every fixed finite integration interval.
 
-**Discussion.** Absolute convergence of an integral does not ensure absolute convergence of its parameter derivative. A nonzero-parameter interchange may be justified by oscillatory tails while failing at an exceptional parameter.
+**Discussion.** Absolute convergence of an integral does not ensure absolute convergence of its parameter derivative. The oscillatory tail estimate works locally on either side of $a=0$, but loses its force precisely where the cusp appears.
 
 ### I3-011
 
@@ -730,7 +728,7 @@ $$
 \frac1{1+x}=\sum_{n=0}^{N-1}(-1)^nx^n+(-1)^N\frac{x^N}{1+x}.
 $$
 
-**Step 3 — CALCULUS.** For an integer $n\ge0$, put $x=\exp(-t)$, with inverse differential $dx=-\exp(-t)\,dt$. The bounds reverse from $t=\infty$ to zero, and
+**Step 3 — CALCULUS.** For an integer $n\ge0$, the substitution $x=\exp(-t)$ gives $dx=-\exp(-t)\,dt$. As $x$ runs from zero to one, $t$ decreases from infinity to zero. Reversing the bounds gives
 
 $$
 \int_0^1x^n\ln^2x\,dx
@@ -738,7 +736,7 @@ $$
 =\frac{2}{(n+1)^3}.
 $$
 
-For the last equality, integration by parts first replaces the integral by $2/(n+1)$ times $\int_0^\infty t\exp(-(n+1)t)\,dt$; a second integration by parts gives $1/(n+1)^2$. All boundary terms vanish because the exponential dominates these fixed powers of $t$.
+For the last equality, integration by parts first replaces the integral by $2/(n+1)$ times $\int_0^\infty t\exp(-(n+1)t)\,dt$; a second integration by parts gives $1/(n+1)^2$. The factors $t^2$ and $t$ vanish at zero, and exponential decay makes both boundary terms vanish at infinity.
 
 **Step 4 — ALGEBRA: exact remainder.** Multiplication of the finite identity by $\ln^2x$ and integration give
 
@@ -786,7 +784,7 @@ $$
 =\exp(-T)(T^2+2T+2).
 $$
 
-Quadrature of this nonsingular representation agrees with the alternating sum within the stated errors. Independently, $1/2\le1/(1+x)\le1$ gives $1\le M\le2$, consistent with the answer.
+For example, at $T=30$ the tail is less than $10^{-10}$. As a separate check, $1/2\le1/(1+x)\le1$ gives $1\le M\le2$, consistent with the answer.
 
 **Discussion.** A logarithmically singular endpoint need not prevent a useful series calculation. Integrating absolute term bounds or retaining a finite exact remainder supplies the justification that a formal geometric expansion alone lacks.
 
@@ -819,7 +817,7 @@ $$
 =a\left(\frac1\delta-1\right)\longrightarrow0.
 $$
 
-A fixed multiple $ca$ does not capture all the mass: the limiting remainder beyond it is $\pi/2-\arctan c$, which tends to zero only as $c\to\infty$. An integrable majorant independent of $a$ near zero is unavailable. For $0<x<b$, maximization over $0<a\le b$ includes $a=x$ and gives the nonintegrable envelope $1/(2x)$.
+A fixed multiple $ca$ does not capture all the mass: the limiting remainder beyond it is $\pi/2-\arctan c$, which tends to zero only as $c\to\infty$. An integrable majorant independent of $a$ near zero is unavailable. For $0<x<b\le1$ the maximum over $0<a\le b$ occurs at $a=x$ and equals $1/(2x)$, by $x^2+a^2\ge2ax$. This envelope is nonintegrable. Equivalently, any common integrable bound near zero would force the integral to tend to zero by dominated convergence.
 
 **Step 5 — CALCULUS: differentiation at positive distance.** Around any fixed $a_0>0$, the kernel and its $a$ derivative are continuous on a compact rectangle with $a\ge a_0/2$. Differentiation under the integral is justified there:
 
@@ -848,7 +846,7 @@ E(a)=-\int_0^a\frac{t^4}{1+t^2}\,dt,\qquad
 -\frac{a^5}{5}\le E(a)\le0.
 $$
 
-In particular this supplies a small-parameter approximation through the cubic term with an explicit error bound, rather than only a formal expansion.
+The cubic approximation therefore overestimates $F(a)$ by at most $a^5/5$.
 
 **Step 7 — CHECK AND EXTENSION.** The continuous scalar extension has $F(0)=\pi/2$ and right derivative $-1$, as the expansion shows. Assigning the kernel its pointwise value zero for $a=0$ and $x>0$ instead gives an integral equal to zero; any assigned value at $x=0$ leaves that integral unchanged. That assignment does not produce the continuous extension of the integrated function. At the ordinary parameter value $a=1$, the original integral and the formula both give $\pi/4$, while the derivative gives $-1/2$.
 
@@ -912,7 +910,7 @@ $$
 
 The quotient inside it has derivative $(dR\cos\theta+R^2)/(d+R\cos\theta)^2$. Multiplication by the arctangent derivative gives exactly the displayed line integrand. Therefore its integral is $\phi(2\pi)-\phi(0)=0$, independently confirming the disk calculation.
 
-**Step 6 — CHECK: excision and orientation.** Choose a real radius $0<\rho<\min(A,B)$ and remove the centered disk of radius $\rho$ from the ellipse's interior at height $z_0$. On the remaining surface the field is smooth and its curl is zero. The induced boundary consists of the outer ellipse counterclockwise and the inner circle clockwise. Stokes' theorem gives
+**Step 6 — CHECK: excision and orientation.** For $0<\rho<\min(A,B)$, the centered disk of radius $\rho$ lies inside the ellipse at height $z_0$. Removing its interior leaves a surface with two boundary components. The field is smooth with zero curl on the remaining surface. An upward normal induces a counterclockwise orientation on the outer ellipse and a clockwise orientation on the inner circle. Stokes' theorem gives
 
 $$
 0=\oint_E\mathbf F\cdot d\mathbf r
@@ -931,7 +929,7 @@ $$
 \int_0^{2\pi}\int_0^\epsilon\frac1r\,r\,dr\,d\theta=2\pi\epsilon.
 $$
 
-The area singularity is therefore locally integrable. Away from that disk the integrand is continuous on a compact set, so the complete integral is finite. Nonnegativity permits monotone exhaustions of the source, without a signed cancellation prescription.
+The area singularity is therefore locally integrable. Away from that disk the integrand is continuous on a compact set, so the complete integral is finite. As the excluded disk shrinks to the source, the integral over the remaining panel increases to the full integral by monotone convergence.
 
 **Step 2 — CHOICE: a source-centered partition.** The counterclockwise vertices are
 
@@ -1033,7 +1031,13 @@ G(x)=\operatorname{arsinh}\left(\frac{x-y_0}{|x-x_0|}\right)
 +\operatorname{arsinh}\left(\frac{y_0}{|x-x_0|}\right).
 $$
 
-Thus $K=\int_0^1G(x)\,dx$. The logarithmic divergence at $x=x_0$ is integrable; it is not evaluated as a finite inner integral there. For stable numerical comparison, use $x=x_0-x_0t^2$ on the left and $x=x_0+(1-x_0)t^2$ on the right, with $0\le t\le1$. Both resulting integrands extend to zero at $t=0$, since $t|\ln t|\to0$. This Cartesian reduction is independent of the three source-edge maps and agrees with their answer.
+The slice at $x=x_0$ has an infinite inner integral. Since $G(x)=-2\ln|x-x_0|+O(1)$ near this slice, the outer integral still converges. Tonelli’s theorem gives $K=\int_0^1G(x)\,dx$. Substituting $x=x_0-x_0t^2$ on the left and $x=x_0+(1-x_0)t^2$ on the right gives the independent formula
+
+$$
+K=\int_0^1 2t\left(x_0G(x_0-x_0t^2)+(1-x_0)G(x_0+(1-x_0)t^2)\right)\,dt.
+$$
+
+Since $t|\ln t|\to0$, the transformed integrand extends continuously to zero at $t=0$. It is suitable for direct quadrature.
 
 Reflection $(x,y)\mapsto(1-y,1-x)$ also preserves the triangle and distance, so $K(x_0,y_0)=K(1-y_0,1-x_0)$. The explicit formula exchanges $K_1,K_2$ and leaves $K_3$ unchanged under that reflection. At the centroid $(x_0,y_0)=(2/3,1/3)$ it simplifies to
 
@@ -1043,13 +1047,13 @@ K\left(\frac23,\frac13\right)
 +\frac{\sqrt2}{3}\operatorname{arsinh}(3).
 $$
 
-**Discussion.** An interior source requires several maps with the source at their common collapsed edge. Their positive Jacobians cancel the weak radial singularity while retaining the distinct geometry of each outer edge.
+**Discussion.** Each of the three maps collapses one edge of its parameter square to the source. This accounts for the same radial singularity in every subtriangle, while the three different outer edges determine the remaining integrals.
 
 ### I3-015
 
-**Step 1 — SETUP AND DOMAIN.** For a fixed interior $a$, the logarithm is integrable at zero because $x-a$ stays bounded away from zero there. At the pole the numerator tends to the nonzero number $\ln a<0$. The left one-sided integral diverges to $+\infty$ and the right one diverges to $-\infty$. The ordinary improper integral therefore does not exist. The equal-exclusion prescription in the statement is needed to assign a principal value.
+**Step 1 — SETUP AND DOMAIN.** For $0<x<a/2$, the kernel has magnitude at most $2|\ln x|/a$. This is integrable at zero. At the pole the numerator tends to the nonzero number $\ln a<0$. The left one-sided integral diverges to $+\infty$ and the right one diverges to $-\infty$. The ordinary improper integral therefore does not exist. The equal-exclusion prescription in the statement is needed to assign a principal value.
 
-**Step 2 — CHOICE.** Subtract the pole's numerator value:
+**Step 2 — CHOICE.** Subtracting the value of the numerator at the pole separates the singular part from a removable quotient,
 
 $$
 \frac{\ln x}{x-a}
@@ -1076,16 +1080,23 @@ $$
 \operatorname{Li}_2(s)=-\int_0^s\frac{\ln(1-t)}t\,dt.
 $$
 
-The integrand inside this definition has limiting value $-1$ at zero. For $s=1$ its logarithmic endpoint is integrable. Thus the definition involves no complex logarithm on its stated domain. For $s<1$, $s\ne0$, its derivative is $-\ln(1-s)/s$, with derivative one at zero by continuity. The value at $s=1$ is finite, but its left derivative diverges.
+The quotient $\ln(1-t)/t$ tends to $-1$ at zero, before the exterior minus sign is applied. For $s=1$ its logarithmic endpoint is integrable. Thus the definition involves no complex logarithm on its stated domain. For $s<1$, $s\ne0$, its derivative is $-\ln(1-s)/s$, with derivative one at zero by continuity. The value at $s=1$ is finite, but its left derivative diverges.
 
-In the regularized integral put $t=x/a$. Its bounds are zero and $1/a$, and the removable point becomes $t=1$:
+In the regularized integral, $t=x/a$ gives $dx=a\,dt$. Its bounds are zero and $1/a$, and the removable point becomes $t=1$. Hence
 
 $$
 \int_0^1\frac{\ln x-\ln a}{x-a}\,dx
 =\int_0^{1/a}\frac{\ln t}{t-1}\,dt.
 $$
 
-The derivative of $-\operatorname{Li}_2(1-t)$ is $\ln t/(t-1)$. Endpoint evaluation therefore gives the exact real expression
+The minus sign in the primitive follows from the chain rule. For $t>0$ with $t\ne1$,
+
+$$
+\frac{d}{dt}\left(-\operatorname{Li}_2(1-t)\right)
+=-\frac{\ln t}{1-t}=\frac{\ln t}{t-1}.
+$$
+
+At $t=1$ the derivative equals one. Endpoint evaluation now gives
 
 $$
 J(a)=\ln a\ln\left(\frac{1-a}{a}\right)
@@ -1094,27 +1105,32 @@ $$
 
 The last argument is negative, within the real domain just defined.
 
-**Step 4 — ALGEBRA: exposing the endpoint behavior.** Two identities remove the large negative argument. Direct differentiation with respect to $a\in(0,1)$ shows that
+**Step 4 — ALGEBRA: exposing the endpoint behavior.** To remove the large negative argument, consider the combinations
 
 $$
-\operatorname{Li}_2\left(1-\frac1a\right)
-+\operatorname{Li}_2(1-a)+\frac12\ln^2a
+\begin{aligned}
+U(a)&=\operatorname{Li}_2\left(1-\frac1a\right)+\operatorname{Li}_2(1-a)+\frac12\ln^2a,\\
+V(a)&=\operatorname{Li}_2(a)+\operatorname{Li}_2(1-a)+\ln a\ln(1-a).
+\end{aligned}
 $$
 
-has derivative zero; its limit at $a\uparrow1$ is zero. Similarly, the derivative of
+The derivative rule from Step 3 gives, for $0<a<1$,
 
 $$
-\operatorname{Li}_2(a)+\operatorname{Li}_2(1-a)
-+\ln a\ln(1-a)
+\begin{aligned}
+\frac{d}{da}(U(a))&=\frac{\ln a}{a(a-1)}+\frac{\ln a}{1-a}+\frac{\ln a}{a}=0,\\
+\frac{d}{da}(V(a))&=-\frac{\ln(1-a)}{a}+\frac{\ln a}{1-a}
++\frac{\ln(1-a)}{a}-\frac{\ln a}{1-a}=0.
+\end{aligned}
 $$
 
-is zero, and its limit at $a\downarrow0$ is $\operatorname{Li}_2(1)$. Substituting these two identities in the previous answer yields
+Both functions are constant. Letting $a\uparrow1$ in $U$ gives $U(a)=0$. Letting $a\downarrow0$ in $V$ gives $V(a)=\operatorname{Li}_2(1)$ because $\ln a\ln(1-a)$ tends to zero. Substituting these two identities in the previous answer yields
 
 $$
 J(a)=2\operatorname{Li}_2(1)-\operatorname{Li}_2(a)-\frac12\ln^2a.
 $$
 
-Here $\operatorname{Li}_2(1)=\sum_{m=1}^\infty m^{-2}=\pi^2/6$ is the standard Basel constant. The series follows by integrating the nonnegative geometric expansion in the defining integral; the integral definition already specifies the constant without requiring its closed value. Equivalently,
+Here $\operatorname{Li}_2(1)=\sum_{m=1}^\infty m^{-2}=\pi^2/6$ is the standard Basel constant. Expanding $-\ln(1-t)=\sum_{m=1}^{\infty}t^m/m$ for $0\le t<1$ and integrating after division by $t$ gives the series by monotone convergence. The simplified result is
 
 $$
 J(a)=\frac{\pi^2}{3}-\operatorname{Li}_2(a)-\frac12\ln^2a.
@@ -1127,7 +1143,7 @@ $$
 \lim_{a\uparrow1}J(a)=\operatorname{Li}_2(1)=\frac{\pi^2}{6}.
 $$
 
-With the pole exactly at zero, the ordinary integral is $\int_0^1\ln x/x\,dx=-\infty$, by its primitive $\ln^2x/2$. With the pole at one, the quotient $\ln x/(x-1)$ has removable value one at $x=1$ and is integrable at zero. Its ordinary integral is
+With the pole exactly at zero, the primitive $\ln^2x/2$ shows that $\int_0^1\ln x/x\,dx$ diverges to $-\infty$. With the pole at one, the quotient $\ln x/(x-1)$ has removable value one at $x=1$ and is integrable at zero. Its ordinary integral is
 
 $$
 \int_0^1\frac{-\ln x}{1-x}\,dx
@@ -1146,13 +1162,13 @@ J(1/2)=\int_0^2\frac{\ln t}{t-1}\,dt
 =\frac{\pi^2}{4}.
 $$
 
-For the last equality, the alternating series for $\operatorname{Li}_2(-1)$ separates its even and odd terms to give $-\operatorname{Li}_2(1)/2$. This checks the sign and constant independently of the simplified $a$-formula. Numerical integration of the nonsingular subtracted quotient supplies another check without balancing two large pole contributions.
+The series for $\operatorname{Li}_2(s)$ extends to $s=-1$ by the summable bound $1/m^2$ on its terms. Separating the even terms, which sum to $\operatorname{Li}_2(1)/4$, from the odd terms gives $\operatorname{Li}_2(-1)=-\operatorname{Li}_2(1)/2$. This checks the sign and constant independently of the simplified $a$-formula.
 
 **Discussion.** Subtracting the numerator at a pole separates a prescribed principal value from an ordinary convergent calculation. A pole approaching an endpoint may retain its divergence or become removable, depending on the numerator.
 
 ### I3-016
 
-**Step 1 — SETUP.** The ellipsoid is a compact smooth surface. Its level-set gradient cannot vanish on the surface, so any degeneracy in an angular parameterization must be distinguished from a surface singularity. Use independent real angles $0\le\theta\le\pi$ and $0\le\varphi<2\pi$ in
+**Step 1 — SETUP.** The ellipsoid is a compact smooth surface. Its level-set gradient cannot vanish on the surface, so any degeneracy in an angular parameterization must be distinguished from a surface singularity. The independent real angles $0\le\theta\le\pi$ and $0\le\varphi<2\pi$ give the parameterization
 
 $$
 \mathbf r(\theta,\varphi)=\begin{bmatrix}
@@ -1164,14 +1180,15 @@ The output is real scalar area, with no orientation sign.
 
 **Step 2 — CHOICE.** This parameterization is the diagonal linear scaling of a unit sphere. A tangent cross product, rather than a volume determinant, supplies its surface measure. Reflection in each coordinate plane reduces the area calculation to eight identical octants.
 
-**Step 3 — CALCULUS.** The two tangent columns are
+**Step 3 — CALCULUS.** The two tangent vectors are
 
 $$
-\frac{\partial}{\partial\theta}(\mathbf r)=
-\begin{bmatrix}a\cos\theta\cos\varphi\\b\cos\theta\sin\varphi\\-c\sin\theta\end{bmatrix},
-\qquad
-\frac{\partial}{\partial\varphi}(\mathbf r)=
-\begin{bmatrix}-a\sin\theta\sin\varphi\\b\sin\theta\cos\varphi\\0\end{bmatrix}.
+\begin{aligned}
+\frac{\partial}{\partial\theta}(\mathbf r(\theta,\varphi))
+&=\begin{bmatrix}a\cos\theta\cos\varphi\\b\cos\theta\sin\varphi\\-c\sin\theta\end{bmatrix},\\
+\frac{\partial}{\partial\varphi}(\mathbf r(\theta,\varphi))
+&=\begin{bmatrix}-a\sin\theta\sin\varphi\\b\sin\theta\cos\varphi\\0\end{bmatrix}.
+\end{aligned}
 $$
 
 Their ordered cross product is
@@ -1184,15 +1201,17 @@ ab\sin\theta\cos\theta
 \end{bmatrix}.
 $$
 
-Define the real unit column $\mathbf n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)^{\mathsf T}$ and fixed real matrix $\mathbf M=\operatorname{diag}(bc,ac,ab)$. On the full angular domain the cross-product length is $\sin\theta\,g(\theta,\varphi)$, where
+Let $\mathbf n(\theta,\varphi)=[\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta]^{\mathsf T}$ be the unit radial vector on the sphere and $\mathbf M=\operatorname{diag}(bc,ac,ab)$ the fixed matrix of area scales. On the full angular domain the cross-product length is $\sin\theta\,g(\theta,\varphi)$, where
 
 $$
-g(\theta,\varphi)=\|\mathbf M\mathbf n\|
-=\sqrt{b^2c^2\sin^2\theta\cos^2\varphi
+\begin{aligned}
+g(\theta,\varphi)&=\|\mathbf M\mathbf n(\theta,\varphi)\|\\
+&=\sqrt{b^2c^2\sin^2\theta\cos^2\varphi
 +a^2c^2\sin^2\theta\sin^2\varphi+a^2b^2\cos^2\theta}.
+\end{aligned}
 $$
 
-**Step 4 — RESULT AND ALGEBRA.** Put $\ell=\pi/2$ and $f(\theta,\varphi)=\sin\theta\,g(\theta,\varphi)$. The explicit finite quadrature is
+**Step 4 — ALGEBRA AND RESULT.** Let $\ell=\pi/2$ and $f(\theta,\varphi)=\sin\theta\,g(\theta,\varphi)$. By reflection symmetry the full area is
 
 $$
 S(a,b,c)=8\int_0^\ell\int_0^\ell f(\theta,\varphi)\,d\varphi\,d\theta.
@@ -1208,7 +1227,7 @@ $$
 
 As $a,b,c$ tend to the same positive length $r$, the function $g$ tends uniformly to $r^2$. The area tends to $8r^2\int_0^\ell\int_0^\ell\sin\theta\,d\varphi\,d\theta=4\pi r^2$. The uniform bound above also supplies domination for this limiting calculation.
 
-**Step 6 — CALCULUS: a rigorous numerical error bound.** For positive integers $N,M$, let $\Delta\theta=\ell/N$, $\Delta\varphi=\ell/M$, and use the midpoint sum
+**Step 6 — CALCULUS: a rigorous numerical error bound.** For positive integers $N,M$, let $\Delta\theta=\ell/N$ and $\Delta\varphi=\ell/M$. The composite midpoint approximation is
 
 $$
 S_{N,M}=8\Delta\theta\Delta\varphi
@@ -1216,22 +1235,26 @@ S_{N,M}=8\Delta\theta\Delta\varphi
 f\left((i+\tfrac12)\Delta\theta,(j+\tfrac12)\Delta\varphi\right).
 $$
 
-Since $g=\|\mathbf M\mathbf n\|>0$, differentiation of the norm and the Cauchy--Schwarz inequality give
+To bound the variation within each cell, vary one angle $u$ at a time, holding the other fixed. Write $\mathbf w(\theta,\varphi)=\mathbf M\mathbf n(\theta,\varphi)$ and $\mathbf v_u=\frac{\partial}{\partial u}(\mathbf w(\theta,\varphi))$. The two angular derivatives of the unit vector have lengths $1$ and $\sin\theta$, respectively, so $\|\mathbf v_\theta\|\le ab$ and $\|\mathbf v_\varphi\|\le ab\sin\theta$. Abbreviating $\mathbf w(\theta,\varphi)$ by $\mathbf w$, we have $g=\|\mathbf w\|\ge bc>0$. The Cauchy–Schwarz inequality gives
 
 $$
-|\partial_\theta g|\le\|\mathbf M\partial_\theta\mathbf n\|\le ab,
-\qquad
-|\partial_\varphi g|\le\|\mathbf M\partial_\varphi\mathbf n\|\le ab\sin\theta.
+\left|\frac{\partial}{\partial u}(g(\theta,\varphi))\right|
+=\frac{|\mathbf w\cdot\mathbf v_u|}{\|\mathbf w\|}
+\le\|\mathbf v_u\|.
 $$
 
-Here $\|\partial_\theta\mathbf n\|=1$ and $\|\partial_\varphi\mathbf n\|=\sin\theta$. On the octant rectangle it follows that
+The product rule on the octant rectangle then yields
 
 $$
-|\partial_\theta f|\le ab(\sin\theta+\cos\theta)\le\sqrt2ab,
-\qquad |\partial_\varphi f|\le ab\sin^2\theta\le ab.
+\begin{aligned}
+\left|\frac{\partial}{\partial\theta}(f(\theta,\varphi))\right|
+&\le ab(\sin\theta+\cos\theta)\le\sqrt2ab,\\
+\left|\frac{\partial}{\partial\varphi}(f(\theta,\varphi))\right|
+&\le ab\sin^2\theta\le ab.
+\end{aligned}
 $$
 
-Within a single cell, integrate the bound on the difference between $f$ and its midpoint value. The average distances from the midpoint in the two coordinate directions are $\Delta\theta/4$ and $\Delta\varphi/4$. Summing over the rectangle and multiplying by eight gives
+The mean value theorem bounds the change in $f$ from the midpoint by the sum of these bounds times the corresponding coordinate distances. The average distances are $\Delta\theta/4$ and $\Delta\varphi/4$. Summing over the rectangle and multiplying by eight gives
 
 $$
 \begin{aligned}
@@ -1242,9 +1265,33 @@ $$
 \end{aligned}
 $$
 
-This is a conservative absolute error bound in units of area. For a requested tolerance $\eta>0$, any $N,M$ making its right-hand side at most $\eta$ provide a certified quadrature enclosure. One explicit choice is $N=M\ge\pi^3ab(\sqrt2+1)/(4\eta)$, rounded up to a positive integer. Floating-point evaluation error, if material, is additional to this mathematical quadrature bound.
+**Step 7 — CALCULUS: a sharper bound for fine grids.** The first estimate ignores cancellation on opposite sides of the midpoint. To exploit it, write $\mathbf a_u=\frac{\partial^2}{\partial u^2}(\mathbf w(\theta,\varphi))$. For either angle, the second derivative of $\mathbf n$ has length at most one, so $\|\mathbf a_u\|\le ab$. Differentiating the norm a second time gives, with $g=g(\theta,\varphi)$ on the right,
 
-**Step 7 — CHECK.** In the spherical case the integrand becomes $r^2\sin\theta$, and its exact integral recovers $4\pi r^2$ without an elliptic formula. Independently, exchanging two physical axes cannot change the area: the full-sphere norm expression is invariant under the corresponding permutation of the components of $\mathbf n$, even though a chosen octant parameterization looks different. Numerically refined midpoint sums can be compared using the explicit error bounds of both sums, rather than treating their agreement alone as proof of an error estimate.
+$$
+\frac{\partial^2}{\partial u^2}(g(\theta,\varphi))
+=\frac{\mathbf w\cdot\mathbf a_u}{g}
++\frac{\|\mathbf v_u\|^2-(\mathbf w\cdot\mathbf v_u)^2/g^2}{g}.
+$$
+
+The first term has magnitude at most $ab$. The second is nonnegative and at most $(ab)^2/(bc)=ab(a/c)$. In differentiating $f=\sin\theta\,g$ twice in $\theta$, the extra terms have combined magnitude at most $ab+2ab$. In $\varphi$ there are no extra terms. Thus bounds for the two pure second derivatives of $f$ are $B_\theta=ab(4+a/c)$ and $B_\varphi=ab(1+a/c)$.
+
+On a cell of width $\Delta$, the linear Taylor term integrates to zero about its midpoint. If the second derivative has magnitude at most $B$, the remaining error in the cell average is at most
+
+$$
+\frac{B}{2\Delta}\int_{-\Delta/2}^{\Delta/2}t^2\,dt
+=\frac{B\Delta^2}{24}.
+$$
+
+Applying this estimate first in $\varphi$ at each $\theta$ and then in $\theta$ at each sampled $\varphi$ bounds the error by the sum of the two contributions. Restoring the area factor $8\ell^2$ gives
+
+$$
+|S-S_{N,M}|
+\le\frac{\pi^4}{48}\left(\frac{B_\theta}{N^2}+\frac{B_\varphi}{M^2}\right).
+$$
+
+For example, when $(a,b,c)=(3,2,1)$ in a common length unit, the bounds are $42$ and $24$. With $N=M=367$ the quadrature error is less than $0.001$ square units. Both estimates concern exact arithmetic. Any rounding error must be accounted for separately.
+
+**Step 8 — CHECK.** In the spherical case the integrand becomes $r^2\sin\theta$, and its exact integral recovers $4\pi r^2$ without an elliptic formula. Exchanging two physical axes leaves the area unchanged because the corresponding permutation of the components of $\mathbf n$ preserves the full-sphere measure. Numerically refined midpoint sums can be compared using the explicit error bounds of both sums, rather than treating their agreement alone as proof of an error estimate.
 
 **Discussion.** An explicit bounded quadrature with a controlled error is a complete representation of a surface area. Coordinate degeneracies and approximation accuracy can be resolved without forcing an elementary antiderivative.
 
@@ -1282,13 +1329,16 @@ K(m)=\int_0^{\pi/2}\frac1{\sqrt{1-m\sin^2u}}\,du,
 \qquad 0\le m<1.
 $$
 
-Put $u=\theta/2$ in the original integral and use reflection symmetry of $\cos^2u$ over $[0,\pi]$. A further replacement of $u$ by $\pi/2-u$ on a half interval gives
+The substitution $u=\theta/2$ gives $d\theta=2\,du$. Reflection about $\pi/2$ then halves the interval, and replacing $u$ by $\pi/2-u$ converts the cosine to a sine. Thus
 
 $$
-P(\rho,z;a)=\frac4dK(m).
+\begin{aligned}
+P(\rho,z;a)&=\frac2d\int_0^\pi\frac{du}{\sqrt{1-m\cos^2u}}\\
+&=\frac4d\int_0^{\pi/2}\frac{du}{\sqrt{1-m\sin^2u}}=\frac4dK(m).
+\end{aligned}
 $$
 
-This definition uses $m$ where a modulus-based convention writes $\kappa^2$. In particular, the NIST DLMF function denoted $K(\kappa)$ equals the present $K(\kappa^2)$.
+The NIST Digital Library of Mathematical Functions (DLMF) uses the modulus as the argument. Its $K(\kappa)$ equals the present $K(\kappa^2)$.
 
 **Step 4 — ALGEBRA AND CHECK: the axis.** At $\rho=0$, the parameter is zero and $K(0)=\pi/2$, so
 
@@ -1316,7 +1366,14 @@ P(\rho,z;a)=\frac4d\left(
 +O\left(\frac{\delta^2}{d^2}\ln\left(\frac d\delta\right)\right)\right).
 $$
 
-For fixed $a>0$ and $\delta\downarrow0$, $\rho\to a$ and $d=2a+O(\delta)$. Replacing $d$ by $2a$ in the leading expression changes it by at most a constant times $\delta\ln(a/\delta)/a^2$, which tends to zero. Consequently the particularly simple geometric form is
+The reverse triangle inequality applied to $(a+\rho,z)$ and $(2a,0)$ gives $|d-2a|\le\delta$. For fixed $\delta>0$ the leading term, viewed as a function of a length $s$, has derivative
+
+$$
+\frac{d}{ds}\left(\frac4s\ln\left(\frac{4s}{\delta}\right)\right)
+=\frac4{s^2}\left(1-\ln\left(\frac{4s}{\delta}\right)\right).
+$$
+
+For $\delta<a$, both $d$ and $2a$ lie in $[a,3a]$. The mean value theorem bounds the change on replacing $d$ by $2a$ by $4\delta(1+\ln(12a/\delta))/a^2$, which tends to zero at fixed $a$. This gives
 
 $$
 P(\rho,z;a)=\frac2a\ln\left(\frac{8a}{\delta}\right)+o(1),
@@ -1333,7 +1390,7 @@ $$
 \frac{2\pi}{d}\le P(\rho,z;a)\le\frac{2\pi}{\delta}.
 $$
 
-The exact axis result lies within these bounds. Direct angular quadrature away from the ring provides an independent check on the elliptic normalization.
+On the axis $d=\delta$, so both bounds coincide with the exact answer.
 
 **Discussion.** The same geometric distance that identifies the excluded source supplies the complementary elliptic modulus. Converting that convention correctly preserves both the logarithmic coefficient and its constant.
 
@@ -1348,7 +1405,7 @@ $$
 
 The right-hand side has a finite area integral, as the vertex calculation in I3-007 establishes. Thus signed weights cause no ambiguity: the integral is absolutely convergent even at zero distance, and dominated convergence in $h$ is available for the values themselves.
 
-**Step 2 — CHOICE.** Use independent coordinates $0<u\le1$, $0\le v\le1$ with $x=u$, $y=uv$. The real Jacobian determinant is $u>0$. Define the positive scalar $c(v)=\sqrt{1+v^2}$, so the denominator becomes $\sqrt{c(v)^2u^2+h^2}$. The constant and linear weight parts require two different radial moments.
+**Step 2 — CHOICE.** The coordinates $x=u$, $y=uv$ map $0<u\le1$, $0\le v\le1$ onto the triangle with its vertex removed. The real Jacobian determinant is $u>0$. Define the positive scalar $c(v)=\sqrt{1+v^2}$, so the denominator becomes $\sqrt{c(v)^2u^2+h^2}$. The constant and linear weight parts require two different radial moments.
 
 **Step 3 — CALCULUS: radial primitives for positive distance.** For fixed $v$ abbreviate $c=c(v)>0$ and let
 
@@ -1365,14 +1422,20 @@ A_0(v,h)=\frac{\sqrt{c^2+h^2}-h}{c^2}
 =\frac1{\sqrt{c^2+h^2}+h}.
 $$
 
-For the second, put $w=cu/h$. Then
+For the second, $w=cu/h$ gives $du=(h/c)\,dw$ and hence
 
 $$
 A_1(v,h)=\frac{h^2}{c^3}\int_0^{c/h}\frac{w^2}{\sqrt{1+w^2}}\,dw.
 $$
 
-The identity $w^2=(1+w^2)-1$ and one integration by parts give the primitive
-$\bigl(w\sqrt{1+w^2}-\operatorname{arsinh}(w)\bigr)/2$. Consequently
+The derivative of $w\sqrt{1+w^2}$ is $(1+2w^2)/\sqrt{1+w^2}$. Subtracting the derivative of $\operatorname{arsinh}(w)$ and dividing by two gives the required integrand. Thus
+
+$$
+\int_0^{c/h}\frac{w^2}{\sqrt{1+w^2}}\,dw
+=\left.\frac{w\sqrt{1+w^2}-\operatorname{arsinh}(w)}{2}\right|_{w=0}^{w=c/h}.
+$$
+
+Consequently
 
 $$
 A_1(v,h)=\frac{\sqrt{c^2+h^2}}{2c^2}
@@ -1424,21 +1487,21 @@ $$
 \le\frac{h^2}{2}\operatorname{arsinh}\left(\frac{\sqrt2}{h}\right),
 $$
 
-using $1\le c(v)\le\sqrt2$. Integration in $v$, including the signs of the fixed weights by absolute values, yields
+using $1\le c(v)\le\sqrt2$. Integrating in $v$ uses $\int_0^1 c(v)^{-2}\,dv=\arctan(1)=\pi/4$. The triangle inequality gives
 
 $$
 \begin{aligned}
-\left|L(h)-L(0)+\frac{\pi\alpha}{4}h\right|
-\le\frac{h^2}{2}\left(
+&\left|L(h;\alpha,\beta,\gamma)-L(0;\alpha,\beta,\gamma)+\frac{\pi\alpha}{4}h\right|\\
+&\qquad\le\frac{h^2}{2}\left(
 |\alpha|+(|\beta|+|\gamma|)\operatorname{arsinh}\left(\frac{\sqrt2}{h}\right)
 \right).
 \end{aligned}
 $$
 
-The suppressed arguments in $L(h)$ and $L(0)$ are the same fixed weights. Since $h\operatorname{arsinh}(\sqrt2/h)\to0$, the right derivative exists and is
+Since $h\operatorname{arsinh}(\sqrt2/h)\to0$, the right derivative exists and is
 
 $$
-\left.\frac{\partial}{\partial h}L(h;\alpha,\beta,\gamma)\right|_{h=0^+}
+\left.\frac{\partial}{\partial h}\left(L(h;\alpha,\beta,\gamma)\right)\right|_{h=0^+}
 =-\frac{\pi\alpha}{4}.
 $$
 
@@ -1446,7 +1509,7 @@ Only the weight at the vertex controls this derivative. If $\alpha=0$, the chang
 
 **Step 6 — DOMAIN: when the area derivative can pass through zero.** At a fixed positive $h$, ordinary finite-domain differentiation is justified by a positive lower bound on the denominator. At $h=0$, the pointwise right derivative of the kernel at every nonzero panel point is zero. If $\alpha\ne0$, its area integral is zero while the evaluated right derivative is $-\pi\alpha/4$, so passing the derivative through the area integral fails.
 
-For $\alpha=0$ let $R=\sqrt{x^2+y^2}$ and $C=\sqrt{\beta^2+\gamma^2}$. Cauchy--Schwarz gives $|\beta x+\gamma y|\le CR$. For nonnegative $h$,
+For $\alpha=0$ let $R=\sqrt{x^2+y^2}$ and $C=\sqrt{\beta^2+\gamma^2}$. The Cauchy–Schwarz inequality gives $|\beta x+\gamma y|\le CR$. For nonnegative $h$,
 
 $$
 \left|\frac{\partial}{\partial h}
@@ -1455,7 +1518,7 @@ $$
 \le\frac C R.
 $$
 
-The last function is area-integrable. Domination therefore justifies taking the right derivative under the area integral, with value zero. It also shows that this derivative tends continuously to zero from positive $h$. If the distance is extended to signed $h$ using the same squared denominator, a nonzero $\alpha$ produces a cusp, whereas a vanishing vertex weight gives a continuously differentiable even extension. No second-derivative claim follows from the logarithmic remainder bound alone.
+The last inequality uses $Rh\le(R^2+h^2)/2$ and $\sqrt{R^2+h^2}\ge R$. The bound $C/R$ is area-integrable by I3-007. Domination therefore justifies taking the right derivative under the area integral, with value zero. It also shows that this derivative tends continuously to zero from positive $h$. If the distance is extended to signed $h$ using the same squared denominator, a nonzero $\alpha$ produces a cusp, whereas a vanishing vertex weight gives a continuously differentiable even extension. No second-derivative claim follows from the logarithmic remainder bound alone.
 
 **Step 7 — CHECK.** An independent polar description of the triangle has $0\le\theta\le\pi/4$ and $0\le r\le\sec\theta$. The three zero-distance integrands after including the area measure are $1$, $r\cos\theta$, and $r\sin\theta$. Their radial integrals give respectively
 
@@ -1491,7 +1554,7 @@ $$
 
 For the large-parameter calculation, the complete real-line oscillatory integral supplies the stationary contribution; the two tails beyond $a$ supply the endpoint correction.
 
-**Step 3 — DOMAIN: convergence and a uniform damping bound.** For a real damping parameter $\epsilon\ge0$, consider a positive tail starting at $A>0$. On $x\ge A$ let $f_\epsilon(x)=\exp(-\epsilon x^2)/x$, a decreasing positive function tending to zero. Integration by parts against $\exp(\mathrm{i}kx^2)$ gives, for $B>A$,
+**Step 3 — DOMAIN: convergence and a uniform damping bound.** Let $\epsilon\ge0$ be a damping parameter with the same units as $k$. We first bound the tail on the positive half-line starting at $A>0$. On $x\ge A$ let $f_\epsilon(x)=\exp(-\epsilon x^2)/x$, a decreasing positive function tending to zero. Integration by parts against $\exp(\mathrm{i}kx^2)$ gives, for $B>A$,
 
 $$
 \begin{aligned}
@@ -1501,7 +1564,7 @@ $$
 \end{aligned}
 $$
 
-The formula uses $\frac{d}{dx}\exp(\mathrm{i}kx^2)=2\mathrm{i}kx\exp(\mathrm{i}kx^2)$ only where $x\ge A>0$. Applying the same bound from any later starting point proves the Cauchy criterion, including $\epsilon=0$. The negative tail has the same bound by evenness. The ordinary real-line integral therefore exists with its two tails converging separately. Its absolute integral diverges because the undamped integrand has magnitude one.
+The formula uses $\frac{d}{dx}\left(\exp(\mathrm{i}kx^2)\right)=2\mathrm{i}kx\exp(\mathrm{i}kx^2)$ only where $x\ge A>0$. Applying the same bound from any later starting point proves the Cauchy criterion, including $\epsilon=0$. The negative tail has the same bound by evenness. The ordinary real-line integral therefore exists with its two tails converging separately. Its absolute integral diverges because the undamped integrand has magnitude one.
 
 On every finite interval, the damped integrands converge under bounded domination as $\epsilon\downarrow0$. The uniform tail bound then shows that their complete integrals tend to the ordinary oscillatory integral. This justifies the damping limit without an integrable absolute majorant on the whole line.
 
@@ -1512,14 +1575,21 @@ G_\epsilon(k)=\int_{-\infty}^\infty
 \exp\left(-\left(\epsilon-\mathrm{i}k\right)x^2\right)\,dx.
 $$
 
-Differentiation in the real parameter $k$ is justified by the integrable bound $x^2\exp(-\epsilon x^2)$. Integrating the derivative of $x\exp(- (\epsilon-\mathrm{i}k)x^2)$ over the line, whose boundary terms vanish, gives
+Differentiation in the real parameter $k$ is justified by the integrable bound $x^2\exp(-\epsilon x^2)$. The function $x\exp(-(\epsilon-\mathrm{i}k)x^2)$ tends to zero at both ends of the line. Integrating its derivative gives
 
 $$
-\int_{-\infty}^\infty x^2\exp(- (\epsilon-\mathrm{i}k)x^2)\,dx
+\int_{-\infty}^\infty x^2\exp(-(\epsilon-\mathrm{i}k)x^2)\,dx
 =\frac{G_\epsilon(k)}{2(\epsilon-\mathrm{i}k)}.
 $$
 
-Consequently $\frac{d}{dk}G_\epsilon(k)=\mathrm{i}G_\epsilon(k)/(2(\epsilon-\mathrm{i}k))$. Its initial value is the real Gaussian integral $G_\epsilon(0)=\sqrt{\pi/\epsilon}$. Solving this scalar parameter equation with the square root chosen positive at $k=0$ gives
+Consequently $\frac{d}{dk}(G_\epsilon(k))=\mathrm{i}G_\epsilon(k)/(2(\epsilon-\mathrm{i}k))$. At $k=0$, the substitution $u=\sqrt\epsilon\,x$ and the half-line integral of I4-010 give $G_\epsilon(0)=2(\sqrt\pi/2)/\sqrt\epsilon=\sqrt{\pi/\epsilon}$. Since $\epsilon-\mathrm i k$ stays in the right half-plane, its continuous square root positive at $k=0$ is well defined. The product rule gives
+
+$$
+\frac{d}{dk}\left(\sqrt{\epsilon-\mathrm i k}\,G_\epsilon(k)\right)
+=\frac{-\mathrm i G_\epsilon(k)+\mathrm i G_\epsilon(k)}{2\sqrt{\epsilon-\mathrm i k}}=0.
+$$
+
+The product therefore equals its initial value $\sqrt\pi$. Passing to polar form yields
 
 $$
 G_\epsilon(k)=\frac{\sqrt\pi}{\sqrt{\epsilon-\mathrm{i}k}}
@@ -1527,7 +1597,7 @@ G_\epsilon(k)=\frac{\sqrt\pi}{\sqrt{\epsilon-\mathrm{i}k}}
 \exp\left(\frac{\mathrm{i}}2\arctan\left(\frac k\epsilon\right)\right).
 $$
 
-The real Gaussian initial value can itself be obtained by squaring its positive integral, using plane polar coordinates, and then scaling $x$ by $\sqrt\epsilon$. The displayed polar form specifies the complex square-root branch without ambiguity. The justified damping limit now yields
+As $\epsilon\downarrow0$ the arctangent tends to $\pi/2$ for $k>0$. The damping argument in Step 3 gives
 
 $$
 G(k)=\int_{-\infty}^\infty\exp(\mathrm{i}kx^2)\,dx
@@ -1579,7 +1649,14 @@ I(k;a)=2a+\frac{2\mathrm{i}ka^3}{3}+E(k;a),
 \qquad |E(k;a)|\le\frac{k^2a^5}{5}.
 $$
 
-This verifies the exact Fresnel scale as $k\downarrow0$ and shows why the large-$k$ representation must not be truncated as a small-parameter approximation. Independently, the original integral obeys $|I(k;a)|\le2a$ by the triangle inequality. Finite-interval complex quadrature checks both components of the exact answer and the sign of the endpoint correction.
+For comparison, the defining Fresnel integrals give $C(s)=s+O(s^5)$ and $S(s)=\pi s^3/6+O(s^7)$ as $s\downarrow0$. Multiplying by the prefactor from Step 2 gives
+
+$$
+\sqrt{\frac{2\pi}{k}}\,s=2a,\qquad
+\sqrt{\frac{2\pi}{k}}\,\frac{\pi s^3}{6}=\frac{2ka^3}{3}.
+$$
+
+Both coefficients agree. The triangle inequality also gives $|I(k;a)|\le2a$ for every $k>0$, which rules out extrapolating the leading large-$k$ term to small $k$.
 
 **Discussion.** A stationary point supplies a different scale from an ordinary endpoint. Splitting the complete integral and its tails preserves that distinction and places every division by a phase derivative in a region where it is valid.
 

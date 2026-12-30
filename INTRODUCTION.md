@@ -1,47 +1,45 @@
 # About this workbook
 
-Knowing the rules of calculus and being able to carry a difficult calculation
-through to completion are different accomplishments. A familiar derivative can
-be hidden inside an unfamiliar expression. A promising substitution can fail at
-a turning point. Several pages of correct algebra can still lead to a result
-that is valid on only part of the original domain. These are the difficulties
-this workbook is intended to exercise.
+A substitution can take both endpoints of an integral to the same value.
+Does the integral vanish? In I3-001 the integrand is positive throughout the
+open interval, so the answer must be positive. The apparent contradiction is
+a useful place to start. Which part of the calculation would have to change
+when the new coordinate turns around?
 
-The reader is assumed to have studied calculus. The aim is sustained practice:
-choosing a way into a problem, developing it far enough to see whether it works,
-and accounting for the assumptions on which the result depends. Some solutions
-become short after a useful reformulation. Others remain long. Both kinds belong
-here. A complicated answer is acceptable when the calculation is sound and its
-meaning is clear.
+This workbook is for readers who have studied calculus and want practice
+carrying an argument from the choice of a method to a checked answer. The
+four main sets mix problems about functions, fields, geometry, and integrals.
+Some use linear algebra, complex numbers, or series. The 24 shorter exercises
+in the appendices offer a way to revisit an individual rule.
 
-Notation provides the common language for that work. The opening chapter records
-the conventions used throughout the book: what each quantity represents, which
-variables it depends on, and precisely which operation is being performed. Full
-function arguments and explicit derivative operators reduce the amount that has
-to be reconstructed from context. The methods reference that follows collects
-formulas and their conditions in one place, so a calculation can be resumed
-without relying on perfect recall.
+## Choosing a starting point
 
-The main chapters contain mixed problems. A heading identifies the mathematical
-setting, but the choice of method is part of the problem. The worked solutions
-explain what made an approach promising, carry out the intermediate calculations,
-and examine the places where that approach could have failed. Algebra appears
-in dark blue so that a sign, coefficient, or cancellation can be checked without
-losing the thread of the argument. Domain discussions are marked in amber;
-supporting identities and approximations appear in purple. The labels remain
-useful in a monochrome printout.
+- **Limits and derivatives.** D4-001 asks what happens at an excluded input.
+  D4-007 asks how much a derivative at one point tells us about nearby slopes.
+- **Fields and matrices.** D3-004 examines a surface near the edge of a coordinate
+  chart. D3-007 and D3-008 explore how a singular system affects a measured response.
+- **Integration and limits.** I4-001 begins with a cancellation between two
+  kernels. I3-005 and I3-015 ask what it means to integrate across a pole.
+- **Geometry and approximation.** I3-007 and I4-006 treat the same triangle
+  at different observation distances. I3-018 adds a varying weight.
 
-Each worked problem in the printed edition begins with its complete statement
-and continues directly into the solution. The problem identifiers and numbered
-steps make particular calculations easy to find again. Hints are collected in
-a separate appendix for readers who want a smaller amount of help first. On the
-website, the hints and solutions can be opened individually. Simpler reference
-exercises are retained in the appendices when a local calculation needs a more
-familiar example.
+## Working through a problem
 
-The purpose of the answers is to make independent work possible, including the
-part of that work that involves becoming stuck. Consulting an identity, comparing
-two representations, or returning to an earlier line is part of solving a
-problem. Over time, repeated encounters with those decisions build a practical
-sense of which approaches are likely to succeed and which conditions deserve
-closer attention.
+On a first attempt, write down the domain, what varies, and what stays fixed.
+Predict a sign, a symmetry, or a limiting value before doing the algebra. If
+the calculation stalls, try one hint and return to your work. In print, the
+statement leads directly into the worked solution, with a page reference to
+the hints appendix. On the website, individual practice pages keep each hint
+and the solution closed until you open them.
+
+When comparing solutions, look for the first line where your reasoning
+differs. A **CHOICE** step explains why a method fits. A **DOMAIN** step
+examines where it applies. **ALGEBRA** steps show the intermediate work in
+blue, and **TRICK** steps use supporting identities or expansions in purple.
+Domain passages have an amber margin. Each label also works in grayscale.
+
+The notation chapter explains the symbols. The methods reference gives
+formulas with their hypotheses, and the four-page quick reference collects
+the most frequently used ones. For a final **CHECK**, return to the original
+problem. Does your result have the sign or symmetry you predicted? If two
+expressions agree away from a missing point, what can you say at that point?

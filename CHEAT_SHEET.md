@@ -1,14 +1,11 @@
 # Calculus quick reference
 
-This reference summarizes notation, calculus formulas, and their applicability
-conditions. Unless specified otherwise, inputs, parameters, and function values
-are real scalars; fixed parameters remain constant during an operation.
+Inputs, parameters, and function values are real scalars unless indicated otherwise.
+Fixed parameters remain constant during each operation.
 Derivatives are evaluated where the indicated functions are differentiable.
-Primitives are defined on connected intervals of their domains. Independent
-coordinates are held fixed in partial derivatives unless a path dependence is
-shown. Angles are in radians; $\ln$ denotes the natural logarithm and
+Primitives are defined on connected intervals of their domains. A partial derivative varies one coordinate and holds the others fixed. Angles are in radians; $\ln$ denotes the natural logarithm and
 $\exp(x)=e^x$. Vector norms are Euclidean unless another norm is specified.
-The stated theorem hypotheses are sufficient conditions, not exhaustive versions.
+The theorems below give sufficient conditions for use.
 
 ## 1. Notation and elementary formulas
 
@@ -87,8 +84,7 @@ $$
 $$
 
 For arbitrary real $p$, the power primitive holds for $x>0$ and $p\ne-1$;
-integer powers can have larger domains. Logarithmic primitives on disconnected
-intervals have independent constants.
+integer powers can have larger domains. On a disconnected domain, each interval has its own constant of integration.
 
 ### Hyperbolic functions and inverse branches
 
@@ -220,8 +216,8 @@ $$
 $$
 
 Here $y$ is held fixed. A zero denominator can invalidate this height chart
-without making the level surface singular. A regular level surface has nonzero
-gradient. For scalar objective $f(\mathbf x)$ and constraint $c(\mathbf x)=0$,
+without making the level surface singular. A nonzero gradient guarantees a regular surface. If the gradient vanishes,
+the test is inconclusive. For scalar objective $f(\mathbf x)$ and constraint $c(\mathbf x)=0$,
 both continuously differentiable nearby, with $\mathbf x\in\mathbb R^n$ and
 $\nabla c(\mathbf x)\ne0$,
 constrained stationary points satisfy $\nabla f(\mathbf x)=\lambda\nabla c(\mathbf x)$ for a scalar
@@ -230,7 +226,7 @@ $\nabla c(\mathbf x)\cdot\mathbf v=0$. Boundaries remain separate cases.
 
 ### Endpoint derivatives and error notation
 
-For a scalar function with extension $f(a)$, a derivative is determined by
+For a function extended to $a$, its derivative there exists if the following limit is finite
 
 $$
 \lim_{h\to0}\frac{f(a+h)-f(a)}{h}.
@@ -304,23 +300,23 @@ quadratic factors retain their powers and excluded zeros.
 For integrable scalar $f(x)$ on $[-a,a]$, $a>0$, oddness gives zero integral;
 evenness gives $2\int_0^a f(x)\,dx$. Absolute values are partitioned at sign
 changes. Periodic integrands permit complete periods plus a remainder.
-Improper existence precedes symmetric cancellation.
+Symmetric cancellation requires a separate convergence check for improper integrals.
 
 <!-- column -->
 
 ### Differentiation under an integral
 
-For fixed domain $D$ and scalar $q(x,t)$, an integrable bound for
-$|\frac{\partial}{\partial t}(q(x,t))|$, uniform near the parameter value,
-permits
+On a fixed domain $D$, suppose $q(\cdot,t)$ is measurable for every $t$ in
+an open interval and integrable for one such $t$. If, for almost every $x$,
+the parameter derivative exists throughout the interval and is bounded in
+absolute value by one integrable function of $x$, then
 
 $$
 \frac{d}{dt}\left(\int_Dq(x,t)\,dx\right)
-=\int_D\frac{\partial}{\partial t}(q(x,t))\,dx,
+=\int_D\frac{\partial}{\partial t}(q(x,t))\,dx.
 $$
 
-with measurability, pointwise differentiability in $t$, and existence of the
-integral at one value in that neighborhood. Integration back in $t$ introduces a constant
+Integration back in $t$ introduces a constant
 independent of $t$, determined from a known value or limit. Endpoint parameter
 values may require a new bound.
 
@@ -343,14 +339,16 @@ Existence of this limit does not imply ordinary improper convergence.
 
 ### Limits, series, and order of integration
 
-**Dominated convergence:** measurable pointwise limits with a single
-integrable bound permit passage of the limit through the integral.
-**Monotone convergence:** increasing nonnegative measurable sequences permit it.
-**Tonelli:** nonnegative measurable integrands permit order exchange.
-**Fubini:** absolute integrability permits order exchange.
-Uniform convergence on a finite interval permits termwise integration of a
-continuous function series. Termwise differentiation needs derivative control.
-Pointwise convergence alone is insufficient.
+**Dominated convergence.** For measurable functions converging almost
+everywhere, one integrable bound on their absolute values permits integration
+of the limit. **Monotone convergence** allows increasing nonnegative measurable
+sequences, even with an infinite limit integral.
+On Euclidean product domains, **Tonelli** permits order exchange for
+nonnegative measurable functions. **Fubini** permits it under absolute
+integrability. Uniform convergence of a series of continuous functions on a
+closed bounded interval permits termwise integration. For continuously
+differentiable terms, convergence at one point and uniform convergence
+of the derivative series suffice for termwise differentiation.
 
 ### Oscillation, damping, and representations
 
@@ -396,7 +394,7 @@ Jacobian $\mathbf J(\mathbf u)$, $dV=|\det(\mathbf J(\mathbf u))|\,du_1\cdots du
 The coordinates $u_1,\ldots,u_n$ are independent; the transformed integrand is
 evaluated at $\mathbf x(\mathbf u)$. Overlap requires partition or multiplicity.
 
-For regular vector surface $\mathbf r(u,v)\in\mathbb R^3$,
+For a regular surface parametrization $\mathbf r(u,v)\in\mathbb R^3$,
 
 $$
 dS=\left\lVert\frac{\partial}{\partial u}(\mathbf r(u,v))
@@ -409,8 +407,8 @@ $d\mathbf r=\frac{d}{dt}(\mathbf r(t))\,dt$.
 
 ### Integral theorems and sources
 
-For $\mathbf F(\mathbf x)\in\mathbb R^3$ continuously differentiable near a
-bounded volume $V$ with piecewise smooth boundary and outward unit normal $\mathbf n$,
+For $\mathbf F(\mathbf x)\in\mathbb R^3$ continuously differentiable on a neighborhood of the
+closure of a bounded volume $V$ with piecewise smooth boundary and outward unit normal $\mathbf n$,
 
 $$
 \iint_{\partial V}\mathbf F(\mathbf x)\cdot\mathbf n\,dS
@@ -469,7 +467,7 @@ address quadratic roots on specified branches; $\sqrt{q^2}=|q|$ for real $q$.
 
 ### Taylor formulas and local expansions
 
-For scalar $f(x)$ with $n+1$ continuous derivatives between $a$ and $x$,
+For an integer $n\ge0$ and scalar $f(x)$ with $n+1$ continuous derivatives on the closed interval joining $a$ and $x$,
 
 $$
 f(x)=\sum_{k=0}^{n}\frac{\left.\frac{d^k}{dt^k}(f(t))\right|_{t=a}}{k!}(x-a)^k+R_n(x),

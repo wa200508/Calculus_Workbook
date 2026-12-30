@@ -1,98 +1,67 @@
 # Project status
 
-Updated November 6, 2026. Stage: alpha development; no stable or beta release.
-The working manuscript contains changes after the fixed 0.4.0-alpha.7 edition.
+Updated December 29, 2026. The workbook remains in alpha development after
+the fixed 0.4.0-alpha.7 edition.
 
 ## Current manuscript
 
-The book has **92 fully worked problems: 68 main mixed problems and 24 reference
-exercises**. At the user's request, a second twenty-problem batch completes the
-remaining twelve original backlog proposals and adds eight original subjects.
-All 72 earlier statements, hint ladders, and complete solutions were compared
-against `d272310` and preserved exactly.
+The 234-page book contains **68 mixed problems and 24 reference exercises**.
+Each of the 92 has a statement, three hints and a worked solution. The same
+four-page reference appears before the problems and as a standalone PDF.
 
-The new topics include phase zeros and lifted angles, cubic folds and smooth
-approximations, matrix square roots, nonlinear inverse maps, tensor transport,
-Rayleigh quotients, Gaussian matrix moments, elliptic measures and ring kernels,
-principal values, weighted panels, and Fresnel asymptotics. Every addition has
-three hints, complete intermediate calculations, domain analysis, and checks.
-The book now has **244 pages**. The shared quick reference remains four pages
-both inside the book and as a standalone document.
+The [December review](docs/EDITORIAL_REVIEW_2026-12-29.md) covers the full
+manuscript at baseline `9509912` and the corrections made during review. The
+opening guide now pairs problems by mathematical question. New examples show
+how the choice of fixed variables changes a derivative and how a symmetric
+increment changes two matrix entries.
 
 ## Mathematical review
 
-The November 5 baseline audit covered all 52 original problems and the notation,
-methods, quick-reference, and supporting-tool references. Corrections addressed
-Tonelli's scope at an infinite endpoint, sufficient hypotheses, coordinate
-seams, and the explicit oscillatory-tail proof. The first twenty additions
-received author derivations and independent analytical review.
+The December agent reviews cover [all 33 main differentiation problems](docs/editorial-differentiation.md),
+[all 35 main integration problems](docs/editorial-integration.md) and
+[all 24 reference exercises](docs/editorial-exercises.md). All final answers
+were retained. Corrections include the sign of the resolvent derivative,
+the primitive in a principal-value hint, a boundary derivative proof and
+the endpoint argument for an elliptic-integral expansion. A separate
+follow-up examined 13 revised arguments. The ellipsoid example now gives
+a second-order quadrature error bound and a worked grid-size choice.
 
-The November 6 fresh recheck covered all 72 then-existing problems at baseline
-`1d2632c`; it found no further mathematical error. It corrected two verification
-bugs: infinite-value false passes and reciprocal hint tests limited to the last
-chapter. [The recheck report](docs/RECHECK_2026-11-06.md) preserves that scope.
+The [review ledger](docs/BETA_REVIEW.md) also preserves the earlier evidence.
+The [November recheck](docs/RECHECK_2026-11-06.md) covered the first 72
+problems. The [second expansion](docs/EXPANSION_2_2026-11-06.md) added
+20 more. The [proposal record](docs/PROBLEM_BACKLOG.md) maps all 40 additions
+since alpha.7 to their published IDs.
 
-The second twenty additions follow baseline `d272310`. Each has an author
-derivation and an independent reviewer who calculated expected results before
-reading the solutions. Additional readers checked the most delicate principal-
-value, Fresnel, and numerical-verification arguments. One new dilogarithm
-hypothesis was corrected: its finite value at one does not imply a finite
-endpoint derivative. Elliptic functions consistently use the parameter convention
-across the new problems. A wide ellipse-speed formula was moved into display
-math after the printable-margin check detected overflow.
+## Verification
 
-[The second-expansion report](docs/EXPANSION_2_2026-11-06.md) and
-[the review ledger](docs/BETA_REVIEW.md) link evidence for every included ID.
-The all-problem recheck remains explicitly a 72-problem baseline review; the
-new twenty have separate expansion evidence. No external human review is claimed.
+- All 23 automated tests and 1,445 maintained numerical comparisons passed.
+  The comparisons supplement the mathematical arguments.
+- Both PDFs compiled. The print checks matched the 609 numbered solution
+  steps and all 276 hints to the manuscript, verified the running headers
+  and page references, and checked margins and four-page reference layouts.
+  A separate check verified all 351 internal PDF links and 135 bookmarks.
+- Page thumbnails were surveyed throughout the book. Selected pages and
+  the entire standalone reference were also inspected in grayscale.
+- The production site checker verified 114 HTML pages and 13,812 rendered
+  expressions at the GitHub Pages base path, including 4,849 in the full book.
+  It checks the expected formula counts, internal links and assets, heading
+  placement and the four closed panels on each individual practice page.
+- Browser tests covered the 14 chapters and 92 practice pages at 320 pixels.
+  Additional keyboard trials used both collections, light and dark themes,
+  search, hints, solutions and scrolling through wide formulas.
 
-## Validation
+## Publication and next milestone
 
-- All **17 unit/content and verification tests** pass. They cover the exact
-  92-problem inventory, stable IDs, three hints per problem, complete solution
-  blocks, printed reading order, reciprocal hint references for every chapter,
-  and nonfinite-value regressions for all five numerical scripts.
-- All **1,445 maintained numerical checks** pass: 141 original checks, 245 and
-  106 first-expansion checks, and 756 and 197 second-expansion checks.
-  Numerical agreement supplements the analytical arguments.
-- Generation produces 14 reading pages and 92 individual practice pages, plus
-  downloads and tracked LaTeX. Production checks pass for **114 HTML pages**,
-  internal links/assets, anchors, and **12,278 rendered math expressions** at
-  the actual GitHub Pages base path.
-- The larger single-page build allows a 6 GiB Node heap. Local production
-  compilation completed successfully; this is a ceiling, not a reservation.
-- Both PDFs compile. Printable margins and notation groups pass at 244 book
-  pages, with exactly four standalone and four embedded reference pages. Final
-  TeX logs contain no overfull-box warning. Selected twelve new solution pages
-  were visually inspected; a complete reader/pagination trial remains pending.
-- Both tracked TeX documents were regenerated from the manuscript and checked
-  for freshness before commit.
+[Read the current book](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
+or use the latest successful [PDF workflow](https://github.com/wa200508/Calculus_Workbook/actions/workflows/pdf.yml)
+for the book and companion. Tagged alpha.7 files preserve the earlier
+52-problem edition. This review does not create a release tag.
 
-## Publication
-
-The complete current reading edition is published from main through GitHub
-Actions at https://wa200508.github.io/Calculus_Workbook/generated/book.html.
-Main-branch PDF builds supply the current book and companion as workflow
-artifacts. The last tagged PDFs remain alpha.7, with 52 problems; download
-labels distinguish that fixed edition from the current 92-problem manuscript
-and current source downloads. No new release is tagged by this expansion.
-
-Tested checkpoints are pushed incrementally on main. The final handoff records
-the pushed revision and publication status. Root Markdown remains authoritative;
-both TeX documents and the reading site are generated from it.
-
-## Next milestone: beta.1
-
-The 68-problem main collection exceeds the original approximate 40-problem
-scope target. All forty recorded development proposals are represented in the
-manuscript; [the proposal record](docs/PROBLEM_BACKLOG.md) maps them to IDs.
-Included problems and references have analytical agent evidence. Remaining beta
-work is a full editorial/pagination and usability pass, representative external
-reader trials, grayscale and mobile/keyboard checks, and consistent beta
-release/tag metadata. Passing automated checks and a larger count do not
-declare beta readiness. Further content work can follow the user's priorities.
-
-[The beta plan](docs/BETA_PLAN.md) preserves those release criteria.
+Next, conduct the representative external reader trials described in the
+[beta plan](docs/BETA_PLAN.md), including a physical print check and mobile
+device use. Record and resolve any blocking findings. Before beta.1, align
+release metadata, rerun the checks on the candidate revision and verify both
+published PDFs and download links. External reader feedback remains pending.
 
 ## Established decisions
 

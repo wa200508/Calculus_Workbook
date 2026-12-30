@@ -4,18 +4,30 @@
   --vp-c-brand-3: #244a73;
   --vp-c-brand-soft: rgba(36, 74, 115, .10);
   --vp-font-family-base: 'Segoe UI', system-ui, sans-serif;
-  --vp-home-hero-name-color: #244a73;
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
   --vp-home-hero-image-background-image: none;
   --trick-color: #6f398e;
   --trick-background: #f6f0fa;
 }
 .dark { --vp-c-brand-1: #aaccef; --vp-c-brand-2: #90b9e2; --trick-color: #dab4f2; --trick-background: #31243c; }
 .alpha-notice { border-left: 3px solid var(--vp-c-brand-1); padding: .65rem 1rem; margin: 0 0 1.5rem; background: var(--vp-c-brand-soft); font-size: .85rem; line-height: 1.6; }
-.alpha-notice strong { display: block; color: var(--vp-c-brand-1); }
+.alpha-notice strong { color: var(--vp-c-brand-1); }
 .vp-doc { font-size: 17px; line-height: 1.85; }
 .vp-doc h1 { font-family: Georgia, serif; font-size: 2.25rem; line-height: 1.2; }
 .vp-doc p, .vp-doc li { line-height: 1.85; }
-.vp-doc .math { overflow-x: auto; padding: .6rem .1rem; }
+/* Scroll wide expressions without moving the surrounding paragraph. */
+.vp-doc mjx-container:not([display]) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding-block: .12em;
+}
+.vp-doc mjx-container > svg { max-width: none; }
+.vp-doc mjx-container:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
 .vp-doc mjx-container[display="true"] { overflow-x: auto; max-width: 100%; padding: .6rem 0; }
 .vp-doc .algebra-step {
   border-left: 3px solid #507ba6;
@@ -33,7 +45,7 @@
 .vp-doc details { border: 1px solid var(--vp-c-divider); border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
 .vp-doc summary { cursor: pointer; font-weight: 600; color: var(--vp-c-brand-1); }
 .vp-doc summary:focus-visible { outline: 3px solid var(--vp-c-brand-1); outline-offset: 4px; }
-.vp-doc .problem-meta { font-size: .9rem; color: var(--vp-c-text-2); }
+
 @media print {
   .VPNav, .VPSidebar, .VPDocAside, .VPDocFooter, .VPLocalNav { display: none !important; }
   .VPContent, .VPDoc .container, .VPDoc .content { padding: 0 !important; margin: 0 !important; max-width: none !important; }
@@ -53,4 +65,17 @@
 .dark .vp-doc .domain-step { border-color: #e1b977; background: #302b22; }
 @media print {
   .vp-doc .choice-step, .vp-doc .domain-step { background: transparent; }
+}
+
+
+@media (max-width: 600px) {
+  .vp-doc { font-size: 16px; overflow-wrap: anywhere; }
+  .vp-doc table { overflow-wrap: normal; }
+  .vp-doc th, .vp-doc td { min-width: 10rem; }
+  .vp-doc h1 { font-size: 1.85rem; }
+  .vp-doc details, .vp-doc .choice-step, .vp-doc .domain-step,
+  .vp-doc .trick-step, .vp-doc .algebra-step { padding-inline: .65rem; }
+  .vp-doc details.solution { border-inline: 0; padding-inline: 0; }
+  .vp-doc details.solution summary { margin-inline: .4rem; }
+  .alpha-notice { padding: .35rem .65rem; font-size: .8rem; }
 }

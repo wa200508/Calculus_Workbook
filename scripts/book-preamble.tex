@@ -8,6 +8,12 @@
 \usepackage[breakable,skins]{tcolorbox}
 \usepackage{fancyhdr}
 \usepackage{needspace}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries\color{Ink}}{\large\chaptertitlename\ \thechapter}{5pt}{\huge}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\large\bfseries\color{Ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
 \setlength{\LTleft}{0pt}
 \setlength{\LTright}{0pt}
 \raggedbottom
@@ -23,7 +29,7 @@
 \newtcolorbox{ChoiceStep}{enhanced,breakable,colback=black!3!white,colframe=black!35!white,boxrule=0pt,borderline west={1pt}{0pt}{black!35!white},arc=0pt,left=5pt,right=5pt,top=4pt,bottom=4pt,before skip=8pt,after skip=8pt}
 \hypersetup{colorlinks=true,linkcolor=AlgebraBlue,urlcolor=AlgebraBlue,pdftitle={Calculus: A Worked Review},pdfauthor={}}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt plus 2pt}
+\setlength{\parskip}{5pt plus 1pt}
 \setlength{\emergencystretch}{3em}
 \setlist{itemsep=4pt,topsep=4pt,leftmargin=*}
 \setcounter{secnumdepth}{0}
@@ -33,7 +39,7 @@
 \fancyhf{}
 \fancyhead[L]{\small\sffamily Calculus: A Worked Review}
 \fancyhead[R]{\small\sffamily\nouppercase{\rightmark}\quad\thepage}
-\fancyfoot[L]{\small\sffamily Alpha 0.4 | Mixed problems and complete solutions}
+\fancyfoot[L]{\small\sffamily \color{Ink}Calculus Workbook\quad /\quad Alpha development edition}
 \renewcommand{\headrulewidth}{0.3pt}
 \renewcommand{\footrulewidth}{0pt}
 \fancypagestyle{BookQuickReference}{
@@ -45,33 +51,40 @@
 }
 \begin{document}
 \frontmatter
+\hypersetup{pageanchor=false}
 \begin{titlepage}
+\thispdfpagelabel{Cover}
 \color{Ink}
 \vspace*{0.7in}
-{\sffamily\large A PERSONAL PROBLEM-SOLVING REFERENCE\par}
+{\sffamily\large GRADUATE WORKBOOK\par}
 \vspace{0.5in}
 {\sffamily\bfseries\fontsize{40}{46}\selectfont Calculus\par}
 \vspace{0.15in}
 {\sffamily\LARGE A Worked Review\par}
 \vspace{0.45in}
-{\Large Explicit notation. Visible reasoning.\par}
-{\Large Every dependency accounted for.\par}
+{\Large Differentiation and integration\par}
+{\Large in scalar, vector, and matrix problems\par}
 \vfill
 {\sffamily\large Alpha development edition 0.4\par}
 \medskip
-Notation, methods reference, ninety-two worked problems, and supporting tools.\\
-Development manuscript after 0.4.0-alpha.7, November 6, 2026.\\
-The four-page calculus quick reference is included before the problem chapters
-and is also available separately.
+68 mixed problems and 24 reference exercises with worked solutions.\\
+Development manuscript after 0.4.0-alpha.7, December 29, 2026.\\
+The four-page quick reference is also available separately.
 \end{titlepage}
+\hypersetup{pageanchor=true}
 \chapter*{About this book}
+\addcontentsline{toc}{chapter}{About this book}
 % WORKBOOK_INTRODUCTION
 \chapter*{Sharing and accuracy}
+\addcontentsline{toc}{chapter}{Sharing and accuracy}
 Copyright \copyright{} 2026 Calculus Workbook contributors, to the extent copyright applies. Original educational content is licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). You may share and adapt it, including commercially, subject to attribution, an indication of changes, ShareAlike, and the license's other terms.
 
 \url{https://creativecommons.org/licenses/by-sa/4.0/}
 
 This developing book is provided as-is. Mathematical correctness, completeness, and suitability for a particular purpose are not guaranteed. The license's warranty disclaimer and liability limits apply to the extent permitted by law. Corrections are welcome. Linked references retain their own rights.
 
+\begingroup
+\setlength{\parskip}{2pt}
 \tableofcontents
+\endgroup
 \mainmatter

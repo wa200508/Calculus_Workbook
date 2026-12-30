@@ -1,5 +1,13 @@
 # Development log
 
+## Unreleased — December 29, 2026
+
+- Review all 92 problems and the reference chapters. Correct intermediate signs, endpoint arguments, domain qualifications and hints. Add a second-order error bound for ellipsoid surface area.
+- Introduce paired problems and worked examples of path derivatives and symmetric increments. Revise the prose and method explanations across the book.
+- Keep all three hints together in print, repair their clickable destinations and improve page breaks. The workbook now has 234 pages. The quick reference remains four pages.
+- Restore missing formulas in the online methods table and improve practice navigation, search and narrow-screen reading.
+- Add tests for missing equations, incorrect hint and solution controls, misplaced headings and errors in the printed sequence. Record [the review and its limits](docs/EDITORIAL_REVIEW_2026-12-29.md).
+
 ## Unreleased — November 6, 2026
 
 - Add another 20 complete mixed problems (92 total: 68 main problems and 24 reference exercises), completing the original proposal backlog and adding eight new subjects.

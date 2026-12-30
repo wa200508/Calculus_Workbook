@@ -5,6 +5,7 @@ const problems = JSON.parse(readFileSync(new URL('../generated/problem-index.jso
   id: string, title: string, chapter: string, chapterTitle: string, chapterLink: string, reference: boolean, link: string
 }>
 const chapters = [...new Set(problems.map(problem => problem.chapter))]
+const problemChapters = new Set(problems.map(problem => problem.chapterLink.slice(1) + '.md'))
 const chapterSidebar = (reference: boolean) => chapters
   .filter(chapter => problems.find(problem => problem.chapter === chapter)!.reference === reference)
   .map(chapter => ({
@@ -35,15 +36,17 @@ export default defineConfig({
   head: [['meta', { name: 'theme-color', content: '#244a73' }]],
   markdown: { math: true },
   themeConfig: {
-    siteTitle: 'Calculus Workbook · Alpha',
+    siteTitle: 'Calculus Workbook',
     nav: [
       { text: 'Full book', link: '/generated/book' },
-      { text: 'Read', link: '/start' },
       { text: 'Practice', link: '/practice' },
-      { text: 'Quick reference', link: '/generated/quick-reference' },
-      { text: 'Methods', link: '/generated/methods' },
-      { text: 'Notation', link: '/generated/notation' },
-      { text: 'Tricks', link: '/generated/tricks' },
+      { text: 'Reference', items: [
+        { text: 'Quick reference', link: '/generated/quick-reference' },
+        { text: 'Methods', link: '/generated/methods' },
+        { text: 'Notation', link: '/generated/notation' },
+        { text: 'Tricks and identities', link: '/generated/tricks' }
+      ] },
+      { text: 'Downloads', link: '/downloads' },
       { text: 'About', link: '/about' }
     ],
     sidebar: [
@@ -64,7 +67,24 @@ export default defineConfig({
         { text: 'Sharing, accuracy & contributions', link: '/about' }
       ] }
     ],
-    search: { provider: 'local' },
+    search: {
+      provider: 'local',
+      options: {
+        // Index each question once, on the page with closed hints and solution.
+        // Keep chapter bibliographies and the separate reference chapters searchable.
+        _render(src, env, md) {
+          if (['generated/book.md', 'generated/introduction.md'].includes(env.relativePath)) return ''
+          if (problemChapters.has(env.relativePath)) {
+            const references = src.indexOf('\n## Application references')
+            if (references < 0) return ''
+            src = src.split('\n', 1)[0] + '\n' + src.slice(references)
+          }
+          const html = md.render(src, env)
+          return env.frontmatter?.search === false ? '' : html
+        },
+        miniSearch: { searchOptions: { boost: { title: 12, titles: 1, text: 1 } } }
+      }
+    },
     outline: [2, 3],
     footer: {
       message: 'Book: CC BY-SA 4.0 · Site code: MIT · Provided as-is; correctness is not guaranteed.',

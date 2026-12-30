@@ -23,12 +23,12 @@ on that interval.
 | Scalar expression | Derivative with respect to $x$ | Primitive with respect to $x$ | Real-domain restriction |
 |---|---|---|---|
 | $x^p$ | $\frac{d}{dx}(x^p)=px^{p-1}$ | $\int x^p\,dx=\frac{x^{p+1}}{p+1}+C$, $p\ne-1$ | $x>0$ suffices for arbitrary real $p$; integer powers may have larger domains |
-| $1/x$ | $\frac{d}{dx}(1/x)=-1/x^2$ | $\int (1/x)\,dx=\ln|x|+C$ | $x\ne0$ |
+| $1/x$ | $\frac{d}{dx}(1/x)=-1/x^2$ | $\int (1/x)\,dx=\ln\lvert x\rvert+C$ | $x\ne0$ |
 | $\exp(x)$ | $\frac{d}{dx}(\exp(x))=\exp(x)$ | $\int\exp(x)\,dx=\exp(x)+C$ | All real $x$ |
 | $\ln(x)$ | $\frac{d}{dx}(\ln(x))=1/x$ | $\int\ln(x)\,dx=x\ln(x)-x+C$ | $x>0$ |
 | $\sin(x)$ | $\frac{d}{dx}(\sin(x))=\cos(x)$ | $\int\sin(x)\,dx=-\cos(x)+C$ | All real $x$ |
 | $\cos(x)$ | $\frac{d}{dx}(\cos(x))=-\sin(x)$ | $\int\cos(x)\,dx=\sin(x)+C$ | All real $x$ |
-| $\tan(x)$ | $\frac{d}{dx}(\tan(x))=1/\cos^2(x)$ | $\int\tan(x)\,dx=-\ln|\cos(x)|+C$ | $\cos(x)\ne0$ |
+| $\tan(x)$ | $\frac{d}{dx}(\tan(x))=1/\cos^2(x)$ | $\int\tan(x)\,dx=-\ln\lvert\cos(x)\rvert+C$ | $\cos(x)\ne0$ |
 | $\sinh(x)$ | $\frac{d}{dx}(\sinh(x))=\cosh(x)$ | $\int\sinh(x)\,dx=\cosh(x)+C$ | All real $x$ |
 | $\cosh(x)$ | $\frac{d}{dx}(\cosh(x))=\sinh(x)$ | $\int\cosh(x)\,dx=\sinh(x)+C$ | All real $x$ |
 | $\tanh(x)$ | $\frac{d}{dx}(\tanh(x))=1/\cosh^2(x)$ | $\int\tanh(x)\,dx=\ln(\cosh(x))+C$ | All real $x$ |
@@ -75,7 +75,6 @@ $$
 =\left.\frac{d}{dt}\left(h(t)\right)\right|_{t=g(x)}\frac{d}{dx}\left(g(x)\right).
 $$
 
-The formula applies when the inner value lies in a domain where the outer function is differentiable.
 Factoring, polynomial division, or a different representation may reduce the
 number of rule applications. Cancellation preserves exclusions from the original
 domain. Several nested arguments may be represented by separately named functions.
@@ -88,8 +87,8 @@ $$
 \frac{d}{dx}\left(\ln(f(x))\right)=\frac{\frac{d}{dx}(f(x))}{f(x)}.
 $$
 
-A positive base $a(x)$ with real exponent $b(x)$ gives
-$f(x)=a(x)^{b(x)}=\exp(b(x)\ln(a(x)))$, hence
+For differentiable real functions $a(x)>0$ and $b(x)$, the identity
+$f(x)=a(x)^{b(x)}=\exp(b(x)\ln(a(x)))$ gives
 
 $$
 \frac{d}{dx}\left(f(x)\right)
@@ -98,9 +97,8 @@ $$
 $$
 
 This representation is useful when both base and exponent depend on the input,
-or when products and powers would otherwise generate many terms. For nonzero
-real $f(x)$, $\ln|f(x)|$ has the same logarithmic derivative on each connected
-component. Complex logarithms require a selected local branch.
+or when products and powers would otherwise generate many terms. For differentiable real $f(x)\ne0$, the derivative of $\ln|f(x)|$ is also
+$\frac{d}{dx}(f(x))/f(x)$ on each connected component. Complex logarithms require a selected local branch.
 
 ### Implicit differentiation and coordinate charts
 
@@ -115,8 +113,9 @@ $$
 
 The independent coordinate $y$ is held fixed. A vanishing denominator can mean
 that the selected height chart fails while another chart remains regular.
-The full gradient, rather than one coordinate partial derivative, tests regularity
-of the level surface. The same principle applies to implicit scalar relations
+A nonzero gradient guarantees a regular level surface. A zero gradient
+leaves the geometry undecided. For example, both $z=0$ and $z^3=0$ define the
+same plane, but the second defining function has zero gradient on that plane. The same principle applies to implicit scalar relations
 $F(x,y)=0$ and locally defined $y=g(x)$.
 
 ### Paths, partial derivatives, and second derivatives
@@ -139,7 +138,7 @@ on a neighborhood of the point.
 
 ### Inverse functions, phase, and endpoint limits
 
-For a differentiable one-to-one scalar function $g(x)$ with nonzero derivative,
+For a differentiable one-to-one scalar function $g(x)$ on an open interval with nonzero derivative,
 its local inverse $h(u)$ satisfies
 
 $$
@@ -250,9 +249,10 @@ term has a minus sign even when the bounds later reverse their order.
 For a fixed domain $D$ and scalar $q(x,t)$, a bound on
 $|\frac{\partial}{\partial t}(q(x,t))|$ that is integrable over $D$ and valid
 uniformly in a neighborhood of the parameter value permits differentiation
-under the integral, provided the integral exists at one parameter value in
-that neighborhood and the integrand is measurable and pointwise differentiable
-with respect to the parameter there.
+under the integral. Here $q(\cdot,t)$ must be measurable for every $t$ in
+that interval and integrable for at least one such $t$. For almost every $x$,
+the parameter derivative must exist throughout the interval. The mean value
+theorem then bounds each difference quotient by the same integrable function.
 The new parameter derivative may have a simpler primitive than the original
 integrand. Integration back in the parameter introduces a constant independent
 of that parameter, which is fixed from a known value or limit. The required
@@ -261,8 +261,10 @@ bound may hold near every interior parameter value and fail at its endpoint.
 ### Improper integrals, comparison, and principal values
 
 Endpoint and interior singularities are treated by independent one-sided limits.
-For a nonnegative integrand locally comparable to $x^{-p}$ near zero,
-integrability holds for $p<1$; at infinity it holds for $p>1$. In radial area or
+If a nonnegative integrand lies between two positive constant multiples
+of $x^{-p}$ near $0^+$, it is integrable there exactly when $p<1$. Under
+the corresponding comparison near infinity it is integrable there exactly
+when $p>1$. In radial area or
 volume integrals the Jacobian changes this power count. Signed and oscillatory
 integrals may converge conditionally. A Cauchy principal value specifies coupled
 exclusions; it need not equal an ordinary improper integral or exist under a
@@ -282,14 +284,17 @@ identities.
 
 ### Interchanging limits, sums, and integrals
 
-Dominated convergence requires one integrable dominating function on the domain
-under consideration. Monotone convergence applies to increasing nonnegative
-measurable sequences. Tonelli's theorem permits rearrangement for nonnegative
-integrands; Fubini's theorem provides rearrangement under absolute integrability.
+For measurable functions converging almost everywhere, a single integrable
+bound on their absolute values permits passage of the limit through the integral
+by dominated convergence. Monotone convergence applies to increasing nonnegative
+measurable sequences. On Euclidean product domains, Tonelli's theorem permits
+order exchange for nonnegative measurable functions, even with an infinite
+integral. Fubini's theorem gives finite equal integrals under absolute integrability.
 Uniform convergence on a finite closed interval is a useful sufficient condition
-for termwise integration of a series of continuous functions. Differentiation of
-a series requires additional control of the derivative series. Pointwise convergence alone is insufficient: narrow peaks or slowly decaying tails
-can contribute to an integral even when they disappear at each fixed input.
+for termwise integration of a series of continuous functions. For a series of continuously differentiable terms on such an interval,
+convergence at one point and uniform convergence of the derivative series
+justify termwise differentiation. Pointwise convergence alone can miss the
+contribution of a narrowing peak or a receding tail.
 
 ### Series, asymptotics, and special functions
 
@@ -319,8 +324,8 @@ constraint regularity and boundary cases are examined independently.
 ### Area, volume, and surface measures
 
 For a one-to-one regular coordinate map in two or three dimensions, integration
-uses the absolute determinant of the coordinate Jacobian. For an independent
-real surface pair $u,v$ and real vector map $\mathbf r(u,v)$, the area factor is
+uses the absolute determinant of the coordinate Jacobian. For a regular surface parametrized by $\mathbf r(u,v)\in\mathbb R^3$
+in independent coordinates $u,v$, the area factor is
 
 $$
 \left\|\frac{\partial}{\partial u}\left(\mathbf r(u,v)\right)
@@ -338,7 +343,7 @@ but many-to-one coverage still requires partition or multiplicity accounting.
 Green's theorem, Stokes' theorem, and the divergence theorem replace suitable
 integrals by boundary or interior integrals with consistent orientation and
 regularity. For a continuously differentiable real vector field $\mathbf F(x,y,z)$
-on a neighborhood of a bounded volume $V$ with piecewise smooth boundary,
+on an open set containing the closure of a bounded volume $V$ with piecewise smooth boundary,
 
 $$
 \iint_{\partial V}\mathbf F(x,y,z)\cdot\mathbf n(x,y,z)\,dS
@@ -373,8 +378,7 @@ be inferred from a canceled component formula alone.
 
 ## Reference sources
 
-These summaries state operative forms and hypotheses rather than reproduce a
-published problem sequence. Standard differentiation, integration, and vector
+Standard differentiation, integration, and vector
 calculus methods are documented in [OpenStax Calculus](https://openstax.org/subjects/math)
 and [MIT Calculus with Applications](https://ocw.mit.edu/ans7870/18/18.013a/textbook/index.html).
 Parameter-interchange conditions are treated in

@@ -4,9 +4,9 @@
 
 ### D1-001 — Polynomial differentiation by linearity
 
-**Objects and dependencies.** $x\in\mathbb R$ is the independent scalar variable.
-The scalar function is $f(x)=4x^3-5x^2+7x-9$, defined for every real $x$.
-All coefficients are fixed real scalars. Find the scalar-valued function
+**Objects and dependencies.** For the independent real scalar $x$, let
+$f(x)=4x^3-5x^2+7x-9$. All coefficients are fixed. For every $x\in\mathbb R$,
+find the scalar derivative
 
 $$
 \frac{d}{dx}\left(f(x)\right).
@@ -45,19 +45,16 @@ $$
 f(x)=\frac{x^2-9}{x-3}.
 $$
 
-Find its derivative on its domain. A student cancels a factor and concludes that
-this original function has derivative $1$ at $x=3$ too. Explain whether that
-conclusion follows.
+Find the derivative on the stated domain. A student cancels a factor and
+concludes that the original function also has derivative $1$ at $x=3$.
+Is the student correct? Justify your answer.
 
 ### D1-005 — Difference-quotient derivation
 
 **Objects and dependencies.** $x\in\mathbb R$ is the independent scalar variable.
-The scalar function is $f(x)=x^2+2x$. Use the limit definition to calculate its
-derivative, without using the power rule as the derivation. Then evaluate the
-derivative at $x=-1$.
-
-During the calculation, $h\in\mathbb R$ is a nonzero scalar increment that tends
-to zero; it is not a new input of $f$.
+The scalar function is $f(x)=x^2+2x$. Find its derivative from the limit
+of the difference quotient, then evaluate the derivative at $x=-1$.
+Use $h$ for the nonzero real increment that tends to zero.
 
 ### D1-006 — Algebraic reduction before differentiation
 
@@ -76,8 +73,8 @@ Choose and explain your method before calculating.
 ### D1-001
 
 1. Identify the four terms and keep the signs attached to them.
-2. The fixed coefficients can be taken outside their derivative operators; the constant term has derivative zero.
-3. Differentiate $x^3$, $x^2$, and $x$ separately, then multiply their coefficients and simplify their exponents.
+2. Which term has derivative zero? Which coefficients can you take outside the derivative operators?
+3. The derivatives of $x^3$, $x^2$, and $x$ are $3x^2$, $2x$, and $1$. Multiply each by its signed coefficient.
 
 ### D1-002
 
@@ -87,9 +84,9 @@ Choose and explain your method before calculating.
 
 ### D1-003
 
-1. The symbols $a$ and $b$ are fixed with respect to $x$; they are not functions $a(x)$ and $b(x)$.
-2. The constant-multiple rule applies to the fixed parameters $a,b$ in the same way as to numerical coefficients.
-3. Obtain the derivative with its parameters visible, then substitute $x=3$, $a=2$, and $b=-1$.
+1. Which quantities stay fixed as $x$ changes?
+2. Treat $a$ and $b$ as constant multipliers of $x^2$ and $x$.
+3. Multiply $2x$ by $a$ and $1$ by $b$. Add the results before substituting $x=3$, $a=2$, and $b=-1$.
 
 ### D1-004
 
@@ -105,20 +102,19 @@ Choose and explain your method before calculating.
 
 ### D1-006
 
-1. Inspect the denominator: it is a single power of the independent variable.
+1. The denominator is a single power of $x$. How does this help simplify the quotient?
 2. Divide each numerator term by $x$ separately while preserving the condition $x\ne0$.
-3. The resulting expression is a sum of powers. Calculate the derivative, then evaluate its value at $x=2$.
+3. Differentiate the resulting sum of powers, including $4x^{-1}$, before substituting $x=2$.
 
 ## Complete solutions
 
 ### D1-001
 
-**Step 1 — SETUP.** $x\in\mathbb R$ is independent and scalar; $f(x)=4x^3-5x^2+7x-9$
-is scalar. The coefficients do not vary with $x$. A polynomial is differentiable
-at every real input.
+**Step 1 — SETUP.** The polynomial $f(x)=4x^3-5x^2+7x-9$ is differentiable
+for every real $x$. Only the scalar input $x$ varies.
 
-**Step 2 — CHOICE.** This is a sum of constant multiples of powers of $x$.
-Linearity and the power rule apply directly; no product or chain-rule decomposition is required.
+**Step 2 — CHOICE.** Linearity lets us differentiate each power of $x$
+separately and retain its signed coefficient.
 
 **Step 3 — CALCULUS: termwise differentiation.**
 
@@ -168,18 +164,18 @@ $$
 \end{aligned}
 $$
 
-**Step 7 — CHECK: the limit.** As $h\to0$, the expression tends to $7$,
-matching the derivative at zero. This checks one input; it is not an independent
-proof of the formula at every input.
+**Step 7 — CHECK: the limit.** As $h\to0$, both $4h^2$ and $-5h$ tend to
+zero. Only the coefficient $7$ of the linear term survives, as predicted
+by the derivative formula at zero.
 
-**Discussion.** Linearity preserves each signed coefficient.
-Constants and constant multiples are distinguished before rule application.
+**Discussion.** The constant term $-9$ cancels from the difference quotient.
+The constant multiplier $7$ stays attached to the derivative of $x$.
 
 ### D1-002
 
-**Step 1 — SETUP.** $x>0$ is the independent real scalar.
-$f(x)=5\sqrt{x}-3/x^2+2$ is scalar, with fixed coefficients. The positive domain
-both defines the root smoothly and excludes division by zero.
+**Step 1 — SETUP AND DOMAIN.** For the real function $f(x)=5\sqrt{x}-3/x^2+2$,
+the square root requires $x\ge0$ and the denominator requires $x\ne0$.
+Both terms are differentiable on their common domain $x>0$.
 
 **Step 2 — CHOICE.** Rewriting the root and reciprocal as powers makes the power
 rule applicable to both nonconstant terms.
@@ -236,26 +232,21 @@ $$
 $$
 
 **Result.** The derivative is $5/(2\sqrt{x})+6/x^3$ for $x>0$, and its value at
-$x=4$ is the scalar number $43/32$.
+$x=4$ is $43/32$.
 
 **Step 8 — CHECK: sign and domain.** Both derivative terms are positive for
-$x>0$. This agrees with the behavior of the original terms: $5\sqrt{x}$ increases,
-and $-3/x^2$ becomes less negative as $x$ increases. The derivative formula also
-retains the restriction $x>0$. This sign check catches a likely sign mistake; it
-does not establish the exact magnitude by itself.
-
-**Discussion.** A power representation unifies the radical and reciprocal terms.
-Subtracting a term whose power-rule coefficient is negative produces a positive
-term; write the multiplication to see why.
+$x>0$. As $x$ increases, $5\sqrt{x}$ increases and $-3/x^2$ becomes less
+negative. The positive sign of the term $6/x^3$ comes from
+multiplying the coefficient $-3$ by the exponent $-2$.
 
 ### D1-003
 
-**Step 1 — SETUP.** $x\in\mathbb R$ is the independent scalar.
-$a,b\in\mathbb R$ are fixed scalar parameters. The output $f(x;a,b)=ax^2+bx+4$
-is scalar. Its derivative with respect to $x$ is taken with both parameters fixed.
+**Step 1 — SETUP.** In $f(x;a,b)=ax^2+bx+4$, the real input $x$ varies
+while the real parameters $a$ and $b$ stay fixed.
 
-**Step 2 — CHOICE.** The constant-multiple rule applies because $a,b$ are independent of $x$.
-Symbolic parameter values can be retained throughout the differentiation.
+**Step 2 — CHOICE.** The constant-multiple rule allows $a$ and $b$ to pass
+outside the derivative operators. Keeping them symbolic gives the slope
+for every choice of parameter values.
 
 **Step 3 — CALCULUS.** Holding $a$ and $b$ fixed,
 
@@ -290,22 +281,26 @@ $$
 $$
 
 **Result.** The derivative is $2ax+b$, with $a,b$ fixed, for all real $x$.
-The requested evaluated slope is the scalar number $11$.
+At $x=3$ with $a=2$ and $b=-1$, the slope is $11$.
 
-**Step 7 — CHECK: differentiation with the parameters fixed.** First define
-the scalar function $g(x)=f(x;2,-1)=2x^2-x+4$. Its derivative is
+**Step 7 — CHECK: fixing the parameters first.** Substituting $a=2$ and
+$b=-1$ gives $g(x)=f(x;2,-1)=2x^2-x+4$. Its derivative is
 
 $$
 \frac{d}{dx}\left(g(x)\right)=2(2x)-1+0=4x-1.
 $$
 
-The coefficient simplification is **ALGEBRA**. At $x=3$, $4(3)-1=12-1=11$,
-matching the parameterized calculation. This consistency check applies because
-the parameters really are fixed. If $a$ were replaced by a function $a(x)$, the
-dependencies and required rules would change.
+At $x=3$, $4(3)-1=12-1=11$, matching the parameterized calculation.
 
-**Discussion.** “Constant” is a relationship to the variable of
-differentiation, not a requirement that the symbol be a numeral.
+**Discussion.** If the coefficient depended on $x$, the product rule would
+give an additional term. For a differentiable coefficient $a(x)$,
+
+$$
+\frac{d}{dx}\left(a(x)x^2\right)
+=x^2\frac{d}{dx}\left(a(x)\right)+2xa(x).
+$$
+
+The first term vanishes identically when the coefficient is constant.
 
 ### D1-004
 
@@ -338,8 +333,8 @@ f(x)&=\frac{(x-3)(x+3)}{x-3}\\
 \end{aligned}
 $$
 
-**Step 5 — CALCULUS: derivative of the equivalent local formula.** At each
-allowed input $x\ne3$, the function agrees with $x+3$ in a neighborhood:
+**Step 5 — CALCULUS: derivative of the reduced expression.** Near any
+allowed input, $f(x)$ agrees with $x+3$, so
 
 $$
 \frac{d}{dx}\left(f(x)\right)
@@ -348,15 +343,11 @@ $$
 =1+0=1.
 $$
 
-The last addition is **ALGEBRA**.
+**Result.** The derivative is $1$ for $x\ne3$. The student's claim fails
+because the difference quotient at $3$ would require the undefined value $f(3)$.
 
-**Result.** The derivative is $1$ for $x\ne3$. The original function has no
-derivative at $x=3$ because it has no value there. Defining a new scalar function
-$\widetilde f(x)=x+3$ for every real $x$ defines a continuous extension at the excluded point. This extension has a
-derivative at $3$, but it is a different function with a different domain.
-
-**Step 6 — CHECK: the difference quotient on its domain.** For an allowed
-input $x\ne3$, take a nonzero scalar increment $h$ small enough that $x+h\ne3$.
+**Step 6 — CHECK: the difference quotient on its domain.** For any $x\ne3$,
+a real increment $h$ with $0<|h|<|x-3|$ ensures that $x+h\ne3$.
 
 **Step 7 — ALGEBRA.**
 
@@ -367,12 +358,10 @@ $$
 =\frac{h}{h}=1.
 $$
 
-**Step 8 — CHECK AND DOMAIN.** The quotient's limit is $1$ at every allowed input.
-This verifies the derivative on the original domain and supplies no derivative
-at the excluded input. The student's claim confuses the function with its extension.
-
-**Discussion.** Cancellation preserves the excluded point in the original domain.
-The reduced expression and its continuous extension represent different functions.
+**Step 8 — CHECK AND DOMAIN.** The quotient tends to $1$ at every allowed input.
+At the missing input, $\lim_{x\to3}f(x)=\lim_{x\to3}(x+3)=6$.
+Filling the hole with this value gives the continuous extension
+$\widetilde f(x)=x+3$ on $\mathbb R$. The slope at $3$ belongs to this extension.
 
 ### D1-005
 
@@ -390,20 +379,20 @@ $$
 =\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
 $$
 
-**Step 4 — TRICK: the shifted square.** The expansion is
-[T-003](TRICKS_APPENDIX.md#t-003-binomial-expansion). The scalar identity
+**Step 4 — TRICK: the shifted square.** The
+[binomial expansion](TRICKS_APPENDIX.md#t-003-binomial-expansion)
 $(r+s)^2=r^2+2rs+s^2$, with $r=x$ and $s=h$, gives
 
 $$
-f(x+h)=(x+h)^2+2(x+h)=x^2+2xh+h^2+2x+2h.
+(x+h)^2=x^2+2xh+h^2.
 $$
-
-The distribution $2(x+h)=2x+2h$ is an **ALGEBRA** step.
 
 **Step 5 — ALGEBRA: subtraction of the original value.**
 
 $$
 \begin{aligned}
+f(x+h)&=(x+h)^2+2(x+h)\\
+&=x^2+2xh+h^2+2x+2h,\\
 f(x+h)-f(x)
 &=(x^2+2xh+h^2+2x+2h)-(x^2+2x)\\
 &=x^2+2xh+h^2+2x+2h-x^2-2x\\
@@ -421,8 +410,8 @@ $$
 =2x+h+2,\qquad h\ne0.
 $$
 
-**Step 7 — CALCULUS: the limiting derivative and its value.** In the
-limit, $x$ stays fixed and $h\to0$:
+**Step 7 — CALCULUS: the limiting derivative and its value.** Holding $x$
+fixed while $h\to0$ gives
 
 $$
 \frac{d}{dx}\left(f(x)\right)=\lim_{h\to0}(2x+h+2)=2x+2.
@@ -438,9 +427,8 @@ $$
 2(-1)+2=-2+2=0.
 $$
 
-**Result.** The derivative is $2x+2$ for every real $x$; the slope at $x=-1$
-is the scalar number $0$. The value $f(-1)=1-2=-1$ is a function value, a
-different quantity from its slope.
+**Result.** The derivative is $2x+2$ for every real $x$. At $x=-1$, the
+graph has height $f(-1)=1-2=-1$ and slope $0$.
 
 **Step 9 — CHECK: comparison with the power rule.**
 
@@ -450,21 +438,18 @@ $$
 =2x+2(1)=2x+2.
 $$
 
-The coefficient simplification is **ALGEBRA**. This agrees with the definition
-calculation. Replacing $x$ by $-1$ before differentiating would give the constant
-expression $-1$, whose zero derivative does not determine the derivative function
-or justify evaluation of its slope. The agreement at this particular input is coincidental and does not validate
-that order of operations.
+This agrees with the limit calculation.
 
-**Discussion.** Parentheses preserve the subtraction of the complete
-reference value in the difference quotient. Increment cancellation is valid
-only before the limiting operation, while the increment is nonzero.
+**Discussion.** Substituting $x=-1$ before differentiating gives the
+constant $-1$. Its derivative happens to agree with the slope at $-1$.
+At $x=0$ the same mistake would give zero again, even though the
+actual slope is $2(0)+2=2$.
 
 ### D1-006
 
-**Step 1 — SETUP.** $x\ne0$ is the independent real scalar;
-$f(x)=(2x^3-3x+4)/x$ is scalar. The requested slope at $x=2$ is valid because
-$2\ne0$. There are no varying parameters.
+**Step 1 — SETUP AND DOMAIN.** The real function $f(x)=(2x^3-3x+4)/x$
+is defined for $x\ne0$. The evaluation point $x=2$ lies in
+the positive component of the domain.
 
 **Step 2 — CHOICE.** The monomial denominator permits termwise division on $x\ne0$.
 The reduced sum of powers can be differentiated by linearity, avoiding a
@@ -515,15 +500,14 @@ $$
 4(2)-\frac4{2^2}=8-\frac4{4}=8-1=7.
 $$
 
-**Result.** The derivative is $4x-4/x^2$ for $x\ne0$, and the slope at $2$
-is the scalar number $7$.
+**Result.** The derivative is $4x-4/x^2$ for $x\ne0$, and the slope at $2$ is $7$.
 
-**Step 8 — CHECK: the slope from a difference quotient.** Declare $h$
-as a nonzero scalar increment tending to zero, small enough that $2+h\ne0$.
-Using the equivalent formula, $f(2)=2(2)^2-3+4/2=8-3+2=7$.
+**Step 8 — CHECK: the slope from a difference quotient.** For a real increment
+$h$ with $0<|h|<2$, both $2$ and $2+h$ lie in the domain.
+The value at the base point is $f(2)=2(2)^2-3+4/2=8-3+2=7$.
 
-**Step 9 — TRICK: the shifted-square expansion.** See
-[T-003](TRICKS_APPENDIX.md#t-003-binomial-expansion).
+**Step 9 — TRICK: the shifted-square expansion.** The
+[binomial expansion](TRICKS_APPENDIX.md#t-003-binomial-expansion) gives
 
 $$
 (2+h)^2=2^2+2(2)h+h^2=4+4h+h^2.
@@ -535,12 +519,26 @@ $$
 \begin{aligned}
 f(2+h)&=2(4+4h+h^2)-3+\frac4{2+h}\\
 &=8+8h+2h^2-3+\frac4{2+h}\\
-&=5+8h+2h^2+\frac4{2+h},\\
+&=5+8h+2h^2+\frac4{2+h}.
+\end{aligned}
+$$
+
+Subtracting $f(2)$ and combining the last two terms over $2+h$ gives
+
+$$
+\begin{aligned}
 f(2+h)-f(2)&=5+8h+2h^2+\frac4{2+h}-7\\
 &=8h+2h^2+\frac4{2+h}-2\\
 &=8h+2h^2+\frac{4-2(2+h)}{2+h}\\
 &=8h+2h^2+\frac{4-4-2h}{2+h}\\
-&=8h+2h^2-\frac{2h}{2+h},\\
+&=8h+2h^2-\frac{2h}{2+h}.
+\end{aligned}
+$$
+
+Each remaining term contains a factor of $h$, so
+
+$$
+\begin{aligned}
 \frac{f(2+h)-f(2)}h
 &=\frac{h(8+2h-2/(2+h))}{h}\\
 &=8+2h-\frac2{2+h},\qquad h\ne0.
@@ -554,9 +552,6 @@ $$
 =8+0-\frac22=8-1=7.
 $$
 
-The last arithmetic is **ALGEBRA**. This independently verifies the requested
-slope at $2$, while the differentiation rules supply the general formula.
-
-**Discussion.** Algebraic reduction can expose a sum of powers inside a rational
-expression. Rule selection follows the reduced structure and its preserved domain.
+The slope and the function value happen to agree at $2$. They differ at
+$x=1$, where $f(1)=2-3+4=3$ and the slope is $4-4=0$.
 

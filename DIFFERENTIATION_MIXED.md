@@ -10,11 +10,11 @@ $$
 f(x)=\bigl(\ln(1+x^2)\bigr)^{\arctan x}.
 $$
 
-Determine its derivative on its domain and whether it has a continuous, differentiable extension at $x=0$. The real power is defined through the logarithm of its positive base.
+The real power is defined through the logarithm of its positive base. Find the derivative for $x\ne0$. Does $f$ extend continuously to zero? If so, is the extension differentiable there?
 
 ### D4-002 — An angle defined by a hyperbolic function
 
-**Objects and dependencies.** $x\in\mathbb R$ is an independent dimensionless real scalar. The dependent real angle is $\theta(x)=\arccos(\tanh x)$ in $(0,\pi)$. Determine its first and second derivatives, with a representation valid for every finite real $x$.
+**Objects and dependencies.** For a dimensionless real input $x$, the angle $\theta(x)=\arccos(\tanh x)$ lies in $(0,\pi)$. Find formulas for its first and second derivatives valid for all $x\in\mathbb R$.
 
 ### D4-003 — A logarithmic ratio of radicals
 
@@ -28,7 +28,13 @@ Determine the real domain, the derivative, and an equivalent expression that avo
 
 ### D4-004 — A coupled quadric and a constrained path
 
-**Objects and dependencies.** The real scalar level function is $F(x,y,z)=x^2+2xz+2z^2+y^2-1$. On its upper height branch, the dependent scalar $z=g(x,y)$ satisfies $F(x,y,g(x,y))=0$ and $x+2g(x,y)>0$. Determine the height and its partial derivatives on their open domain. Along the real path $x(t)=\cos t$, $y(t)=\sin t/\sqrt2$, determine $\frac{d}{dt}(g(x(t),y(t)))$ and verify it using both a path formula and the explicit height.
+**Objects and dependencies.** In real coordinates $x,y,z$, consider the level surface
+
+$$
+F(x,y,z)=x^2+2xz+2z^2+y^2-1=0.
+$$
+
+The upper branch has height $z=g(x,y)$ with $x+2g(x,y)>0$. Determine the height, its open domain, and its two partial derivatives. For the path $x(t)=\cos t$, $y(t)=\sin t/\sqrt2$ with $t\in\mathbb R$, compute $\frac{d}{dt}(g(x(t),y(t)))$ in two ways, first from the partial derivatives and then by substituting the path into the height formula.
 
 ### D4-005 — A complex response with a delay parameter
 
@@ -38,7 +44,7 @@ $$
 H(\omega;\tau,T)=\frac{1+\mathrm{i}\omega\tau}{1-\mathrm{i}\omega\tau}\exp(-\mathrm{i}\omega T),\qquad \mathrm{i}^2=-1.
 $$
 
-Determine a continuous real phase with value zero at $\omega=0$, its frequency derivative, and the scalar quantity $-\frac{\partial}{\partial\omega}(\phi(\omega;\tau,T))$. State when the latter is negative and what happens if the principal phase is used instead.
+Find a continuous real phase $\phi(\omega;\tau,T)$ with $\phi(0;\tau,T)=0$. Compute its frequency derivative and the group delay $-\frac{\partial}{\partial\omega}(\phi(\omega;\tau,T))$ with $\tau$ and $T$ fixed. When is the group delay negative? What changes if the phase is restricted to $(-\pi,\pi]$?
 
 ### D4-006 — An integral with two moving endpoints
 
@@ -48,7 +54,7 @@ $$
 F(t)=\int_{t^2}^{\exp t}\frac{\exp(-ts^2)}{1+s^2}\,ds.
 $$
 
-Determine its derivative for finite real $t$ and evaluate it at zero. The integral is oriented if the endpoints reverse order. A general elementary closed form for $F(t)$ is not required.
+Find the derivative for all real $t$ and evaluate it at zero. Use the usual signed integral even when the lower limit exceeds the upper limit. You may leave an integral in the general formula.
 
 ### D4-007 — A finite value with an oscillating slope
 
@@ -78,7 +84,7 @@ $$
 M(t)=\max_{0\le x\le1}\bigl(tx-x^4\bigr).
 $$
 
-Determine the maximizing coordinate and a formula for $M(t)$ for every real $t$. Determine the first and second derivatives where they exist, and the orders of differentiability at every change in the maximizing coordinate's formula.
+Find the maximizing coordinate and $M(t)$ for every real $t$. Compute the first two derivatives of $M$ wherever they exist. How many continuous derivatives does $M$ have at each transition in the formula for the maximizing coordinate?
 
 ### D4-010 — A matrix exponential across a change of regime
 
@@ -90,7 +96,7 @@ $$
 =\sum_{n=0}^{\infty}\frac{\mathbf A(t)^n}{n!}.
 $$
 
-Determine $\mathbf E(t)$ and $\frac{d}{dt}(\mathbf E(t))$ for positive, negative, and zero $t$. Establish the connection between the formulas at zero and decide whether the scalar-inspired expression $\exp(\mathbf A(t))\frac{d}{dt}(\mathbf A(t))$ gives the derivative.
+Determine $\mathbf E(t)$ and $\frac{d}{dt}(\mathbf E(t))$ for positive, negative, and zero $t$. Show how the formulas fit together at zero. Decide whether the product $\exp(\mathbf A(t))\frac{d}{dt}(\mathbf A(t))$ gives the derivative.
 
 ### D4-011 — A scalar response on symmetric positive matrices
 
@@ -149,17 +155,17 @@ $$
 g(x)^3-3g(x)=x,\qquad g(x)>1.
 $$
 
-Determine the complete real-input domain on which this requirement defines exactly one value, and its first two derivatives in terms of $g(x)$. Determine the continuous extension at the finite endpoint of that domain. Obtain an expansion there through the term linear in the endpoint distance, with a justified remainder, and determine the corresponding derivative blowup. Any assertion about a branch beyond a local neighborhood must be justified.
+Find the full set of real inputs for which there is exactly one such $y$. Prove uniqueness throughout this set and express the first two derivatives in terms of $g(x)$. At the finite endpoint, find the continuous extension and expand $g$ through the term linear in the distance to the endpoint. Justify the remainder and determine the leading behavior of both derivatives there.
 
 ### D4-016 — A smooth approximation to an absolute value
 
-**Objects and dependencies.** $x\in\mathbb R$ is an independent dimensionless real scalar. The real parameter $\epsilon>0$ is held fixed in $x$ derivatives. Define the dependent real scalar
+**Objects and dependencies.** $x\in\mathbb R$ is an independent dimensionless real scalar. With a fixed real parameter $\epsilon>0$, define the real function
 
 $$
 f_\epsilon(x)=\epsilon\ln\bigl(2\cosh(x/\epsilon)\bigr).
 $$
 
-Determine its first two $x$ derivatives and a uniform error bound for approximating $|x|$ on the entire real line. Analyze the limit of its first derivative both near and away from zero. For the second derivative, compute the total integral over $\mathbb R$, the integral over $[-c\epsilon,c\epsilon]$ for fixed real $c>0$, and an explicit tail bound outside a fixed interval $[-\delta,\delta]$, $\delta>0$. Use those results to justify its integral limit against any bounded continuous real function $\psi(x)$ as $\epsilon\downarrow0$.
+Determine its first two $x$ derivatives and a uniform error bound for approximating $|x|$ on the entire real line. As $\epsilon\downarrow0$, analyze convergence of its first derivative near zero and away from zero. For the second derivative, compute the total integral over $\mathbb R$, the integral over $[-c\epsilon,c\epsilon]$ for fixed real $c>0$, and an explicit tail bound outside a fixed interval $[-\delta,\delta]$, $\delta>0$. Use those results to justify its integral limit against any bounded continuous real function $\psi(x)$ as $\epsilon\downarrow0$.
 
 ## Hint ladders
 
@@ -190,8 +196,8 @@ Determine its first two $x$ derivatives and a uniform error bound for approximat
 ### D4-005
 
 1. The rational factor has unit magnitude and conjugate numerator and denominator.
-2. A continuous phase is the difference of their local arguments, plus the exponential phase.
-3. The negative phase derivative need not be positive for the stated mathematical response.
+2. Both real parts are positive. Subtract the denominator's argument from the numerator's, then include the phase of the exponential.
+3. Compare the frequency derivative of the rational factor's phase with $T$. Its maximum occurs at $\omega=0$.
 
 ### D4-006
 
@@ -265,7 +271,7 @@ Determine its first two $x$ derivatives and a uniform error bound for approximat
 
 **Step 1 — SETUP.** The real base $a(x)=\ln(1+x^2)$ is positive for $x\ne0$. The real exponent is $b(x)=\arctan x$, and the output $f(x)>0$ is differentiable on each component of the punctured real line.
 
-**Step 2 — CHOICE.** Both the base and the exponent vary with $x$, so differentiating the power involves two contributions. Taking a logarithm turns the power into the product $b(x)\ln(a(x))$. Equivalently, $f(x)=\exp(b(x)\ln(a(x)))$; either representation keeps both contributions visible.
+**Step 2 — CHOICE.** Taking the logarithm gives $\ln(f(x))=b(x)\ln(a(x))$. The product rule now accounts for the changing exponent and the changing base separately.
 
 **Step 3 — CALCULUS.** The two inner derivatives are
 
@@ -283,7 +289,7 @@ $$
 +\frac{b(x)}{a(x)}\frac{d}{dx}(a(x)).
 $$
 
-Multiplication by $f(x)$ and substitution of the two derivatives yield
+**Step 4 — ALGEBRA.** Multiplication by $f(x)$ and substitution of the two derivatives yield
 
 $$
 \frac{d}{dx}\left(f(x)\right)
@@ -291,13 +297,17 @@ $$
 +\frac{2x\arctan x}{(1+x^2)\ln(1+x^2)}\right),\qquad x\ne0.
 $$
 
-**Step 4 — TRICK: local expansion.** The real Taylor expansions in [T-002](TRICKS_APPENDIX.md#t-002-taylor-expansions) give $\ln(1+x^2)=x^2(1+O(x^2))$ and $\arctan x=x+O(x^3)$ as $x\to0$. Consequently,
+**Step 5 — TRICK: local expansion.** The real Taylor expansions in [T-002](TRICKS_APPENDIX.md#t-002-taylor-expansions) give $\ln(1+x^2)=x^2(1+O(x^2))$ and $\arctan x=x+O(x^3)$ as $x\to0$. Since $\ln(1+O(x^2))=O(x^2)$, this gives
 
 $$
-\ln(f(x))=2x\ln|x|+O(x^3|\ln|x||)+O(x^3)\longrightarrow0.
+\begin{aligned}
+\ln(a(x))&=2\ln|x|+O(x^2),\\
+\ln(f(x))&=(x+O(x^3))(2\ln|x|+O(x^2))\\
+&=2x\ln|x|+O\bigl(|x|^3\bigl|\ln|x|\bigr|\bigr)+O(x^3)\longrightarrow0.
+\end{aligned}
 $$
 
-**Step 5 — DOMAIN.** The unique continuous extension has value $\widetilde f(0)=1$. Since $\exp(s)-1=s+O(s^2)$ near $s=0$, its difference quotient satisfies
+**Step 6 — DOMAIN.** The unique continuous extension has value $\widetilde f(0)=1$. Since $\exp(s)-1=s+O(s^2)$ near $s=0$, its difference quotient satisfies
 
 $$
 \frac{\widetilde f(x)-\widetilde f(0)}{x}
@@ -306,9 +316,7 @@ $$
 
 The error from the exponential, divided by $x$, is $O(|x|\ln^2|x|)\to0$. Thus the extension has no finite derivative at zero.
 
-**Step 6 — CHECK.** For $x\ne0$, the original derivative formula divided by $f(x)$ is the derivative of $\ln(f(x))$. Its second term tends to two, while the first tends to $-\infty$, consistent with the endpoint analysis. A finite function limit does not supply differentiability.
-
-**Discussion.** Variable powers require both derivatives and an explicit positive-base domain. Extension of the value and extension of a finite derivative are separate questions.
+**Step 7 — CHECK.** In Step 4 the second term inside the parentheses tends to two, while the first tends to $-\infty$. Since $f(x)\to1$, the derivative tends to $-\infty$ on both sides of zero. By the mean value theorem the difference quotient in Step 6 equals that derivative at a point strictly between zero and $x$. This independently confirms its divergence.
 
 ### D4-002
 
@@ -322,7 +330,7 @@ $$
 -\sin(\theta(x))\frac{d}{dx}\left(\theta(x)\right)=\frac{1}{\cosh^2x}.
 $$
 
-**Step 4 — TRICK: hyperbolic identities.** By [T-007](TRICKS_APPENDIX.md#t-007-hyperbolic-identities-and-real-branches), and the positive sine on the chosen branch,
+**Step 4 — TRICK: hyperbolic identities.** The identity in [T-007](TRICKS_APPENDIX.md#t-007-hyperbolic-identities-and-real-branches) and the positive sign of the sine on this branch give
 
 $$
 \sin(\theta(x))=\sqrt{1-\tanh^2x}=\frac{1}{\cosh x}.
@@ -343,11 +351,11 @@ $$
 
 **Step 7 — CHECK AND DOMAIN.** $\cosh x\ge1$ excludes finite denominator zeros. At $x=0$, the angle is $\pi/2$, its first derivative is $-1$, and its second derivative is zero. The angle decreases from a limit of $\pi$ to a limit of zero as $x$ increases; those limiting angles are not attained at finite inputs.
 
-**Discussion.** An inverse-function derivative can simplify considerably after the defining relation and branch sign are retained.
+**Discussion.** The sign in Step 4 matters. A negative square root would make $\theta$ increase, although $\tanh x$ increases and $\arccos$ decreases on its domain.
 
 ### D4-003
 
-**Step 1 — SETUP.** The independent variable is real, and the square root is nonnegative. For every finite $x$, $\sqrt{1+x^2}>|x|$, so both logarithmic factors are positive and the domain is all of $\mathbb R$.
+**Step 1 — SETUP AND DOMAIN.** The independent variable is real, and the square root is nonnegative. For every finite $x$, $\sqrt{1+x^2}>|x|$, so the numerator and denominator inside the logarithm are positive and the domain is all of $\mathbb R$.
 
 **Step 2 — CHOICE.** The conjugate product can remove the denominator before the logarithm is differentiated. This avoids a long quotient-rule calculation and preserves positivity.
 
@@ -380,9 +388,9 @@ $$
 
 **Step 1 — SETUP.** Independent real $x,y$ determine a dependent real height. The path parameter $t$ is an independent real angle. The condition $x+2g(x,y)>0$ selects one height branch.
 
-**Step 2 — CHOICE.** A quadratic solution establishes the graph domain; implicit differentiation organizes the coordinate partials. The derivative along the path then combines both partials, rather than holding either path coordinate fixed.
+**Step 2 — CHOICE.** Solving for the height first identifies where the graph exists. Implicit differentiation then gives the partial derivatives needed for the path, along which both coordinates vary.
 
-**Step 3 — ALGEBRA.** The quadratic formula gives
+**Step 3 — ALGEBRA.** Multiplying the level equation by two and completing the square gives $(x+2z)^2=2-x^2-2y^2$. The branch condition selects the positive root, so
 
 $$
 g(x,y)=\frac{-x+\sqrt{D(x,y)}}2,\qquad D(x,y)=2-x^2-2y^2>0.
@@ -390,14 +398,18 @@ $$
 
 On this branch $2x+4g(x,y)=2\sqrt{D(x,y)}$.
 
-**Step 4 — CALCULUS.** The level partials are $2x+2z$, $2y$, and $2x+4z$. Hence
+**Step 4 — CALCULUS.** The partial derivatives of $F$ in $x,y,z$ are $2x+2z$, $2y$, and $2x+4z$, respectively. Differentiating $F(x,y,g(x,y))=0$ with the other independent coordinate fixed gives
 
 $$
-\frac{\partial}{\partial x}(g(x,y))=-\frac12-\frac{x}{2\sqrt{D(x,y)}},\qquad
-\frac{\partial}{\partial y}(g(x,y))=-\frac{y}{\sqrt{D(x,y)}}.
+\begin{aligned}
+\frac{\partial}{\partial x}(g(x,y))&=-\frac{2x+2g(x,y)}{2x+4g(x,y)}
+=-\frac12-\frac{x}{2\sqrt{D(x,y)}},\\
+\frac{\partial}{\partial y}(g(x,y))&=-\frac{2y}{2x+4g(x,y)}
+=-\frac{y}{\sqrt{D(x,y)}}.
+\end{aligned}
 $$
 
-**Step 5 — ALGEBRA AND DOMAIN.** On the path, $D(x(t),y(t))=2-\cos^2t-\sin^2t=1$. Every finite real $t$ remains strictly inside the graph domain. At $D=0$ the two height branches meet and the height partials are not supplied by these formulas; the full quadric surface remains regular because its gradient vanishes only at the origin, which is not on $F=0$.
+**Step 5 — DOMAIN.** On the path, $D(x(t),y(t))=2-\cos^2t-\sin^2t=1$. Every finite real $t$ remains strictly inside the graph domain. At $D=0$ the two height branches meet and the height partials are not supplied by these formulas; the full quadric surface remains regular because its gradient vanishes only at the origin, which is not on $F=0$.
 
 **Step 6 — CALCULUS.** The path derivatives are $-\sin t$ and $\cos t/\sqrt2$, so
 
@@ -411,15 +423,13 @@ $$
 \end{aligned}
 $$
 
-**Step 7 — CHECK.** Direct substitution gives $g(x(t),y(t))=(1-\cos t)/2$, whose derivative agrees. Cancellation of the mixed path contributions is a consequence of this specific constraint, not permission to omit either coordinate derivative.
-
-**Discussion.** A complicated height formula may simplify on a constrained path. The graph domain and the path dependence are assessed separately.
+**Step 7 — CHECK.** Direct substitution gives $g(x(t),y(t))=(1-\cos t)/2$, whose derivative agrees. The two terms involving $\sin t\cos t$ cancel because $D$ is constant on this path. Holding either coordinate fixed would lose that cancellation.
 
 ### D4-005
 
 **Step 1 — SETUP.** The parameters $\tau,T$ are fixed, and the response is nonzero for every real $\omega$. Its magnitude is one because $|1+\mathrm{i}\omega\tau|=|1-\mathrm{i}\omega\tau|$.
 
-**Step 2 — CHOICE.** A continuous phase can be assembled from the two factors whose real parts equal one, avoiding principal-argument jumps during differentiation.
+**Step 2 — CHOICE.** The numerator and denominator of the rational factor have real part one, so their continuous arguments are $\arctan(\omega\tau)$ and $-\arctan(\omega\tau)$. Their difference combines with the phase $-\omega T$ of the exponential.
 
 **Step 3 — CALCULUS.** The required real phase and its derivative are
 
@@ -429,7 +439,7 @@ $$
 =\frac{2\tau}{1+\omega^2\tau^2}-T.
 $$
 
-**Step 4 — ALGEBRA.** The negative derivative is $T-2\tau/(1+\omega^2\tau^2)$. For $T=0$ it is negative for every finite frequency. For $0<T<2\tau$ it is negative precisely when
+**Step 4 — ALGEBRA.** The group delay is $T-2\tau/(1+\omega^2\tau^2)$. For $T=0$ it is negative for every finite frequency. For $0<T<2\tau$ it is negative precisely when
 
 $$
 |\omega|<\frac{\sqrt{2\tau/T-1}}{\tau}.
@@ -437,7 +447,7 @@ $$
 
 For $T\ge2\tau$ it is nonnegative everywhere, with equality at zero when $T=2\tau$.
 
-**Step 5 — DOMAIN.** A principal phase agrees locally with this phase plus an integer multiple of $2\pi$. Its derivative agrees on each smooth chart, but it is undefined at any branch jump. No causality or passivity assumption has been imposed on this mathematical frequency response; such physical conditions cannot be inferred from its unit magnitude.
+**Step 5 — DOMAIN.** Between jumps, the principal phase differs from $\phi$ by a constant multiple of $2\pi$ and has the same derivative. For $T=0$, the phase stays in $(-\pi,\pi)$. For $T>0$ and $\omega>0$, the continuous phase $\phi$ stays below $\pi$ and tends to $-\infty$ as $\omega\to\infty$. Since $\phi(0;\tau,T)=0$ and its derivative decreases strictly to $-T$, the graph of $\phi$ crosses each negative odd multiple of $\pi$ exactly once. Oddness gives the corresponding crossings for $\omega<0$. At each crossing the principal phase jumps by $2\pi$ in magnitude and has no derivative.
 
 **Step 6 — CHECK.** The quotient rule, followed by division by the nonzero response, gives
 
@@ -447,9 +457,9 @@ $$
 =\mathrm{i}\left(\frac{2\tau}{1+\omega^2\tau^2}-T\right).
 $$
 
-This logarithmic derivative is purely imaginary, consistent with the constant magnitude. The negative phase derivative has units of time.
+This logarithmic derivative is purely imaginary, consistent with the constant magnitude. The group delay has units of time.
 
-**Discussion.** A continuous phase representation separates parameter sensitivity from branch artifacts. A mathematical response formula alone does not impose additional physical constraints.
+**Discussion.** A principal-phase jump can produce a large spurious delay in a finite-difference calculation. The continuous phase avoids that artifact. Unit magnitude alone establishes neither causality nor passivity.
 
 ### D4-006
 
@@ -477,15 +487,30 @@ $$
 =\int_0^1\left(1-\frac{1}{1+s^2}\right)\,ds=1-\frac\pi4.
 $$
 
-**Step 6 — RESULT AND CHECK.** The requested derivative is $\frac{d}{dt}(F(t))|_{t=0}=\pi/4-1/2$. Also $F(0)=\pi/4$. The first boundary contribution is positive at zero, while the interior contribution is negative; both are needed to obtain the stated slope. Independent finite differences of the original integral verify the value.
+**Step 6 — RESULT AND CHECK.** Combining the boundary and interior terms gives
 
-**Discussion.** A derivative of an integral can be tractable even when its parameter-dependent antiderivative is not. Endpoint motion and interior dependence produce distinct terms.
+$$
+\left.\frac{d}{dt}\left(F(t)\right)\right|_{t=0}
+=\frac12-\left(1-\frac\pi4\right)=\frac\pi4-\frac12.
+$$
+
+For a direct check, the expansion $\exp(-ts^2)=1-ts^2+O(t^2)$ is uniform for $0\le s\le2$ as $t\to0$ because the second $t$ derivative is bounded on a compact rectangle. The lower endpoint moves by $t^2$, and the upper endpoint by $t+O(t^2)$. Integrating the expansion gives
+
+$$
+\begin{aligned}
+F(t)&=\arctan(\exp t)-\arctan(t^2)
+-t\int_0^1\frac{s^2}{1+s^2}\,ds+O(t^2)\\
+&=\frac\pi4+\frac t2-t\left(1-\frac\pi4\right)+O(t^2).
+\end{aligned}
+$$
+
+Replacing the moving limits by zero and one in the term multiplied by $t$ costs only $O(t^2)$ because its integrand is bounded. The linear coefficient agrees with the derivative.
 
 ### D4-007
 
-**Step 1 — SETUP.** The base $1+x^2$ is positive on the entire real line. For $x\ne0$, the exponent is real and the function is smooth on each component of the punctured line. The missing input is examined before the derivative is extended.
+**Step 1 — SETUP.** The base $1+x^2$ is positive on the entire real line. For $x\ne0$, the exponent is real and the function is smooth on each component of the punctured line. At zero, the exponent is undefined, so the value and the derivative each require a limit.
 
-**Step 2 — CHOICE.** The exponent oscillates without a limit, but it multiplies a small logarithm after taking the logarithm of the function. A bound on that product controls the value and its difference quotient without requiring a limit of the exponent.
+**Step 2 — CHOICE.** In $\ln(f(x))$, the oscillating factor $\sin(1/x)$ multiplies a logarithm that tends to zero. Bounding this product controls both the value and the difference quotient.
 
 **Step 3 — ALGEBRA.** Define the real scalar $L(x)=\sin(1/x)\ln(1+x^2)$. The inequality $0\le\ln(1+x^2)\le x^2$ gives $|L(x)|\le x^2$. Since $f(x)=\exp(L(x))$ and $|\exp(u)-1|\le\exp(|u|)|u|$ for real $u$,
 
@@ -519,7 +544,13 @@ $$
 
 **Step 5 — DOMAIN.** The coefficient $\ln(1+x^2)/x^2$ tends to one, while $f(x)\to1$ and the other bracketed term tends to zero. For positive integers $n$, define $x_n=1/(2\pi n)$ and $y_n=1/((2n+1)\pi)$. Both tend to zero; their sine factors vanish and their cosine factors equal one and minus one respectively. The displayed derivative consequently tends to $-1$ along $x_n$ and to $1$ along $y_n$. The derivative of the extension is not continuous at zero.
 
-**Step 6 — CHECK.** The bound on the original difference quotient proves the zero derivative directly, whereas the two sequences use an exact derivative formula at nonzero inputs. These are different limits and are consistent: a function can be differentiable at a point without its nearby derivatives converging to that derivative. In particular, differentiating the value estimate $\widetilde f(x)=1+O(x^2)$ would not justify a derivative estimate here.
+**Step 6 — CHECK.** Since the base is at least one and the exponent lies in $[-1,1]$, we also have
+
+$$
+\frac1{1+x^2}\le f(x)\le1+x^2,\qquad x\ne0.
+$$
+
+Thus $|f(x)-1|\le x^2$, independently confirming the zero derivative at the origin. Differentiating this value estimate would miss the oscillation found in Step 5.
 
 ### D4-008
 
@@ -533,7 +564,7 @@ $$
 
 The implicit function theorem therefore supplies a unique smooth branch $y=g(x)$ near $(0,1)$, with $g(0)=1$.
 
-**Step 2 — CHOICE.** The constraint need not be solved explicitly. Its first derivative determines the slope through a nonzero coefficient of the height derivative. Differentiating the same identity again determines the curvature, with each dependence of that coefficient retained.
+**Step 2 — CHOICE.** In the derivative of $F(x,g(x))=0$, the coefficient of $\frac{d}{dx}(g(x))$ is the partial derivative of $F$ in $y$. It remains nonzero near $(0,1)$ by continuity. A second differentiation gives the same coefficient for $\frac{d^2}{dx^2}(g(x))$, so both equations can be solved in turn.
 
 **Step 3 — CALCULUS.** With the other coordinate held fixed in each partial derivative,
 
@@ -588,7 +619,7 @@ $$
 g(x)=1-(e+1)x+\left((e+1)^2-\frac12\right)x^2+O(x^3),\qquad x\to0.
 $$
 
-The remainder statement concerns this local branch; no claim of global uniqueness or a globally nonzero height partial is needed.
+Both the uniqueness argument and the remainder estimate apply locally near $(0,1)$.
 
 **Step 6 — CHECK.** Let $p(x)=1+\alpha x+\beta x^2$, where $\alpha=-(e+1)$ and $\beta=(e+1)^2-1/2$. Expanding the original constraint directly gives
 
@@ -599,13 +630,13 @@ p(x)\exp(x)&=1+(\alpha+1)x+(\beta+\alpha+1/2)x^2+O(x^3).
 \end{aligned}
 $$
 
-The coefficient of $x$ in their sum is $e+\alpha+1=0$, and the coefficient of $x^2$ is $(e+1)\alpha+\beta+1/2=0$. Thus $F(x,p(x))=O(x^3)$. By shrinking the neighborhood, the height partial stays at least $1/2$ on the segment between $p(x)$ and $g(x)$. The mean value theorem then also gives $|p(x)-g(x)|\le2|F(x,p(x))|=O(|x|^3)$, independently checking the approximation and its remainder order.
+The coefficient of $x$ in their sum is $e+\alpha+1=0$, and the coefficient of $x^2$ is $(e+1)\alpha+\beta+1/2=0$. Thus $F(x,p(x))=O(x^3)$. Both $p(x)$ and $g(x)$ tend to one, so continuity keeps the partial derivative in $y$ above $1/2$ between these two values for sufficiently small $|x|$. The mean value theorem then also gives $|p(x)-g(x)|\le2|F(x,p(x))|=O(|x|^3)$, independently checking the approximation and its remainder order.
 
 ### D4-009
 
 **Step 1 — SETUP.** For each fixed real $t$, the objective $q(x;t)=tx-x^4$ is continuous on the compact interval $[0,1]$, so a maximum exists. The optimizing coordinate may move or remain at a boundary as $t$ changes.
 
-**Step 2 — CHOICE.** The derivative in the bounded coordinate determines where the objective increases and decreases. Endpoint constraints must be imposed before the interior stationary coordinate is inserted into the value.
+**Step 2 — CHOICE.** The slope in $x$ determines where the objective increases and decreases. Here the slope decreases strictly as $x$ increases, so an interior zero of the slope gives the unique maximum. If the slope keeps one sign, the maximum occurs at an endpoint.
 
 **Step 3 — CALCULUS.** Holding $t$ fixed,
 
@@ -635,7 +666,7 @@ t-1,&t\ge4.
 \end{cases}
 $$
 
-The neighboring values agree at zero and at four, where they are zero and three respectively.
+The middle formula approaches zero as $t\downarrow0$ and three as $t\uparrow4$, in agreement with the endpoint formulas.
 
 **Step 5 — CALCULUS.** Direct differentiation on the open regimes gives
 
@@ -670,7 +701,7 @@ $$
 =r(t)+\bigl(t-4r(t)^3\bigr)\frac{d}{dt}\left(r(t)\right)=r(t).
 $$
 
-The coordinate-rate term cancels by the stationary equation. In the boundary regimes the same equality $\frac{d}{dt}(M(t))=x_*(t)$ follows by direct differentiation of the boundary values. This independent representation checks the slope and its nonnegative monotone behavior, consistent with a maximum of affine functions of $t$.
+The term involving the motion of the maximizer vanishes by stationarity. Direct differentiation of the boundary values and the transition slopes from Step 5 now give $\frac{d}{dt}(M(t))=x_*(t)$ for every $t$. This slope is nondecreasing, as expected because a maximum of affine functions of $t$ is convex.
 
 ### D4-010
 
@@ -747,7 +778,7 @@ $$
 =\begin{bmatrix}-1/2&-1/6\\-1&-1/2\end{bmatrix}.
 $$
 
-**Step 5 — DOMAIN.** Both coefficient series are entire functions of the real parameter. The apparent divisions by $r$ or $t$ introduce no genuine singularity: $C(t)=1-t/2+O(t^2)$, $S(t)=1-t/6+O(t^2)$, and their differentiated series supply the stated limits. Trigonometric and hyperbolic representations describe the same smooth matrix function on different sides of zero.
+**Step 5 — DOMAIN.** Both power series have infinite radius of convergence. Near zero, $C(t)=1-t/2+O(t^2)$ and $S(t)=1-t/6+O(t^2)$. Their differentiated series give the same limiting slopes from either side, so the divisions by $r$ in the separate formulas cause no singularity in the matrix function.
 
 **Step 6 — CHECK: matrix order.** Direct multiplication gives
 
@@ -758,14 +789,16 @@ $$
 =\begin{bmatrix}0&0\\0&-1\end{bmatrix}.
 $$
 
-The factors do not commute. At zero, the proposed scalar-inspired product is
+The factors do not commute. At zero, the proposed product is
 
 $$
 \mathbf E(0)\left.\frac{d}{dt}\left(\mathbf A(t)\right)\right|_{t=0}
 =\begin{bmatrix}-1&0\\-1&0\end{bmatrix},
 $$
 
-which differs from the actual derivative. An independent differentiation of the matrix power series has the ordered terms
+which differs from the actual derivative. In fact the product fails at every $t$. Its second column is zero. Agreement with Step 4 would therefore require both $S(t)=0$ and $V(t)=0$. This is impossible at zero, and for $t\ne0$ it would force $C(t)=0$ by $2tV(t)=C(t)-S(t)$, contradicting $C(t)^2+tS(t)^2=1$.
+
+For an independent check at zero, we differentiate every factor of the $n$th power in turn. For $n\ge1$ this gives
 
 $$
 \frac{d}{dt}\left(\mathbf A(t)^n\right)
@@ -773,11 +806,20 @@ $$
 \frac{d}{dt}\left(\mathbf A(t)\right)\mathbf A(t)^{n-1-j}.
 $$
 
-At zero, $\mathbf A(0)^2=\mathbf0$ leaves only the terms of degrees one, two, and three in the exponential derivative. They are respectively the derivative of $\mathbf A$, minus $\mathbf I/2$, and $\begin{bmatrix}0&-1/6\\0&0\end{bmatrix}$, reproducing the displayed derivative at zero. The identity $C(t)^2+tS(t)^2=1$ also checks $\det(\mathbf E(t))=1$ on both sides and at the transition.
+On any compact parameter interval with $\|\mathbf A(t)\|_2\le M$, the derivative of the $n$th exponential term has norm at most $nM^{n-1}/n!$ because $\|\frac{d}{dt}(\mathbf A(t))\|_2=1$. This summable bound permits termwise differentiation. At zero, $\mathbf A(0)^2=\mathbf0$ leaves only the terms with $n=1,2,3$. Their sum is
+
+$$
+\begin{bmatrix}0&0\\-1&0\end{bmatrix}
+-\frac12\mathbf I
++\begin{bmatrix}0&-1/6\\0&0\end{bmatrix}
+=\begin{bmatrix}-1/2&-1/6\\-1&-1/2\end{bmatrix},
+$$
+
+in agreement with Step 4.
 
 ### D4-011
 
-**Step 1 — SETUP.** Write $\Delta(a,b,c)=ac-b^2$ and $s(a,b,c)=a+c$. The symmetric matrix is positive definite precisely on the open parameter domain
+**Step 1 — SETUP.** Let $\Delta(a,b,c)=ac-b^2$ and $s(a,b,c)=a+c$. We abbreviate these values to $\Delta$ and $s$ in the formulas below. The symmetric matrix is positive definite precisely on the open parameter domain
 
 $$
 \mathcal U=\{(a,b,c)\in\mathbb R^3:a>0,\ ac-b^2>0\}.
@@ -785,7 +827,7 @@ $$
 
 These inequalities imply $c>0$. On this domain the real logarithm and the inverse both exist, and small independent changes of any one parameter remain admissible.
 
-**Step 2 — CHOICE.** The explicit inverse reduces the scalar response to two rational expressions and a logarithm. Comparing its derivatives with a matrix increment calculation then identifies exactly how the symmetry constraint combines entry derivatives.
+**Step 2 — CHOICE.** The explicit inverse reduces the scalar response to a logarithm and a rational term. Comparing the parameter derivatives with the four entry derivatives reveals how symmetry couples the off-diagonal entries.
 
 **Step 3 — ALGEBRA.** The inverse and scalar response are
 
@@ -860,7 +902,7 @@ $$
 
 Therefore the parameter gradient is $(G_{11},2G_{12},G_{22})^{\mathsf T}$. One unconstrained off-diagonal entry derivative alone would miss half the contribution of changing $b$. Symmetry constrains the allowed increments, rather than changing the inverse derivative rule.
 
-**Step 7 — CHECK.** At $b=0$ the original response separates as $\ln(a)+\ln(c)+1/a+1/c$, whose partial derivatives are $1/a-1/a^2$, zero, and $1/c-1/c^2$. These agree with the formulas. Interchanging $a$ and $c$ interchanges the first and third derivatives and preserves the second. At $\mathbf A=\mathbf I$ all three derivatives vanish. Finally, direct scalar differentiation of $\ln(ac-b^2)+(a+c)/(ac-b^2)$ and the independent matrix increment calculation give the same off-diagonal coefficient even for nonzero $b$.
+**Step 7 — CHECK.** At $b=0$ the response reduces to $\ln(a)+\ln(c)+1/a+1/c$, giving derivatives $1/a-1/a^2$ and $1/c-1/c^2$ in $a$ and $c$. This restriction alone cannot determine the derivative in $b$. The full expression is differentiable and even in $b$, so that derivative vanishes at $b=0$. All three values agree with Step 4. Interchanging $a$ and $c$ interchanges the first and third derivatives and preserves the second. At $\mathbf A=\mathbf I$ all three derivatives vanish. Finally, direct scalar differentiation of $\ln(ac-b^2)+(a+c)/(ac-b^2)$ and the independent matrix increment calculation give the same off-diagonal coefficient even for nonzero $b$.
 
 ### D4-012
 
@@ -901,7 +943,7 @@ $$
 \frac{d}{dx}\left(f(x)\right)=\frac{2}{1+x^2},\qquad x\ne-1,1.
 $$
 
-**Step 5 — DOMAIN: the two jumps.** The exact piecewise relation supplies all four endpoint limits:
+**Step 5 — DOMAIN: the two jumps.** The piecewise formula gives all four one-sided limits.
 
 $$
 \begin{aligned}
@@ -933,7 +975,7 @@ $$
 \frac{d}{dx}\left(\Theta(x)\right)=\frac{2}{1+x^2},\qquad x\in\mathbb R.
 $$
 
-On each connected interval, a continuous difference between two angles with the same tangent must be a fixed integer multiple of $\pi$. Continuity at the missing inputs and the normalization at zero select exactly the displayed multiples. The lift changes values on the outer intervals; it is not a continuous extension of the original principal-valued function. Its explicit expression and the separate quotient differentiation independently check the derivative.
+On each connected interval, a continuous difference between two angles with the same tangent must be a fixed integer multiple of $\pi$. Continuity at the missing inputs and the normalization at zero select exactly the displayed multiples. Because the lift changes values on the two outer intervals, it cannot be an extension of $f$. Differentiating $2\arctan x$ directly confirms the derivative found by the quotient rule.
 
 ### D4-013
 
@@ -943,9 +985,9 @@ $$
 \omega_n=\frac{2\pi n}{\tau},\qquad n\in\mathbb Z.
 $$
 
-The nonzero-frequency components for phase calculations are the intervals $I_n=(\omega_n,\omega_{n+1})$.
+The response is nonzero precisely on the open intervals $I_n=(\omega_n,\omega_{n+1})$.
 
-**Step 2 — CHOICE.** Factoring around half the angle separates a smooth exponential from a real sine. On each interval between zeros, the sign of that sine is fixed and can be included as a constant phase rather than discarded when taking a magnitude.
+**Step 2 — CHOICE.** Factoring out $\exp(-\mathrm i\omega\tau/2)$ isolates a real sine multiplied by $2\mathrm i$. The sine keeps a fixed sign on each interval, so its sign contributes a constant to the phase.
 
 **Step 3 — ALGEBRA.** With the dependent real angle $\theta(\omega;\tau)=\omega\tau/2$,
 
@@ -1013,7 +1055,7 @@ $$
 \end{aligned}
 $$
 
-Its imaginary part is the phase derivative $-\tau/2$. Its real part is the derivative of $\ln|H|$, which diverges like $1/\delta$ at a zero. The finite phase slope on each open interval consequently does not imply that a phase value exists at the excluded frequencies.
+The imaginary part confirms the phase derivative $-\tau/2$. The real part, the derivative of $\ln|H(\omega;\tau)|$, diverges like $1/\delta$ at a zero. At a zero, $|H|\exp(\mathrm i\phi)=0$ for every angle $\phi$, yet no choice can join the two one-sided phases continuously.
 
 ### D4-014
 
@@ -1038,7 +1080,7 @@ $$
 \end{aligned}
 $$
 
-For an invertible matrix, differentiation of the logarithmic determinant gives the trace of the inverse times its derivative. Here its product is
+For a differentiable real matrix path with positive determinant, Jacobi's formula gives the derivative of the log determinant. We first multiply the inverse by the derivative of the original matrix and then take the trace.
 
 $$
 \mathbf R(t)\frac{d}{dt}\left(\mathbf A(t)\right)
@@ -1125,7 +1167,7 @@ $$
 \kappa_2(\mathbf A(t))\sim t^4.
 $$
 
-The determinant is their product, not a bound on either eigenvalue or their ratio.
+The determinant fixes only the product of the eigenvalues, leaving their ratio unbounded.
 
 **Step 7 — CHECK: a changing response.** For the stated fixed vector,
 
@@ -1135,13 +1177,13 @@ $$
 \frac{d^2}{dt^2}\left(\mathbf j(t)\right)=\begin{bmatrix}0\\2\end{bmatrix}.
 $$
 
-Substitution gives $\mathbf A(t)\mathbf j(t)=\mathbf b$, and the response norm grows like $t^2$. Independently differentiating the polynomial entries of the explicit inverse reproduces both ordered inverse derivatives. The matrix and response can consequently become large and ill conditioned while the determinant remains exactly one.
+Substitution gives $\mathbf A(t)\mathbf j(t)=\mathbf b$, and the response norm grows like $t^2$. Independently differentiating the polynomial entries of the explicit inverse reproduces both ordered inverse derivatives. Thus the system becomes ill-conditioned and the solution grows without bound even though the determinant remains one.
 
 ### D4-015
 
-**Step 1 — SETUP.** For a real scalar $y>1$, define $q(y)=y^3-3y$. Its derivative is $3(y^2-1)>0$, and its endpoint limits are $\lim_{y\downarrow1}q(y)=-2$ and $\lim_{y\to\infty}q(y)=\infty$. Continuity and strict monotonicity show that it maps $(1,\infty)$ bijectively onto $(-2,\infty)$. This proves the complete branch domain, rather than extending a local implicit solution without justification.
+**Step 1 — SETUP.** For a real scalar $y>1$, define $q(y)=y^3-3y$. Its derivative is $3(y^2-1)>0$, and its endpoint limits are $\lim_{y\downarrow1}q(y)=-2$ and $\lim_{y\to\infty}q(y)=\infty$. Continuity and strict monotonicity show that it maps $(1,\infty)$ bijectively onto $(-2,\infty)$. Thus $g$ is uniquely defined on the whole interval $(-2,\infty)$.
 
-**Step 2 — CHOICE.** On this branch the height derivative of the cubic constraint is nonzero, so implicit differentiation gives derivatives without an explicit cubic-root formula. At the finite boundary that derivative vanishes. A square-root input coordinate then resolves the branch's fold and permits a controlled endpoint expansion.
+**Step 2 — CHOICE.** Since $3(y^2-1)>0$ on this branch, implicit differentiation gives both derivatives without solving the cubic explicitly. At $y=1$ this coefficient vanishes. Expanding in the square root of the distance to the endpoint restores a smooth inverse there.
 
 **Step 3 — CALCULUS.** The inverse branch $g(x)>1$ is smooth on $x>-2$ by the inverse function theorem. Differentiating its defining identity once and twice gives
 
@@ -1171,7 +1213,7 @@ $$
 
 In particular, $u/\sqrt\delta=1/\sqrt{3+u}\to1/\sqrt3$. Inputs $x<-2$ admit no value $g(x)>1$, since the range proved in Step 1 excludes them.
 
-**Step 5 — CALCULUS AND APPROXIMATION.** Set the real local coordinate $s=\sqrt\delta>0$. The relation is $s=W(u)$, where $W(u)=u\sqrt{3+u}$ is smooth for $u$ near zero. Its first two derivatives at zero are
+**Step 5 — CALCULUS AND APPROXIMATION.** In the new coordinate $s=\sqrt\delta>0$, the relation becomes $s=W(u)$, where $W(u)=u\sqrt{3+u}$ is smooth for $u$ near zero. Its first two derivatives at zero are
 
 $$
 \left.\frac{d}{du}\left(W(u)\right)\right|_{u=0}=\sqrt3,
@@ -1197,13 +1239,15 @@ $$
 
 This remainder is justified in the smooth coordinate $s$, even though the original branch has an unbounded $x$ derivative at the endpoint.
 
-**Step 6 — DOMAIN: derivative blowup.** The exact derivative formulas, rather than differentiation of the value remainder, give
+**Step 6 — DOMAIN: derivative blowup.** Evaluating the exact derivatives from Step 3 at $x=-2+\delta$ avoids differentiating the remainder.
 
 $$
-\frac{d}{dx}\left(g(-2+\delta)\right)=\frac1{3u(2+u)},
-\qquad
-\frac{d^2}{dx^2}\left(g(-2+\delta)\right)
-=-\frac{2(1+u)}{9u^3(2+u)^3}.
+\begin{aligned}
+\left.\frac{d}{dx}\left(g(x)\right)\right|_{x=-2+\delta}
+&=\frac1{3u(2+u)},\\
+\left.\frac{d^2}{dx^2}\left(g(x)\right)\right|_{x=-2+\delta}
+&=-\frac{2(1+u)}{9u^3(2+u)^3}.
+\end{aligned}
 $$
 
 Using $u/\sqrt\delta\to1/\sqrt3$ gives the precise one-sided limits
@@ -1274,7 +1318,7 @@ $$
 \le2\exp(-2\delta/\epsilon),\qquad |x|\ge\delta.
 $$
 
-The convergence is uniform away from zero. It is not uniform on any fixed neighborhood of zero: for each positive $\epsilon$, taking nonzero $x\to0$ makes the difference tend to one. The pointwise derivative limit is discontinuous there, and $|x|$ itself has no derivative at zero. Uniform convergence of the original function values does not supply convergence of their derivatives at that input.
+The convergence is uniform on $|x|\ge\delta$. On any neighborhood of zero, however, the supremum of the difference is one for every $\epsilon>0$, as seen by letting nonzero $x$ tend to zero. The transition is visible on the scale $x=c\epsilon$, where the slope equals $\tanh c$ for every fixed real $c$. At $x=0$ the slopes converge to zero even though the limiting function $|x|$ has no derivative there.
 
 **Step 6 — CALCULUS: the second derivative's mass.** Write the nonnegative real function $\rho_\epsilon(x)=1/(\epsilon\cosh^2(x/\epsilon))$. Its primitive is $\tanh(x/\epsilon)$, so
 
@@ -1305,7 +1349,7 @@ $$
 \end{aligned}
 $$
 
-First let $\epsilon\downarrow0$ with $\delta$ fixed, then let $\delta\downarrow0$. This proves
+With $\delta$ fixed, the exponential term tends to zero as $\epsilon\downarrow0$. The remaining bound $2\eta(\delta)$ can be made arbitrarily small by decreasing $\delta$. Hence
 
 $$
 \lim_{\epsilon\downarrow0}\int_{\mathbb R}

@@ -26,15 +26,12 @@
 \setlength{\belowdisplayshortskip}{2pt}
 {\sffamily\large\bfseries 1. Notation and elementary formulas\par}\vspace{5pt}
 \begin{minipage}[t]{0.485\textwidth}\vspace{0pt}
-This reference summarizes notation, calculus formulas, and their applicability
-conditions. Unless specified otherwise, inputs, parameters, and function values
-are real scalars; fixed parameters remain constant during an operation.
+Inputs, parameters, and function values are real scalars unless indicated otherwise.
+Fixed parameters remain constant during each operation.
 Derivatives are evaluated where the indicated functions are differentiable.
-Primitives are defined on connected intervals of their domains. Independent
-coordinates are held fixed in partial derivatives unless a path dependence is
-shown. Angles are in radians; \(\ln\) denotes the natural logarithm and
+Primitives are defined on connected intervals of their domains. A partial derivative varies one coordinate and holds the others fixed. Angles are in radians; \(\ln\) denotes the natural logarithm and
 \(\exp(x)=e^x\). Vector norms are Euclidean unless another norm is specified.
-The stated theorem hypotheses are sufficient conditions, not exhaustive versions.
+The theorems below give sufficient conditions for use.
 
 \QuickHeading{Objects and dependencies}
 
@@ -62,7 +59,6 @@ The stated theorem hypotheses are sufficient conditions, not exhaustive versions
 Evaluation follows differentiation. The operator operand is parenthesized;
 square brackets represent arrays or closed intervals. Prime marks and time dots
 are not used. A definite integral binds its integration variable.
-
 \[
 \int f(x,y)\,dx=F(x,y)+C(y),\quad y\text{ fixed}.
 \]
@@ -76,7 +72,6 @@ function; \(1/f(x)\) denotes a reciprocal. \(\mathbf A^{\mathsf T}\) denotes tra
 
 \(x\) is independent; \(p\) is fixed. Power formulas below hold for \(x>0\) and any
 real \(p\); integer powers can have larger domains.
-
 \[
 \begin{aligned}
 \frac{d}{dx}(x^p)&=px^{p-1},&
@@ -97,7 +92,6 @@ Reciprocal and logarithm formulas require \(x\ne0\); the tangent formula require
 \QuickHeading{Elementary primitives}
 
 \(x\) is the integration variable; \(C\) is independent of \(x\).
-
 \[
 \begin{aligned}
 \int x^p\,dx&=\frac{x^{p+1}}{p+1}+C&& (p\ne-1),\\
@@ -111,13 +105,11 @@ Reciprocal and logarithm formulas require \(x\ne0\); the tangent formula require
 \]
 
 For arbitrary real \(p\), the power primitive holds for \(x>0\) and \(p\ne-1\);
-integer powers can have larger domains. Logarithmic primitives on disconnected
-intervals have independent constants.
+integer powers can have larger domains. On a disconnected domain, each interval has its own constant of integration.
 
 \QuickHeading{Hyperbolic functions and inverse branches}
 
 Hyperbolic derivatives and primitives hold for all real \(x\).
-
 \[
 \begin{aligned}
 \frac{d}{dx}(\sinh(x))&=\cosh(x),&\int\sinh(x)\,dx&=\cosh(x)+C,\\
@@ -128,7 +120,6 @@ Hyperbolic derivatives and primitives hold for all real \(x\).
 \]
 
 The standard real inverse branches give
-
 \[
 \begin{aligned}
 \frac{d}{dx}(\arcsin(x))&=\frac{1}{\sqrt{1-x^2}}&&(|x|<1),\\
@@ -151,7 +142,6 @@ establish a finite endpoint derivative.
 \QuickHeading{Linear combinations, products, and quotients}
 
 \(x\) is independent; \(a,b\) are fixed; \(u(x),v(x)\) are differentiable scalar functions.
-
 \[
 \begin{aligned}
 \frac{d}{dx}(au(x)+bv(x))
@@ -170,7 +160,6 @@ from the original expression. Second derivatives act on the entire first derivat
 
 \(g(x)\) is differentiable; \(h(t)\) is differentiable at \(t=g(x)\);
 \(f(x)=h(g(x))\).
-
 \[
 \frac{d}{dx}(f(x))
 =\left.\frac{d}{dt}(h(t))\right|_{t=g(x)}\frac{d}{dx}(g(x)).
@@ -178,7 +167,6 @@ from the original expression. Second derivatives act on the entire first derivat
 
 The inner value must lie in the differentiable domain of the outer function.
 For a local inverse \(h(u)\) of a differentiable scalar \(g(x)\),
-
 \[
 \frac{d}{du}(h(u))
 =\frac{1}{\left.\frac{d}{dx}(g(x))\right|_{x=h(u)}}.
@@ -189,13 +177,11 @@ The denominator is nonzero and the inverse branch is specified.
 \QuickHeading{Logarithmic differentiation and variable powers}
 
 For differentiable \(f(x)\ne0\) on a real interval,
-
 \[
 \frac{d}{dx}(\ln|f(x)|)=\frac{\frac{d}{dx}(f(x))}{f(x)}.
 \]
 
 For differentiable scalars \(a(x)>0,b(x)\) and \(f(x)=a(x)^{b(x)}\),
-
 \[
 \frac{d}{dx}(f(x))
 =f(x)\left(\frac{d}{dx}(b(x))\ln(a(x))
@@ -205,7 +191,6 @@ For differentiable scalars \(a(x)>0,b(x)\) and \(f(x)=a(x)^{b(x)}\),
 For a differentiable nonzero complex scalar response \(H(\omega)\), with real
 independent \(\omega\) and \(i^2=-1\), its differentiable local phase
 \(\phi(\omega)\) satisfies
-
 \[
 \frac{d}{d\omega}(\phi(\omega))
 =\operatorname{Im}\left(\frac{\frac{d}{d\omega}(H(\omega))}{H(\omega)}\right).
@@ -220,7 +205,6 @@ outputs are differentiated componentwise; complex analyticity is not assumed.
 
 For differentiable scalar \(f(x,y)\) and differentiable paths \(x(t),y(t)\),
 \(p(t)=f(x(t),y(t))\) is scalar and \(t\) is independent:
-
 \[
 \begin{aligned}
 \frac{d}{dt}(p(t))
@@ -237,7 +221,6 @@ partial order is justified, for example, by continuous second partials near the 
 
 A continuously differentiable scalar \(F(x,y,z)\) defines a local scalar
 height \(z=g(x,y)\) where \(F(x,y,g(x,y))=0\) and its \(z\) partial is nonzero:
-
 \[
 \frac{\partial}{\partial x}(g(x,y))
 =-\left.\frac{\frac{\partial}{\partial x}(F(x,y,z))}
@@ -245,8 +228,8 @@ height \(z=g(x,y)\) where \(F(x,y,g(x,y))=0\) and its \(z\) partial is nonzero:
 \]
 
 Here \(y\) is held fixed. A zero denominator can invalidate this height chart
-without making the level surface singular. A regular level surface has nonzero
-gradient. For scalar objective \(f(\mathbf x)\) and constraint \(c(\mathbf x)=0\),
+without making the level surface singular. A nonzero gradient guarantees a regular surface. If the gradient vanishes,
+the test is inconclusive. For scalar objective \(f(\mathbf x)\) and constraint \(c(\mathbf x)=0\),
 both continuously differentiable nearby, with \(\mathbf x\in\mathbb R^n\) and
 \(\nabla c(\mathbf x)\ne0\),
 constrained stationary points satisfy \(\nabla f(\mathbf x)=\lambda\nabla c(\mathbf x)\) for a scalar
@@ -255,8 +238,7 @@ constrained stationary points satisfy \(\nabla f(\mathbf x)=\lambda\nabla c(\mat
 
 \QuickHeading{Endpoint derivatives and error notation}
 
-For a scalar function with extension \(f(a)\), a derivative is determined by
-
+For a function extended to \(a\), its derivative there exists if the following limit is finite
 \[
 \lim_{h\to0}\frac{f(a+h)-f(a)}{h}.
 \]
@@ -277,7 +259,6 @@ bounds require constants and a stated interval.
 \QuickHeading{Primitives and the fundamental theorem}
 
 \(q(x)\) is continuous, \(a\) is fixed, and \(t\) is an independent scalar:
-
 \[
 F(t)=\int_a^t q(x)\,dx,\qquad \frac{d}{dt}(F(t))=q(t).
 \]
@@ -285,7 +266,6 @@ F(t)=\int_a^t q(x)\,dx,\qquad \frac{d}{dt}(F(t))=q(t).
 If \(\frac{d}{dx}(Q(x))=q(x)\), then \(\int_a^bq(x)\,dx=Q(b)-Q(a)\).
 For differentiable endpoints and continuous \(q(x,t)\) and parameter partial
 on a neighborhood of the finite integration region,
-
 \[
 \begin{aligned}
 \frac{d}{dt}\left(\int_{a(t)}^{b(t)}q(x,t)\,dx\right)
@@ -299,7 +279,6 @@ on a neighborhood of the finite integration region,
 
 For \(g(x)\) continuously differentiable and \(h(u)\) continuous on its image,
 with fixed scalar endpoints \(a,b\),
-
 \[
 \int_a^b h(g(x))\frac{d}{dx}(g(x))\,dx
 =\int_{g(a)}^{g(b)}h(u)\,du.
@@ -313,7 +292,6 @@ Integrand, differential, endpoints, and orientation change together.
 \QuickHeading{Parts, rational forms, and symmetry}
 
 For continuously differentiable scalars \(u(x),v(x)\) on a finite interval,
-
 \[
 \begin{aligned}
 \int_a^b u(x)\frac{d}{dx}(v(x))\,dx
@@ -330,23 +308,22 @@ quadratic factors retain their powers and excluded zeros.
 For integrable scalar \(f(x)\) on \([-a,a]\), \(a>0\), oddness gives zero integral;
 evenness gives \(2\int_0^a f(x)\,dx\). Absolute values are partitioned at sign
 changes. Periodic integrands permit complete periods plus a remainder.
-Improper existence precedes symmetric cancellation.
+Symmetric cancellation requires a separate convergence check for improper integrals.
 \end{minipage}%
 \hfill%
 \begin{minipage}[t]{0.485\textwidth}\vspace{0pt}
 \QuickHeading{Differentiation under an integral}
 
-For fixed domain \(D\) and scalar \(q(x,t)\), an integrable bound for
-\(|\frac{\partial}{\partial t}(q(x,t))|\), uniform near the parameter value,
-permits
-
+On a fixed domain \(D\), suppose \(q(\cdot,t)\) is measurable for every \(t\) in
+an open interval and integrable for one such \(t\). If, for almost every \(x\),
+the parameter derivative exists throughout the interval and is bounded in
+absolute value by one integrable function of \(x\), then
 \[
 \frac{d}{dt}\left(\int_Dq(x,t)\,dx\right)
-=\int_D\frac{\partial}{\partial t}(q(x,t))\,dx,
+=\int_D\frac{\partial}{\partial t}(q(x,t))\,dx.
 \]
 
-with measurability, pointwise differentiability in \(t\), and existence of the
-integral at one value in that neighborhood. Integration back in \(t\) introduces a constant
+Integration back in \(t\) introduces a constant
 independent of \(t\), determined from a known value or limit. Endpoint parameter
 values may require a new bound.
 
@@ -358,7 +335,6 @@ zero requires \(p<1\); at infinity it requires \(p>1\). Area and volume Jacobian
 alter the effective exponent.
 
 A Cauchy principal value couples exclusions. For fixed \(a<c<b\),
-
 \[
 \operatorname{PV}\int_a^b f(x)\,dx
 =\lim_{\varepsilon\to0^+}\left(
@@ -369,14 +345,16 @@ Existence of this limit does not imply ordinary improper convergence.
 
 \QuickHeading{Limits, series, and order of integration}
 
-\textbf{Dominated convergence:} measurable pointwise limits with a single
-integrable bound permit passage of the limit through the integral.
-\textbf{Monotone convergence:} increasing nonnegative measurable sequences permit it.
-\textbf{Tonelli:} nonnegative measurable integrands permit order exchange.
-\textbf{Fubini:} absolute integrability permits order exchange.
-Uniform convergence on a finite interval permits termwise integration of a
-continuous function series. Termwise differentiation needs derivative control.
-Pointwise convergence alone is insufficient.
+\textbf{Dominated convergence.} For measurable functions converging almost
+everywhere, one integrable bound on their absolute values permits integration
+of the limit. \textbf{Monotone convergence} allows increasing nonnegative measurable
+sequences, even with an infinite limit integral.
+On Euclidean product domains, \textbf{Tonelli} permits order exchange for
+nonnegative measurable functions. \textbf{Fubini} permits it under absolute
+integrability. Uniform convergence of a series of continuous functions on a
+closed bounded interval permits termwise integration. For continuously
+differentiable terms, convergence at one point and uniform convergence
+of the derivative series suffice for termwise differentiation.
 
 \QuickHeading{Oscillation, damping, and representations}
 
@@ -397,7 +375,6 @@ branch, and domain are given. Numerical answers retain a domain and error estima
 \(\mathbf x=(x_1,\ldots,x_n)^{\mathsf T}\) has independent real coordinates.
 The gradient is an \(n\)-component column vector, the Jacobian is \(m\times n\),
 and the Hessian is \(n\times n\):
-
 \[
 \begin{aligned}
 (\nabla f(\mathbf x))_j&=\frac{\partial}{\partial x_j}(f(\mathbf x)),\\
@@ -410,7 +387,6 @@ H_{ij}(\mathbf x)&=\frac{\partial}{\partial x_j}
 The other coordinates are held fixed; \(1\le i\le m\) for \(J\), and
 \(1\le i,j\le n\) for \(H\). For differentiable \(\mathbf F\) and differentiable
 path \(\mathbf x(t)\),
-
 \[
 \frac{d}{dt}(\mathbf F(\mathbf x(t)))
 =\mathbf J(\mathbf x(t))\frac{d}{dt}(\mathbf x(t)).
@@ -423,8 +399,7 @@ Jacobian \(\mathbf J(\mathbf u)\), \(dV=|\det(\mathbf J(\mathbf u))|\,du_1\cdots
 The coordinates \(u_1,\ldots,u_n\) are independent; the transformed integrand is
 evaluated at \(\mathbf x(\mathbf u)\). Overlap requires partition or multiplicity.
 
-For regular vector surface \(\mathbf r(u,v)\in\mathbb R^3\),
-
+For a regular surface parametrization \(\mathbf r(u,v)\in\mathbb R^3\),
 \[
 dS=\left\lVert\frac{\partial}{\partial u}(\mathbf r(u,v))
 \times\frac{\partial}{\partial v}(\mathbf r(u,v))\right\rVert\,du\,dv.
@@ -436,9 +411,8 @@ Flux uses the oriented cross product rather than its norm. A vector path
 
 \QuickHeading{Integral theorems and sources}
 
-For \(\mathbf F(\mathbf x)\in\mathbb R^3\) continuously differentiable near a
-bounded volume \(V\) with piecewise smooth boundary and outward unit normal \(\mathbf n\),
-
+For \(\mathbf F(\mathbf x)\in\mathbb R^3\) continuously differentiable on a neighborhood of the
+closure of a bounded volume \(V\) with piecewise smooth boundary and outward unit normal \(\mathbf n\),
 \[
 \iint_{\partial V}\mathbf F(\mathbf x)\cdot\mathbf n\,dS
 =\iiint_V\nabla\cdot\mathbf F(\mathbf x)\,dV.
@@ -457,7 +431,6 @@ singularities. Topology matters for circulation and potentials.
 \(t\) is scalar; \(\mathbf A(t)\in\mathbb R^{n\times n}\) is differentiable and
 invertible; \(\mathbf b\in\mathbb R^n\) is fixed;
 \(\mathbf j(t)=\mathbf A(t)^{-1}\mathbf b\):
-
 \[
 \begin{aligned}
 \frac{d}{dt}(\mathbf A(t)^{-1})
@@ -478,7 +451,6 @@ over the declared tensor shape. A changing basis adds its derivatives.
 \begingroup\colorlet{QuickHeadingColor}{TrickPurple}\color{TrickPurple}\QuickHeading{Supporting identities and coordinates}
 
 For real scalar \(x\), fixed \(a>0\), and \(i^2=-1\),
-
 \[
 \begin{aligned}
 \exp(ix)&=\cos(x)+i\sin(x),\\
@@ -496,8 +468,7 @@ address quadratic roots on specified branches; \(\sqrt{q^2}=|q|\) for real \(q\)
 
 \QuickHeading{Taylor formulas and local expansions}
 
-For scalar \(f(x)\) with \(n+1\) continuous derivatives between \(a\) and \(x\),
-
+For an integer \(n\ge0\) and scalar \(f(x)\) with \(n+1\) continuous derivatives on the closed interval joining \(a\) and \(x\),
 \[
 f(x)=\sum_{k=0}^{n}\frac{\left.\frac{d^k}{dt^k}(f(t))\right|_{t=a}}{k!}(x-a)^k+R_n(x),
 \]
@@ -506,7 +477,6 @@ where the \(k=0\) derivative means \(f(t)\). If the absolute \((n+1)\)st derivat
 is bounded by \(M\) on that interval,
 \(|R_n(x)|\le M|x-a|^{n+1}/(n+1)!\).
 As real \(x\to0\),
-
 \[
 \begin{aligned}
 \exp(x)&=1+x+x^2/2+O(x^3),\\

@@ -70,7 +70,7 @@ def step_style(text):
 
 
 def style_algebra(text):
-    chunks = re.split(r"(?=^\*\*(?:Step \d+|Result\.|(?:Recognition cue|Discussion)\.))", text, flags=re.M)
+    chunks = re.split(r"(?=^(?:#{2,6} |\*\*(?:Step \d+|Result\.|Recognition cue\.|Discussion\.|When it helps\.)))", text, flags=re.M)
     styled = []
     for chunk in chunks:
         css_class = step_style(chunk)
@@ -121,7 +121,20 @@ def tex_inline(text):
         link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", chunk)
         if link:
             label, target = link.groups()
-            result.append(r"\href{" + target + "}{" + tex_escape(label) + "}" if target.startswith("https://") else tex_escape(label))
+            tool = re.search(r'#(t-\d{3})-', target)
+            destination = {
+                "NOTATION_REVIEW.md": "notation:sources",
+                "TRICKS_APPENDIX.md": "tools:start",
+                "CHEAT_SHEET.md": "quick-reference:start",
+            }.get(target)
+            if tool:
+                destination = "tool:" + tool[1].upper()
+            if destination:
+                result.append(r"\hyperref[" + destination + "]{" + tex_escape(label) + "}")
+            elif target.startswith("https://"):
+                result.append(r"\href{" + target + "}{" + tex_escape(label) + "}")
+            else:
+                result.append(tex_escape(label))
             continue
         chunk = tex_escape(chunk)
         chunk = re.sub(r"\*\*(.*?)\*\*", r"\\textbf{\1}", chunk)
@@ -130,7 +143,7 @@ def tex_inline(text):
     return "".join(result)
 
 
-def markdown_to_tex(text, algebra_color='AlgebraBlue', fixed_tables=False):
+def markdown_to_tex(text, algebra_color='AlgebraBlue', fixed_tables=False, closing_step=None):
     lines = text.splitlines()[1:]
     output, index, in_math, list_kind, colored = [], 0, False, None, False
     box = None
@@ -155,6 +168,12 @@ def markdown_to_tex(text, algebra_color='AlgebraBlue', fixed_tables=False):
         index += 1
         if line.strip() == "$$":
             end_list()
+            # Keep a display in the paragraph that introduces it. An empty
+            # paragraph would defeat TeX's no-break penalty before the math.
+            if not in_math and len(output) >= 2 and not output[-1]:
+                previous = output[-2]
+                if previous and not previous.startswith((r"\end", r"\]", r"\section", r"\subsection")):
+                    output.pop()
             output.append(r"\]" if in_math else r"\[")
             in_math = not in_math
             continue
@@ -203,12 +222,23 @@ def markdown_to_tex(text, algebra_color='AlgebraBlue', fixed_tables=False):
         if heading:
             end_list(); end_color()
             level, title = heading.groups()
+            if title == "Delimiter and symbol policy":
+                output.append(r"\par\Needspace{19\baselineskip}")
+            if title.startswith(("Worked use", "T-")) or re.match(r"R\d+ ", title):
+                output.append(r"\par\Needspace{10\baselineskip}")
             if title == "Complete solutions":
                 output.append(r"\clearpage")
             output.append("\\" + {2: "section", 3: "subsection", 4: "subsubsection"}[len(level)] + "{" + tex_inline(title) + "}")
+            if tool := re.match(r'^(T-\d{3}) ', title):
+                output.append(r'\label{tool:' + tool[1] + '}')
             continue
-        if re.match(r"\*\*(?:Step \d+|Result\.|(?:Recognition cue|Discussion)\.)", line):
+        if re.match(r"\*\*(?:Step \d+|Result\.|Recognition cue\.|Discussion\.|When it helps\.)", line):
             end_list(); end_color()
+            # Leave room for the step label and its first calculation.
+            if closing_step and line.startswith(f"**Step {closing_step} —"):
+                output.append(r"\par\Needspace{21\baselineskip}")
+            else:
+                output.append(r"\par\Needspace{4\baselineskip}")
             kind = re.match(r"\*\*Step \d+ — (ALGEBRA|IDENTITY|APPROXIMATION|TRICK)", line)
             if kind:
                 color = 'TrickPurple' if kind[1] == 'TRICK' else algebra_color
@@ -277,7 +307,7 @@ def methods_to_tex(text):
             if len(blocks) == 2:
                 blocks[1] = 'Inverse-function derivatives often' + blocks[1]
             for j, block in enumerate(blocks):
-                output.append(r'\par\addvspace{8pt}\noindent\begin{minipage}{\linewidth}')
+                output.append(r'\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}')
                 if i == 0 and j == 0:
                     output.append(heading)
                 output.append(markdown_to_tex('# Entry\n' + block, fixed_tables=True))
@@ -334,10 +364,22 @@ def quick_reference_for_book(sheet):
     ])
 
 
+# These steps introduce related calculations that otherwise leave a short
+# check or isolated discussion on a fresh page. Reserve space, allowing a
+# natural break if the preceding material later becomes shorter.
+CLOSING_STEPS = {
+    'D4-004': 5, 'D4-006': 5, 'D4-007': 5, 'D4-014': 6,
+    'D3-001': 5, 'D3-002': 4, 'D3-003': 5, 'D3-004': 4,
+    'D3-007': 5, 'D3-011': 5, 'D3-014': 6, 'D3-017': 8,
+    'I4-001': 4, 'I4-002': 5, 'I4-003': 5, 'I4-012': 7, 'I4-016': 8,
+    'I3-006': 5, 'I3-007': 5, 'D1-004': 5, 'D2-003': 5,
+}
+
+
 def worked_chapter_to_tex(text):
     """Keep each statement and its solution together in the printed edition."""
     groups = problem_sections(text)
-    output = []
+    output = [r'\begingroup\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}']
     for number, (identifier, (title, prompt)) in enumerate(groups['Problems'].items()):
         if number:
             output.append(r'\clearpage')
@@ -347,9 +389,11 @@ def worked_chapter_to_tex(text):
             r'\markright{' + identifier + '}',
             r'{\small Hints: page~\pageref{hints:' + identifier + r'}.}\par\medskip',
             markdown_to_tex('# Statement\n\n' + prompt),
-            r'\subsection*{Worked solution}',
-            markdown_to_tex('# Solution\n\n' + groups['Complete solutions'][identifier][1]),
+            r'\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}',
+            markdown_to_tex('# Solution\n\n' + groups['Complete solutions'][identifier][1],
+                            closing_step=CLOSING_STEPS.get(identifier)),
         ])
+    output.append(r'\endgroup')
     # Chapter bibliographies belong after the calculations, not inside the last solution.
     references = re.search(r'^## Application references\s*\n(.*)', text, flags=re.M | re.S)
     if references:
@@ -359,13 +403,16 @@ def worked_chapter_to_tex(text):
 
 def hints_to_tex(problems):
     output = [r'\chapter{Hints}', r'\markright{}',
-              'The hints provide progressively more of an approach. Each problem reference gives the page on which its statement and complete worked solution begin.']
+              'Try the first hint before reading the next. Each page number takes you back to the problem and its worked solution.']
     for identifier, (title, _) in problems['Problems'].items():
         output.extend([
-            r'\subsection*{' + tex_inline(identifier + ' — ' + title) + '}',
+            r'\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}',
+            r'\phantomsection',
+            r'{\large\bfseries ' + tex_inline(identifier + ' — ' + title) + r'\par}',
             r'\label{hints:' + identifier + '}',
             r'Problem and worked solution: page~\pageref{problem:' + identifier + '}.',
             markdown_to_tex('# Hints\n\n' + problems['Hint ladders'][identifier][1]),
+            r'\end{minipage}\par',
         ])
     return '\n'.join(output)
 
@@ -380,9 +427,6 @@ def build():
                      'site/public/downloads/CURRICULUM.md', 'site/public/downloads/PILOT_EXAMPLES.md'):
         (ROOT / obsolete).unlink(missing_ok=True)
     for name, slug in SOURCES.items():
-        notice = '> **Alpha development.** Content is CC BY-SA 4.0, provided as-is without a guarantee of correctness.\n\n'
-        if name in ('INTRODUCTION.md', 'CHEAT_SHEET.md'):
-            notice = ''  # The site shell already displays the alpha notice.
         text = site_links(content[name])
         first, rest = text.split("\n", 1)
         styled = style_algebra(style_quick_reference(rest) if slug == 'quick-reference' else rest)
@@ -390,7 +434,7 @@ def build():
             styled = f'[Download the last tagged four-page PDF](https://github.com/wa200508/Calculus_Workbook/releases/download/v{version}/calculus_quick_reference.pdf)\n\n' + styled
         if slug == 'tricks':
             styled = '<div class="tricks-appendix">\n\n' + styled + '\n\n</div>\n'
-        (ROOT / "site/generated" / f"{slug}.md").write_text(first + "\n\n" + notice + styled)
+        (ROOT / "site/generated" / f"{slug}.md").write_text(first + "\n\n" + styled)
         shutil.copyfile(ROOT / name, ROOT / "site/public/downloads" / name)
     index = []
     for identifier, (title, prompt) in problems["Problems"].items():
@@ -402,18 +446,23 @@ def build():
         chapter = identifier.split('-')[0]
         index.append({'id': identifier, 'title': title, 'chapter': chapter,
                       'chapterTitle': CHAPTER_TITLES[chapter], 'chapterLink': '/generated/' + CHAPTER_SLUGS[chapter], 'reference': chapter in REFERENCE_CODES, 'link': f'/problems/{identifier.lower()}'})
-        page = f'# {identifier} — {title}\n\n<p class="problem-meta">{chapter} · Alpha development · Full solution and check · CC BY-SA 4.0</p>\n\n## Your problem\n\n{prompt}\n\n## Hints\n\n'
+        page = f'# {identifier} — {title}\n\n{prompt}\n\n## Hints\n\n'
         for number, hint in enumerate(hint_list, 1):
             page += f'::: details Hint {number}\n\n{hint}\n\n:::\n\n'
         page += '## Complete solution\n\n<details class="solution"><summary>Open the complete worked solution</summary>\n\n' + style_algebra(solution) + '\n\n</details>\n\n'
-        page += f'## Ask a tutor\n\n“Help me with {identifier}. I am stuck at step __. Use the notation standard, show all function inputs, and give me one next step at a time.”\n\n[Read the notation standard](/generated/notation) · [Choose another problem](/practice)\n'
+        collection = '/reference-exercises' if chapter in REFERENCE_CODES else '/practice'
+        page += f'[Quick reference](/generated/quick-reference) · [Methods](/generated/methods) · [Choose another problem]({collection})\n'
         (ROOT / "site/problems" / f"{identifier.lower()}.md").write_text(site_links(page))
     (ROOT / 'site/generated/problem-index.json').write_text(json.dumps(index, indent=2) + '\n')
     for reference, target in ((False, 'practice-table.inc'), (True, 'reference-table.inc')):
-        table = '| Problem | Set | Help available |\n|---|---|---|\n'
+        table = ''
+        current = None
         for item in index:
             if item['reference'] == reference:
-                table += f"| [{item['id']} — {item['title']}]({item['link']}) | {item['chapter']} | Three hints, full solution, and check |\n"
+                if current != item['chapter']:
+                    current = item['chapter']
+                    table += f"\n### {current} · {item['chapterTitle']}\n\n"
+                table += f"- [{item['id']} — {item['title']}]({item['link']})\n"
         (ROOT / 'site/generated' / target).write_text(table)
     for source, target in (("LICENSE", "MIT.txt"), ("LICENSES/CC-BY-SA-4.0.txt", "CC-BY-SA-4.0.txt")):
         shutil.copyfile(ROOT / source, ROOT / "site/public/licenses" / target)
@@ -427,19 +476,18 @@ def build():
     manuscript += '\n' + quick_reference_for_book(sheet) + '\n'
     for filename, _, _, title in MAIN_SETS:
         manuscript += "\n\\chapter{" + title + "}\n\\markright{}\n" + worked_chapter_to_tex(content[filename]) + "\n"
-    manuscript += "\n\\appendix\n\\chapter{Tricks and identities}\n\\markright{}\n\\begingroup\\color{TrickPurple}\n"
+    manuscript += "\n\\appendix\n\\chapter{Tricks and identities}\\label{tools:start}\n\\markright{}\n\\begingroup\\color{TrickPurple}\n"
     manuscript += markdown_to_tex(content["TRICKS_APPENDIX.md"], algebra_color='TrickPurple') + '\n\\endgroup\n'
     for filename, _, code, title in REFERENCE_SETS:
         manuscript += "\n\\chapter{" + code + ": " + title + "}\n\\markright{}\n" + worked_chapter_to_tex(content[filename]) + "\n"
     manuscript += "\n" + hints_to_tex(problems) + "\n"
-    manuscript += "\n\\chapter{Literature review and notation decisions}\n\\markright{}\n" + markdown_to_tex(content["NOTATION_REVIEW.md"]) + "\n\\end{document}\n"
+    manuscript += "\n\\chapter{Literature review and notation decisions}\\label{notation:sources}\n\\markright{}\n" + markdown_to_tex(content["NOTATION_REVIEW.md"]) + "\n\\end{document}\n"
     (ROOT / "calculus_workbook.tex").write_text(manuscript)
     shutil.copyfile(ROOT / "calculus_workbook.tex", ROOT / "site/public/downloads/calculus_workbook.tex")
     combined = '# Calculus: A Worked Review\n\nCC BY-SA 4.0 · Provided as-is; correctness is not guaranteed.\n\n'
     combined += "\n\n---\n\n".join(content.values())
     (ROOT / "site/public/downloads/calculus-workbook.md").write_text(combined)
     book = '---\noutline: 2\n---\n\n# Calculus: A Worked Review\n\n'
-    book += '> **Alpha development.** This is the current manuscript, including all solutions. Content is CC BY-SA 4.0 and provided as-is.\n\n'
     version = json.loads((ROOT / 'package.json').read_text())['version']
     book += f'[Download the last tagged alpha PDF](https://github.com/wa200508/Calculus_Workbook/releases/tag/v{version}) · [Practice with hidden solutions](/practice)\n\n'
     for filename, slug in SOURCES.items():

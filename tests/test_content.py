@@ -80,10 +80,13 @@ class ContentTests(unittest.TestCase):
                 end = tex.index(r'\label{problem:' + identifiers[i+1] + '}') if i+1 < len(identifiers) else len(tex)
                 block = tex[start:end]
                 prompt = content.markdown_to_tex('# Statement\n\n' + groups['Problems'][identifier][1])
-                solution = content.markdown_to_tex('# Solution\n\n' + groups['Complete solutions'][identifier][1])
+                solution = content.markdown_to_tex(
+                    '# Solution\n\n' + groups['Complete solutions'][identifier][1],
+                    closing_step=content.CLOSING_STEPS.get(identifier))
                 self.assertIn(prompt, block)
                 self.assertIn(solution, block)
-                self.assertLess(block.index(prompt), block.index(solution))
+                self.assertLess(block.index(prompt), block.index(r'Worked solution'))
+                self.assertLess(block.index(r'Worked solution'), block.index(solution))
                 self.assertIn(r'\pageref{hints:' + identifier + '}', block)
             hints = content.hints_to_tex(groups)
             for identifier in groups['Problems']:

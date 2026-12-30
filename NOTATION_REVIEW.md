@@ -1,6 +1,8 @@
 # Literature review and notation decisions
 
-Reviewed October 5, 2026. Scope: selected introductory calculus textbook sections, a university matrix-calculus course, a matrix-calculus reference, a tensor survey, and continuum-mechanics notes. This is a targeted notation review, not an exhaustive survey or a study demonstrating that one notation improves learning for everyone.
+This review traces the workbook’s notation to calculus texts, matrix calculus
+lectures, a tensor survey, and continuum mechanics notes. It covers selected
+conventions and makes no claim about their relative effectiveness for learning.
 
 ## Conventions adopted in this book
 
@@ -10,8 +12,8 @@ quantities held fixed. These choices preserve familiar mathematical symbols whil
 making less of their interpretation depend on memory or surrounding context.
 
 The references document established usage and distinctions between mathematical
-objects. The choice among compatible conventions is editorial; there is no single
-notation that serves every discipline or every reader equally well.
+objects. Different fields use different conventions, so each calculation states its
+assumptions about shapes and independent variables.
 
 ## Findings and decisions
 
@@ -48,8 +50,6 @@ Kolda and Bader use bold lowercase vectors, bold uppercase matrices, and bold sc
 Stanford continuum-mechanics notes place explicit sums beside their Einstein-convention equivalents and expand the component equations. Worked solutions retain the summation signs and limits. This makes each contraction visible even to a reader who does not routinely use the Einstein convention. [Stanford ME338A, Continuum Mechanics, Lecture Notes 01, §1.1.1.1](https://biomechanics.stanford.edu/me338/me338_n01.pdf).
 
 ## Delimiter and symbol policy
-
-These are editorial decisions informed by the review:
 
 - Round parentheses group derivative operands. Square brackets display vectors and matrices. Closed intervals retain their conventional square brackets, with endpoint inequalities spelled out when introduced.
 - Tensor components use declared indices. Square brackets are not a universal tensor marker.

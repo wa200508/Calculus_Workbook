@@ -1,32 +1,33 @@
 # Beta review ledger
 
-Started October 18, 2026; updated November 6, 2026. See [BETA_PLAN.md](BETA_PLAN.md) for the review criteria.
+Started October 18, 2026. Updated December 29, 2026.
+See [the beta plan](BETA_PLAN.md) for the review criteria.
 
-Reviewed first-expansion revision: `ca49cd07c95d0b8ef1ee031971db47e5abbac8b6`.
-[Integrated findings and verification](REVIEW_2026-11-05.md) records the original
-correction checkpoint, added coverage, checks, and remaining reader-review gates.
+## Current review
 
-**Pending** means no complete beta audit has yet been recorded. Existing
-solutions, CHECK steps, targeted editorial reviews, and numerical spot checks
-are not being relabelled as a full analytical audit. Add new problems to this
-ledger when they enter the manuscript.
+The [December editorial review](EDITORIAL_REVIEW_2026-12-29.md) covers all
+92 problems in revision `9509912` and the resulting corrections. For the
+calculation, domain checks and findings for any ID in the table, see the
+corresponding December record.
 
-The original 52 problems have received the analytical agent reviews linked below.
-All 20 additions have author derivations and an independent second analytical
-agent review. The reference-formula audit is recorded separately. These reviews do not establish
-independent human review, reader feedback, or completion of every beta release gate.
+| Chapters | Problems | December evidence |
+|---|---:|---|
+| D4 and D3 | 33 | [Differentiation](editorial-differentiation.md) |
+| I4 and I3 | 35 | [Integration](editorial-integration.md) |
+| D1, D2, I1 and I2 | 24 | [Reference exercises](editorial-exercises.md) |
 
-For each completed review, link an evidence note recording the reviewed revision,
-reviewer/agent, derivation/domain checks, independent verification, findings and
-fixes, and any remaining limitations. A correction can require re-review.
+These records document analytical and editorial work by agents. External
+reader feedback remains pending. For future corrections, include the
+revision, the reviewer, the derivation and domain checks, any independent
+verification, the findings and the limitations.
 
-[The fresh November 6 recheck](RECHECK_2026-11-06.md) covers all 72 problems
-again at baseline `1d2632c`, using different chapter reviewers and supplementary
-adversarial calculations. The last column links per-problem evidence.
+## Earlier review history
 
-The subsequent twenty-problem second expansion brings the collection to 92.
-Its new rows link author derivations and independent reviews; they were added
-**after** that 72-problem recheck and are not being relabelled as part of it.
+[The November 5 report](REVIEW_2026-11-05.md) covers the original 52 problems
+and the first 20 additions at `ca49cd0`. [The November 6 recheck](RECHECK_2026-11-06.md)
+covers those 72 problems at `1d2632c`. [The second expansion](EXPANSION_2_2026-11-06.md)
+added another 20 with separate author derivations and independent reviews.
+The table retains these earlier evidence links alongside the current titles.
 
 ## Problem audit
 
@@ -72,7 +73,7 @@ Its new rows link author derivations and independent reviews; they were added
 | I4-005 | Flux through a translated ellipsoid | Analytical agent review complete | [Evidence](audit-i4.md) | [Rechecked](recheck-2026-11-06-i4.md) |
 | I4-006 | A panel kernel at positive observation distance | Analytical agent review complete | [Evidence](audit-i4.md) | [Rechecked](recheck-2026-11-06-i4.md) |
 | I4-007 | An oblique ellipsoidal cap | Author and independent analytical agent reviews complete | [Derivation](expansion-i4.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i4.md) |
-| I4-008 | Two nearby poles off the real axis | Author and independent analytical agent reviews complete | [Derivation](expansion-i4.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i4.md) |
+| I4-008 | Two pairs of poles off the real axis | Author and independent analytical agent reviews complete | [Derivation](expansion-i4.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i4.md) |
 | I4-009 | An accumulated matrix response | Author and independent analytical agent reviews complete | [Derivation](expansion-i4.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i4.md) |
 | I4-010 | A Gaussian with a moving truncation | Author and independent analytical agent reviews complete | [Derivation](expansion-i4.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i4.md) |
 | I4-011 | A circular aperture transform | Author and independent analytical agent reviews complete | [Derivation](expansion-i4.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i4.md) |
@@ -83,13 +84,13 @@ Its new rows link author derivations and independent reviews; they were added
 | I4-016 | A difference divided by a logarithm | Author and independent analytical agent reviews complete | [Derivation](expansion-2-i4.md); [second review](expansion-2-integration-review.md) | Added after the 72-problem recheck. |
 | I3-001 | Sine over a half-period | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-002 | An oscillatory ratio on a finite interval | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
-| I3-003 | Damping a conditionally convergent oscillatory integral | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
+| I3-003 | A sine kernel with vanishing damping | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-004 | A finite aperture integral at phase matching | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-005 | A reciprocal kernel with an interior pole | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
-| I3-006 | Near a line source: differentiation under an integral | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
+| I3-006 | The potential near a finite line source | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-007 | A weakly singular CEM panel integral | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-008 | An ellipsoidal weighted volume | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
-| I3-009 | Finite and infinite surface area of a hyperboloid | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
+| I3-009 | A band on a one-sheet hyperboloid | Analytical agent review complete | [Evidence](audit-i3.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-010 | A squared aperture kernel | Author and independent analytical agent reviews complete | [Derivation](expansion-i3.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-011 | A logarithmic moment at an endpoint | Author and independent analytical agent reviews complete | [Derivation](expansion-i3.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i3.md) |
 | I3-012 | A shrinking layer and its parameter derivative | Author and independent analytical agent reviews complete | [Derivation](expansion-i3.md); [second review](expansion-integration-review.md) | [Rechecked](recheck-2026-11-06-i3.md) |
@@ -125,16 +126,14 @@ Its new rows link author derivations and independent reviews; they were added
 | I2-004 | A trigonometric input inside a reciprocal | Analytical agent review complete | [Evidence](audit-reference-exercises.md) | [Rechecked](recheck-2026-11-06-i1-i2.md) |
 | I2-005 | Transforming reversed endpoints | Analytical agent review complete | [Evidence](audit-reference-exercises.md) | [Rechecked](recheck-2026-11-06-i1-i2.md) |
 
-
 ## Reference and reader reviews
 
-| Area | Status | Evidence / unresolved findings |
+| Area | Status | Evidence and remaining work |
 |---|---|---|
-| Notation conventions | Analytical agent review complete | [Evidence](audit-references.md); final rendering and usability are separate checks. |
-| Calculus methods reference | Analytical agent review complete | [Evidence](audit-references.md); final rendering and usability are separate checks. |
-| Four-page quick reference, standalone and embedded | Analytical agent review complete | [Evidence](audit-references.md); final rendering and usability are separate checks. |
-| Supporting tricks and identities | Analytical agent review complete | [Evidence](audit-references.md); final rendering and usability are separate checks. |
-| Complete-book editorial and pagination pass | Partial | Automated margins, notation groups, and four-page reference checks pass at 244 pages. Selected new solution pages and revised reference pages inspected; a complete reader/pagination trial remains pending. |
-| Website mobile and keyboard usability | Pending beta review | Record actual devices, pages, and interactions tested. |
-| Grayscale printing and reference-sheet use | Pending beta review | Record actual pages and results. |
-| Representative external reader trials | Pending | No trial outcomes have been recorded. |
+| Notation and methods | Reviewed | [Initial audit](audit-references.md) and [December corrections](EDITORIAL_REVIEW_2026-12-29.md#notation-and-reference-material) |
+| Standalone and embedded quick reference | Reviewed | [Four pages in both editions](EDITORIAL_REVIEW_2026-12-29.md#print-edition) |
+| Supporting tricks and identities | Reviewed | [Initial audit](audit-references.md) and [worked examples](EDITORIAL_REVIEW_2026-12-29.md#notation-and-reference-material) |
+| Editorial review and pagination | Agent review complete | [Page survey and PDF checks](EDITORIAL_REVIEW_2026-12-29.md#print-edition) |
+| Mobile layout and keyboard use | Browser tests | [Web checks](EDITORIAL_REVIEW_2026-12-29.md#reading-site). Physical device trials remain open. |
+| Grayscale printing and reference use | Grayscale renderings reviewed | [Pages inspected](EDITORIAL_REVIEW_2026-12-29.md#print-edition). A physical print trial remains open. |
+| Representative external reader trials | Pending | No independent reader feedback has been recorded. |

@@ -1,12 +1,9 @@
 # Notational conventions
 
-A mathematical expression is easier to follow when its notation carries the
-information needed to interpret it. In this book, function arguments remain
-visible, the variable of each operation is named, and the types of the quantities
-involved are stated alongside their definitions. The conventions are drawn from
-established calculus and linear algebra notation. Where several conventions are
-common, one is used consistently here. Their sources and the reasons for these
-choices are discussed in [the notation review](NOTATION_REVIEW.md).
+Consider the height $z=f(x,y)$ of a surface. How fast does the height change
+as $x$ increases? The answer depends on whether $y$ stays fixed or follows a
+path. The notation in this chapter makes that choice explicit. The sources
+for these conventions are listed in [the notation review](NOTATION_REVIEW.md).
 
 ## 1. Objects, domains, and dependencies
 
@@ -65,12 +62,11 @@ adopted for this book rather than a universal convention.
 
 ### Function arguments and fixed parameters
 
-A function and a value of that function are distinct objects. The symbol $f$
-denotes a function; $f(x,y)$ denotes its value at the displayed inputs.
+A function and a value of that function are distinct objects. The symbol $f$ denotes a function and $f(x,y)$ is its value at the displayed inputs.
 Accordingly, a dependent scalar output is written as $z=f(x,y)$ rather than
 $z=f$.
 
-Fixed parameters are separated from variable inputs by a semicolon. For
+A semicolon can separate fixed parameters from variable inputs. For
 example, in the real scalar function $f(x;a)=ax^2$, $x$ is an independent real
 scalar input and $a$ is a fixed real scalar parameter. The semicolon records
 this distinction; it does not denote an additional calculus operation.
@@ -174,9 +170,21 @@ held fixed. Each partial derivative is formed in the independent
 coordinates, evaluated on the path, and multiplied by the corresponding
 coordinate rate. The resulting path derivative is scalar-valued.
 
-Mixed partial derivatives are initially represented as nested operations,
-with their order stated in words. Equality after reversal of that order
-requires appropriate hypotheses and is not implied by the notation.
+For example, consider the function $f(x,y)=xy^2$. With $y$ fixed, the
+partial derivative with respect to $x$ is $y^2$. On the path $x(t)=t$,
+$y(t)=t$, both coordinates change. The two terms above give $t^2+2t^2=3t^2$,
+as expected from $f(t,t)=t^3$.
+
+In a nested derivative the inner operator acts first. For this same function,
+
+$$
+\frac{\partial}{\partial y}\left(\frac{\partial}{\partial x}(f(x,y))\right)
+=\frac{\partial}{\partial y}(y^2)=2y.
+$$
+
+Reversing the order gives the same result here. In general, equality requires
+appropriate hypotheses, such as continuity of the second partial derivatives
+on a neighborhood of the point.
 
 ### Vector and matrix outputs
 
@@ -256,9 +264,25 @@ some references.
 For tensor inputs and outputs, the tensor space, basis, component indices,
 and index ranges are specified. In geometric tensor notation, upper and
 lower indices have distinct meanings, which are defined with the objects.
-Summations are written explicitly. Component differentiation is initially
-represented in a fixed basis; variation of the basis introduces additional
-terms.
+Summations are written explicitly. Component differentiation is performed
+in a fixed basis. A variation of the basis contributes additional terms.
+
+### A symmetric increment
+
+For a concrete example, let $\mathbf A$ be a real $2\times2$ matrix and set
+$\phi(\mathbf A)=A_{12}^2+A_{21}^2$. With independent entries, the two
+off-diagonal partial derivatives are $2A_{12}$ and $2A_{21}$. If the matrix
+is constrained to be symmetric, a single parameter $b$ controls both entries.
+For fixed real $a,c$,
+
+$$
+\mathbf A(b)=\begin{bmatrix}a&b\\ b&c\end{bmatrix},
+\qquad \frac{d}{db}\left(\phi(\mathbf A(b))\right)
+=\frac{d}{db}(2b^2)=4b.
+$$
+
+The two contributions add because changing $b$ moves both entries. This
+distinction also matters in D4-011.
 
 ## 4. Integrals
 
@@ -295,9 +319,9 @@ $$
 \int f(x,y)\,dx=F(x,y)+C(y),\qquad y\text{ held fixed}.
 $$
 
-The integration constant may depend on the input over which integration
-was not performed. Definite integration over $x$ may likewise leave a
-function of $y$.
+Here $\frac{\partial}{\partial x}(F(x,y))=f(x,y)$. The integration constant
+may depend on $y$. For instance, $xy+C(y)$ is the family of primitives of $y$
+with respect to $x$. Definite integration over $x$ can also leave a function of $y$.
 
 Endpoint evaluation of an antiderivative is denoted by
 
@@ -353,8 +377,8 @@ derivative is nonzero.
 - **Finite change and differential.** $\Delta x$ denotes a finite real scalar
   increment. A differential represents the linear part of a change and
   need not equal the exact finite change. The derivative-map expression
-  $\mathrm Df(x,y)(\Delta x,\Delta y)$ is accompanied by its defining
-  partial-derivative formula.
+  $\mathrm Df(x,y)(\Delta x,\Delta y)$ for differentiable $f$ equals
+  $\frac{\partial}{\partial x}(f(x,y))\Delta x+\frac{\partial}{\partial y}(f(x,y))\Delta y$.
 - **Function inverse and reciprocal.** $1/f(x)$ denotes a reciprocal where
   $f(x)\ne0$. The expression $f^{-1}(y)$ denotes a defined inverse function.
   The inverse sine is written as $\arcsin(x)$.
@@ -411,19 +435,20 @@ Their textual labels and colors distinguish the roles of those operations.
 | CALCULUS | A named derivative or integral rule | Ordinary mathematical text |
 | ALGEBRA | Expansion, factoring, cancellation, or rearrangement | Dark blue with an ALGEBRA label |
 | IDENTITY | An exact identity applied to the expression | Dark blue with an IDENTITY label |
-| TRICK | A supporting identity, rewrite, or approximation from the tricks appendix | Purple with a TRICK label and an appendix reference |
+| TRICK | A supporting identity, rewrite, or approximation from the tricks appendix | Purple with a TRICK label |
 | APPROXIMATION | A replacement with stated validity conditions | Dark blue with an APPROXIMATION label |
 | DOMAIN | Excluded points, branch choices, convergence, and conditions for an operation | Domain block with an amber margin |
 | CHECK | Verification of the result, domain, dimensions, or plausibility | Ordinary text |
 
-Color supplements the textual labels, which remain meaningful in grayscale.
+A combined label indicates that a step serves more than one purpose.
+The labels remain meaningful in grayscale.
 Calculus operations and algebraic simplifications are presented on separate
 lines. Unsimplified expressions precede their simplified forms; factors,
 signs, and conditions for cancellation are displayed explicitly.
 
 Supporting tools from [the tricks appendix](TRICKS_APPENDIX.md) are denoted
 in purple, including instances that could also be classified as identities
-or approximations. Algebra in the main chapters is denoted in dark blue.
+or approximations. Algebra in the main chapters appears in dark blue.
 Substitution and integration by parts are classified as main calculus
 methods rather than supporting tricks.
 

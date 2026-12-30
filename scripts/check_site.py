@@ -1,19 +1,50 @@
 #!/usr/bin/env python3
-"""Check generated HTML, internal links/assets, and MathJax error output offline."""
+"""Check internal links, rendered mathematics, and practice disclosures offline."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import os
+import re
 import sys
-import json
+
+if __name__ == '__main__' and not __package__:
+    from build_content import SOURCES, collect_problems
+else:
+    from scripts.build_content import SOURCES, collect_problems
 
 ROOT = Path(__file__).resolve().parents[1]
+STEP_CLASSES = {'algebra-step', 'domain-step', 'choice-step', 'trick-step'}
+
+
+def formula_count(markdown):
+    """One MathJax container per inline formula or multiline display."""
+    return len(re.findall(r'^\$\$\n.*?^\$\$$|\$[^\n$]+\$', markdown, re.M | re.S))
+
+
+def expected_math():
+    # Compare against the manuscript, before either the generator or Markdown
+    # tables can swallow an expression containing an absolute-value bar.
+    texts = {name: (ROOT / name).read_text() for name in SOURCES}
+    counts = {f'generated/{slug}.html': formula_count(texts[name])
+              for name, slug in SOURCES.items()}
+    counts['generated/book.html'] = sum(counts.values())
+    groups = collect_problems(texts)
+    for identifier, (title, prompt) in groups['Problems'].items():
+        hints = groups['Hint ladders'][identifier][1]
+        solution = groups['Complete solutions'][identifier][1]
+        counts[f'problems/{identifier.lower()}.html'] = sum(
+            formula_count(part) for part in (title, prompt, hints, solution))
+    return counts
 
 
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links, self.ids, self.math_count, self.errors = [], set(), 0, []
+        self._step_stack = []
+        self.panels = []
+        self._panel = None
+        self._in_summary = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -27,17 +58,69 @@ class Page(HTMLParser):
             self.links.append(attrs['href'])
         if tag == 'mjx-container':
             self.math_count += 1
+            if self._panel is not None and not self._in_summary:
+                self._panel['populated'] = True
         if attrs.get('data-mml-node') == 'merror' or tag == 'mjx-merror':
             self.errors.append('MathJax reported an invalid equation')
+        if tag == 'div':
+            self._step_stack.append(bool(STEP_CLASSES.intersection(attrs.get('class', '').split())))
+        elif tag in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6') and any(self._step_stack):
+            self.errors.append(f'Heading {attrs.get("id", tag)} inside a styled calculation step')
+        elif tag == 'details':
+            if self._panel is not None:
+                self.errors.append('Nested practice disclosures')
+            self._panel = dict(label='', opened='open' in attrs, populated=False,
+                               solution='solution' in attrs.get('class', '').split())
+        elif tag == 'summary':
+            self._in_summary = True
+
+    def handle_data(self, data):
+        if self._panel is not None and data.strip():
+            if self._in_summary:
+                self._panel['label'] += data.strip()
+            else:
+                self._panel['populated'] = True
+
+    def handle_endtag(self, tag):
+        if tag == 'div' and self._step_stack:
+            self._step_stack.pop()
+        elif tag == 'summary':
+            self._in_summary = False
+        elif tag == 'details' and self._panel is not None:
+            self.panels.append(self._panel)
+            self._panel = None
+
+    def check_content(self, expected, practice=False):
+        if self.math_count != expected:
+            self.errors.append(f'Expected {expected} rendered formulas, found {self.math_count}')
+        if practice:
+            labels = [panel['label'] for panel in self.panels]
+            solutions = [panel['solution'] for panel in self.panels]
+            if (solutions != [False, False, False, True]
+                    or labels[:3] != ['Hint 1', 'Hint 2', 'Hint 3']
+                    or 'solution' not in labels[3].lower()):
+                self.errors.append(f'Expected three hints and a solution, found {labels}')
+            for panel in self.panels:
+                if panel['opened'] or not panel['populated']:
+                    self.errors.append(f'{panel["label"]} must be closed and have content')
 
 
 def check(dist, base='/'):
     pages = {}
     for path in dist.rglob('*.html'):
-        page = Page(); page.feed(path.read_text()); pages[path.resolve()] = page
+        page = Page()
+        page.feed(path.read_text())
+        page.close()
+        pages[path.resolve()] = page
     if not pages:
         raise ValueError('No built HTML pages found')
     errors = []
+    for name, expected in expected_math().items():
+        page = pages.get((dist / name).resolve())
+        if page is None:
+            errors.append(f'{name}: missing manuscript page')
+        else:
+            page.check_content(expected, practice=name.startswith('problems/'))
     for path, page in pages.items():
         errors.extend(f'{path.relative_to(dist.resolve())}: {error}' for error in page.errors)
         for link in page.links:
@@ -61,12 +144,6 @@ def check(dist, base='/'):
                 errors.append(f'{path.name}: missing internal target {link}')
             elif url.fragment and destination in pages and unquote(url.fragment) not in pages[destination].ids:
                 errors.append(f'{path.name}: missing anchor {link}')
-    index = json.loads((ROOT / 'site/generated/problem-index.json').read_text())
-    required = ['generated/book.html', 'generated/notation.html', 'generated/tricks.html'] + [item['link'].lstrip('/') + '.html' for item in index]
-    for name in required:
-        page = pages.get((dist / name).resolve())
-        if not page or not page.math_count:
-            errors.append(f'{name}: expected rendered math is missing')
     if errors:
         raise ValueError('\n'.join(sorted(set(errors))))
     return len(pages), sum(page.math_count for page in pages.values())

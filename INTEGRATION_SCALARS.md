@@ -6,7 +6,8 @@
 
 **Objects and dependencies.** $x$ is a real scalar integration variable and
 $q(x)=6x^2-4x+5$ is a real scalar function. Find the real scalar antiderivative
-family $\int q(x)\,dx$ on all real inputs. State which quantity is constant.
+family $\int q(x)\,dx$ on $\mathbb R$. Explain how many independent
+constants of integration are needed.
 
 ### I1-002 — The reciprocal rule and two separate intervals
 
@@ -44,13 +45,13 @@ $\int_{-1}^{1}q(x)\,dx$ and $\int_{-1}^{1}|q(x)|\,dx$.
 
 1. Integrate the three terms separately.
 2. Raise each power by one and divide by that new exponent.
-3. Keep one arbitrary constant for the combined family; differentiate to check.
+3. If you introduce a constant for each term, how many independent choices affect the sum?
 
 ### I1-002
 
-1. The exponent minus one is excluded from the ordinary power rule.
-2. On positive inputs use $\ln(x)$; on negative inputs use $\ln(-x)$.
-3. The derivative of $\ln(|x|)$ is $1/x$ on either interval, but neither interval crosses zero.
+1. Why does the power rule for antiderivatives fail at exponent $-1$?
+2. On positive inputs use $\ln(x)$. On negative inputs use $\ln(-x)$.
+3. The derivative of $\ln(|x|)$ is $1/x$ on either interval. Can shifting the primitive on one interval change its derivative on the other?
 
 ### I1-003
 
@@ -60,9 +61,9 @@ $\int_{-1}^{1}q(x)\,dx$ and $\int_{-1}^{1}|q(x)|\,dx$.
 
 ### I1-004
 
-1. Differentiating $\exp(3x)$ produces an extra factor three.
-2. A constant multiple of $\exp(3x)$ provides a candidate primitive.
-3. Choose the multiple that makes the derivative's coefficient exactly one.
+1. Which part of $\exp(3x)$ survives differentiation unchanged?
+2. Try $A\exp(3x)$ for a fixed real coefficient $A$.
+3. The chain rule produces a factor of $3$. Choose $A$ so that $3A=1$.
 
 ### I1-005
 
@@ -80,13 +81,13 @@ $\int_{-1}^{1}q(x)\,dx$ and $\int_{-1}^{1}|q(x)|\,dx$.
 
 ### I1-001
 
-**Step 1 — SETUP.** $x$ is the real scalar integration variable;
-$q(x)=6x^2-4x+5$ has real scalar output. The antiderivative is scalar-valued
-and has a fixed real scalar constant $C$ independent of $x$.
+**Step 1 — SETUP.** The polynomial $q(x)=6x^2-4x+5$ is continuous on
+$\mathbb R$. We seek all real functions whose derivative with respect to
+$x$ equals $q(x)$.
 
 **Step 2 — CHOICE.** Each term is a constant multiple of a power of $x$.
-Linearity reduces the calculation to power antiderivatives, with their
-coefficients retained until the algebraic simplification.
+By linearity we can integrate the three terms separately. Their constants
+combine into one arbitrary real constant $C$, independent of $x$.
 
 **Step 3 — CALCULUS: the unsimplified primitives.**
 
@@ -112,17 +113,20 @@ $$
 =2(3x^2)-2(2x)+5(1)+0=6x^2-4x+5=q(x).
 $$
 
-The derivative of $C$ is zero precisely because $C$ is independent of $x$.
+This accounts for every antiderivative. The difference of any two has
+derivative zero on the interval $\mathbb R$, so the mean value theorem
+makes that difference constant.
 
 ### I1-002
 
-**Step 1 — SETUP.** $x\ne0$ is the real scalar integration variable and
-$q(x)=3/x$ is real scalar-valued. Work separately on the two connected intervals.
-Let $C_+$ and $C_-$ be fixed real scalar constants independent of $x$.
+**Step 1 — SETUP.** The domain of $q(x)=3/x$ has two components,
+$(-\infty,0)$ and $(0,\infty)$. Each can carry its own real constant
+of integration, denoted by $C_-$ and $C_+$ respectively.
 
-**Step 2 — CHOICE.** The power-antiderivative formula excludes exponent $-1$.
-A logarithmic primitive is therefore required, separately on each connected
-component of the domain.
+**Step 2 — CHOICE.** Raising the exponent $-1$ by one would give a zero
+denominator in the power rule for integration. Instead we use the
+derivative of the natural logarithm, choosing a positive argument on
+each interval.
 
 **Step 3 — CALCULUS AND DOMAIN: primitives on connected components.**
 
@@ -134,8 +138,10 @@ $$
 \end{cases}
 $$
 
-Equivalently, the antiderivative is $3\ln(|x|)$ plus a constant on each interval.
-There is no requirement that $C_+=C_-$: the original domain is disconnected.
+Equivalently, each branch is $3\ln(|x|)$ plus a constant. The mean value
+theorem forces two primitives to differ by a constant on each interval.
+An interval joining a negative input to a positive one would contain
+zero, so this argument imposes no relation between $C_-$ and $C_+$.
 
 **Step 4 — CHECK: derivatives on the two intervals.** For $x>0$,
 
@@ -160,14 +166,14 @@ Neither family defines an antiderivative across $x=0$, where the integrand is un
 
 ### I1-003
 
-**Step 1 — SETUP.** The real scalar function $q(x)=2x+3$ is integrated with respect
-to real scalar $x$ from $-1$ to $2$. The endpoints are fixed and the output is a number.
+**Step 1 — SETUP.** The integral of $q(x)=2x+3$ from $x=-1$ to $x=2$
+has fixed endpoints, so its value is a single real number.
 
 **Step 2 — CHOICE.** Continuity on the closed interval permits application of the
 fundamental theorem of calculus. Separate endpoint evaluation preserves the
 sign of the lower-endpoint contribution.
 
-**Step 3 — CALCULUS: one antiderivative.** One antiderivative is the real scalar function
+**Step 3 — CALCULUS: an antiderivative.** The power rule gives
 
 $$
 F(x)=2\frac{x^{1+1}}{1+1}+3x=x^2+3x.
@@ -194,14 +200,15 @@ $$
 **Step 6 — ALGEBRA: the resulting sign.** $10-(-2)=10+2=12$.
 
 **Step 7 — CHECK.** $\frac{d}{dx}\left(F(x)\right)=2x+3=q(x)$.
-Also the straight-line graph has endpoint heights $q(-1)=1$ and $q(2)=7$.
-Its trapezoid area is $((1+7)/2)(2-(-1))=(8/2)(3)=12$, agreeing with the integral.
+The graph is a straight line with endpoint heights $q(-1)=1$ and $q(2)=7$.
+It lies above the axis throughout the interval. The trapezoid beneath it
+has area $((1+7)/2)(2-(-1))=(8/2)(3)=12$, agreeing with the integral.
 
 ### I1-004
 
-**Step 1 — SETUP.** $x$ is a real scalar integration variable;
-$q(x)=\exp(3x)$ is real scalar-valued on all real inputs. Let $A$ be a fixed
-real scalar coefficient to determine and let $C$ be independent of $x$.
+**Step 1 — SETUP.** The function $q(x)=\exp(3x)$ is positive for every
+real $x$. The coefficient $A$ to be determined and the arbitrary constant
+$C$ are real scalars independent of $x$.
 
 **Step 2 — CHOICE.** The candidate primitive $F(x)=A\exp(3x)$ has the same exponential
 dependence as the integrand. Coefficient matching compensates for the
@@ -214,8 +221,14 @@ $$
 =A\exp(3x)(3).
 $$
 
-**Step 4 — ALGEBRA: coefficient comparison.** To make this equal to $q(x)$,
-solve $3A=1$, giving $A=1/3$ because three is nonzero.
+**Step 4 — ALGEBRA: coefficient comparison.** Since $\exp(3x)>0$, division
+by this common factor is valid for all real $x$, giving
+
+$$
+3A\exp(3x)=\exp(3x)
+\quad\Longleftrightarrow\quad 3A=1
+\quad\Longleftrightarrow\quad A=\frac13.
+$$
 
 **Step 5 — CALCULUS: the family of primitives.**
 
@@ -235,18 +248,20 @@ Omitting the coefficient $1/3$ would give three times the required integrand.
 
 ### I1-005
 
-**Step 1 — SETUP.** $x$ is a real scalar integration variable in radians;
-$q(x)=2\cos(x)-3\sin(x)$ is real scalar-valued. The constant $C$ is a real
-scalar independent of $x$. All real inputs are allowed.
+**Step 1 — SETUP.** The angle $x$ in $q(x)=2\cos(x)-3\sin(x)$ can take
+any real value in radians. The real constant $C$ is independent of $x$.
 
-**Step 2 — CHOICE.** Linearity reduces the integrand to trigonometric primitives.
-The sign from differentiation of cosine determines the coefficient of the
-cosine term in the antiderivative.
+**Step 2 — CHOICE.** Linearity lets us integrate the two terms separately.
+Since the derivative of $\cos(x)$ is $-\sin(x)$, a positive multiple of
+$\cos(x)$ will supply the negative sine term.
 
 **Step 3 — CALCULUS: termwise integration.**
 
 $$
-\int q(x)\,dx=2\sin(x)+3\cos(x)+C.
+\begin{aligned}
+\int q(x)\,dx&=2\sin(x)-3(-\cos(x))+C\\
+&=2\sin(x)+3\cos(x)+C.
+\end{aligned}
 $$
 
 **Step 4 — CHECK: the unsimplified derivative.**
@@ -262,18 +277,16 @@ $$
 2\cos(x)+3(-\sin(x))+0=2\cos(x)-3\sin(x)=q(x).
 $$
 
-The positive coefficient on $\cos(x)$ in the antiderivative is needed to
-produce the negative sine term in the integrand.
-
 ### I1-006
 
-**Step 1 — SETUP.** $x$ is a real scalar integration variable on $[-1,1]$.
-$q(x)=x$ is real scalar-valued. Both requested integrals have fixed limits and
-real scalar number outputs.
+**Step 1 — SETUP.** Both $q(x)=x$ and $|q(x)|=|x|$ are continuous on
+$[-1,1]$. Their integrals measure signed accumulation and geometric area,
+respectively.
 
-**Step 2 — CHOICE.** The first integral has an odd integrand on a symmetric interval.
-The absolute-value integrand instead requires a piecewise representation,
-with the interval partitioned at its sign change.
+**Step 2 — CHOICE.** The first integrand is odd on a symmetric interval,
+so we expect cancellation. The function $q(x)$ changes sign at zero,
+where the formula for $|q(x)|$ switches from $-x$ to $x$. Splitting
+there gives two nonnegative contributions.
 
 **Step 3 — CALCULUS: the signed integral.**
 

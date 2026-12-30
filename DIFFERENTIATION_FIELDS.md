@@ -4,13 +4,20 @@
 
 ### D3-001 — Waveguide sensitivity at cutoff
 
-**Objects and dependencies.** $\omega>0$ is an independent real scalar angular frequency. The real scalars $c>0$ (wave speed) and $\omega_c>0$ (cutoff frequency) are fixed. Define the nonnegative real scalar propagation constant
+**Objects and dependencies.** Let the angular frequency $\omega>0$ vary while the wave speed $c>0$ and cutoff angular frequency $\omega_c>0$ remain fixed. The real propagation constant is
 
 $$
 \beta(\omega)=\frac{1}{c}\sqrt{\omega^2-\omega_c^2},\qquad \omega\ge\omega_c.
 $$
 
-Find $\frac{d}{d\omega}(\beta(\omega))$ on its differentiability domain, the right-hand behavior at cutoff, and the group velocity $v_g(\omega)=\frac{1}{\frac{d}{d\omega}\left(\beta(\omega)\right)}$ for $\omega>\omega_c$. Describe why extending this real formula below cutoff is invalid.
+Find the derivative of $\beta$ and the group velocity
+
+$$
+v_g(\omega)=\left(\frac{d}{d\omega}\left(\beta(\omega)\right)\right)^{-1}
+\qquad (\omega>\omega_c).
+$$
+
+Describe their behavior as $\omega$ approaches cutoff from above. Does $\beta$ have a finite right derivative at cutoff? Explain why its defining formula gives no real propagation constant below cutoff.
 
 ### D3-002 — Spatial gradient of a complex Green kernel
 
@@ -21,11 +28,18 @@ R(x,y,z)=\sqrt{(x-x_s)^2+(y-y_s)^2+(z-z_s)^2},\qquad
 G(x,y,z)=\frac{\exp(-\mathrm{i}kR(x,y,z))}{4\pi R(x,y,z)}.
 $$
 
-The real distance satisfies $R(x,y,z)>0$; $G(x,y,z)$ is complex scalar-valued. Find the complex column vector $\nabla_{x,y,z}G(x,y,z)$, with the source and $k$ held fixed. State its behavior as the source is approached.
+For $R(x,y,z)>0$, $G$ is a complex scalar field. Find its gradient as a complex column vector with the source and $k$ held fixed. Describe the leading behavior of the field and its gradient as the observation point approaches the source.
 
 ### D3-003 — RF phase and the branch cut
 
-**Objects and dependencies.** $\omega$ is an independent real scalar. $X(\omega),Y(\omega)$ are differentiable real scalar functions; $H(\omega)=X(\omega)+\mathrm{i}Y(\omega)$ is a complex scalar response. The principal phase $\phi(\omega)=\operatorname{atan2}(Y(\omega),X(\omega))$ takes values in $(-\pi,\pi]$. Find its derivative away from zeros and the principal branch cut, and apply the result to $H(\omega)=\exp(\mathrm{i}\omega)$ near $\omega=\pi$. Distinguish principal phase from a locally unwrapped phase.
+**Objects and dependencies.** Let $X$ and $Y$ be differentiable real functions of a dimensionless real frequency $\omega$. For the complex response $H(\omega)=X(\omega)+\mathrm{i}Y(\omega)$, the principal phase is
+
+$$
+\phi(\omega)=\operatorname{atan2}(Y(\omega),X(\omega))\in(-\pi,\pi]
+\qquad (H(\omega)\ne0).
+$$
+
+Find its derivative away from zeros and the principal branch cut. Apply the result to $H(\omega)=\exp(\mathrm{i}\omega)$ near $\omega=\pi$ and compare the principal phase with a locally unwrapped phase.
 
 ### D3-004 — Ellipsoid height and surface normal
 
@@ -46,11 +60,11 @@ $$
 \mathbf r(u,v)=\begin{bmatrix}a\cosh(u)\cos(v)\\a\cosh(u)\sin(v)\\c\sinh(u)\end{bmatrix}.
 $$
 
-Find the tangent vectors, their cross product, and a unit normal pointing away from the axis on the one-sheet hyperboloid $x^2/a^2+y^2/a^2-z^2/c^2=1$. Decide whether any finite parameter value makes the surface singular. The interval in $v$ identifies the same angular seam at its ends.
+Find the tangent vectors, their cross product, and a unit normal pointing away from the axis on the one-sheet hyperboloid $x^2/a^2+y^2/a^2-z^2/c^2=1$. Decide whether any finite parameter value makes the surface singular. Interpret the angular coordinate $v$ modulo $2\pi$.
 
 ### D3-006 — A matrix-defined anisotropic scalar field
 
-**Objects and dependencies.** $\mathbf x\in\mathbb R^3$ is an independent real column vector with coordinates $x_1,x_2,x_3$. $\mathbf Q$ is a fixed real symmetric positive-definite $3\times3$ matrix; $\mathbf x^{\mathsf T}$ is its input's row transpose. Define the real scalar functions
+**Objects and dependencies.** $\mathbf x\in\mathbb R^3$ is an independent real column vector with coordinates $x_1,x_2,x_3$. The real symmetric positive-definite $3\times3$ matrix $\mathbf Q$ is fixed, and $\mathbf x^{\mathsf T}$ denotes the row transpose of $\mathbf x$. Define the real scalar functions
 
 $$
 q(\mathbf x)=\mathbf x^{\mathsf T}\mathbf Q\mathbf x,\qquad
@@ -68,7 +82,7 @@ $$
 \mathbf j(t)=\mathbf A(t)^{-1}\mathbf b,\qquad t\ne-1,1.
 $$
 
-Find $\frac{d}{dt}(\mathbf j(t))$ without treating matrix division as scalar division. Also find the component formulas and determine the behavior near $t=1$ for $\mathbf b=[1,0]^{\mathsf T}$ and $\mathbf b=[1,1]^{\mathsf T}$. This small system models a parameter-dependent discretized field equation; it is not a full electromagnetic solver.
+Find $\frac{d}{dt}(\mathbf j(t))$ in matrix and component form. Describe the behavior of $\mathbf j(t)$ and its derivative near $t=1$ for $\mathbf b=[1,0]^{\mathsf T}$ and $\mathbf b=[1,1]^{\mathsf T}$. For each choice, determine whether the field equation $\mathbf A(1)\mathbf j=\mathbf b$ has a solution.
 
 ### D3-008 — A quadratic response near loss of invertibility
 
@@ -192,7 +206,7 @@ $$
 \mathbf H=\begin{bmatrix}1&1\\1&2\end{bmatrix},
 $$
 
-find the full real positive-definite parameter domain and evaluate both square-root derivatives at zero. Test the scalar-inspired formula $\frac12\mathbf S(t)^{-1}\mathbf H$ for the first derivative.
+find the full real positive-definite parameter domain and evaluate both square-root derivatives at zero. Test the proposed formula $\frac12\mathbf S(t)^{-1}\mathbf H$ for the first derivative.
 
 ### D3-017 — A radial map with changing local scales
 
@@ -209,7 +223,7 @@ Find its Jacobian, determinant, and component second derivatives. Prove that it 
 ### D3-001
 
 1. The radicand is positive only above cutoff; the derivative of a square root includes its reciprocal.
-2. Differentiation gives a factor $2\omega$, which cancels the square root rule's two.
+2. The derivative of the radicand is $2\omega$. Keep the factor $1/c$ when applying the chain rule.
 3. At cutoff, the difference quotient scales as the reciprocal square root of the frequency increment.
 
 ### D3-002
@@ -222,7 +236,7 @@ Find its Jacobian, determinant, and component second derivatives. Prove that it 
 
 1. A local angle derivative can be computed without selecting a global inverse tangent.
 2. On a chart with $X(\omega)\ne0$, differentiate $\arctan(Y(\omega)/X(\omega))$ plus a locally constant multiple of $\pi$.
-3. The resulting denominator is $X(\omega)^2+Y(\omega)^2$; the principal phase still jumps on the negative real axis.
+3. The denominator simplifies to $X(\omega)^2+Y(\omega)^2$. For the exponential example compare the principal phase just before and just after the response crosses the negative real axis.
 
 ### D3-004
 
@@ -245,13 +259,13 @@ Find its Jacobian, determinant, and component second derivatives. Prove that it 
 ### D3-007
 
 1. The identity $\mathbf A(t)\mathbf j(t)=\mathbf b$ can be differentiated while $\mathbf b$ is fixed.
-2. Multiplication by $\mathbf A(t)^{-1}$ is on the left; the order of the matrices matters.
+2. Multiply the differentiated equation on the left by $\mathbf A(t)^{-1}$ to isolate the unknown derivative.
 3. The determinant is $1-t^2$. A compatible right-hand side can cancel a pole in the solution, although the matrix remains singular at the excluded value.
 
 ### D3-008
 
-1. The only changing matrix term has range contained in the span of $\mathbf u$.
-2. Put $\mathbf v=\mathbf A^{-1}\mathbf u$ and compute $\mathbf B(t)\mathbf v$; then test an inverse of the form $\mathbf A^{-1}-c(t)\mathbf v\mathbf v^{\mathsf T}$.
+1. For any vector $\mathbf y$, the changing term in $\mathbf B(t)\mathbf y$ is a scalar multiple of $\mathbf u$.
+2. Compute $\mathbf B(t)\mathbf v$ for $\mathbf v=\mathbf A^{-1}\mathbf u$. Then test a candidate inverse of the form $\mathbf A^{-1}-\gamma(t)\mathbf v\mathbf v^{\mathsf T}$.
 3. The scalar $\mathbf u^{\mathsf T}\mathbf A^{-1}\mathbf b$ controls whether the singular direction is present in the response.
 
 ### D3-009
@@ -269,7 +283,7 @@ Find its Jacobian, determinant, and component second derivatives. Prove that it 
 ### D3-011
 
 1. Differentiate the squared norm before the norm itself.
-2. Introduce the scalar dot products $\mathbf v(t)^{\mathsf T}\frac{d}{dt}(\mathbf v(t))$ and its derivative to organize the second derivative.
+2. Track the dot product $\mathbf v(t)^{\mathsf T}\frac{d}{dt}(\mathbf v(t))$ and its derivative when differentiating the normalization factor twice.
 3. Differentiating the normalization identity twice produces both a second-derivative term and the squared length of the first derivative.
 
 ### D3-012
@@ -312,7 +326,7 @@ Find its Jacobian, determinant, and component second derivatives. Prove that it 
 
 ### D3-001
 
-**Step 1 — SETUP.** The variable is the real scalar $\omega$; $c$ and $\omega_c$ are fixed. The output $\beta(\omega)$ is real on $[\omega_c,\infty)$ and smooth on $(\omega_c,\infty)$. The derivative is sought on that open interval first.
+**Step 1 — SETUP.** For fixed $c$ and $\omega_c$, the function $\beta$ is real on $[\omega_c,\infty)$ and smooth on $(\omega_c,\infty)$. At cutoff its value is zero.
 
 **Step 2 — CHOICE.** The square root is a composition. Its derivative rule requires a strictly positive radicand here; the endpoint therefore needs a separate limit.
 
@@ -331,7 +345,15 @@ v_g(\omega)=\frac{c\sqrt{\omega^2-\omega_c^2}}{\omega}
 =c\sqrt{1-\frac{\omega_c^2}{\omega^2}}.
 $$
 
-**Step 5 — DOMAIN.** For a real scalar increment $h>0$,
+**Step 5 — DOMAIN.** To distinguish the slope just above cutoff from the right derivative at cutoff, let $h=\omega-\omega_c>0$. As $h\downarrow0$, $\omega^2-\omega_c^2=h(2\omega_c+h)$, giving
+
+$$
+\left.\frac{d}{d\omega}\left(\beta(\omega)\right)\right|_{\omega=\omega_c+h}
+\sim\frac1c\sqrt{\frac{\omega_c}{2h}},
+\qquad v_g(\omega_c+h)\sim c\sqrt{\frac{2h}{\omega_c}}.
+$$
+
+The endpoint difference quotient is
 
 $$
 \frac{\beta(\omega_c+h)-\beta(\omega_c)}{h}
@@ -341,9 +363,7 @@ $$
 
 There is no finite right derivative at cutoff. Below cutoff the radicand is negative. In the convention $\exp(\mathrm{i}\omega t-\mathrm{i}\beta z)$, a decaying field for $z>0$ has $\beta=-\mathrm{i}\alpha$, where $\alpha=\sqrt{\omega_c^2-\omega^2}/c>0$ is a real attenuation constant. That is a different branch and a different physical regime.
 
-**Step 6 — CHECK.** The derivative has units of inverse velocity. The limits are $v_g(\omega)\to0$ as $\omega\downarrow\omega_c$ and $v_g(\omega)\to c$ as $\omega\to\infty$. Large sensitivity near cutoff is expected; a high-frequency approximation is unreliable there.
-
-**Discussion.** A parameter-dependent square root often marks the boundary between regimes. Its endpoint is part of the function's domain without being part of the finite-derivative domain.
+**Step 6 — CHECK.** The derivative has units of inverse velocity. The group velocity increases from zero in the cutoff limit to $c$ in the high-frequency limit, consistent with Step 4. The leading coefficient of the endpoint difference quotient is twice that of the nearby derivative, just as for the function $\sqrt h$.
 
 ### D3-002
 
@@ -380,13 +400,20 @@ $$
 \begin{bmatrix}x-x_s\\y-y_s\\z-z_s\end{bmatrix}.
 $$
 
-**Step 5 — CHECK.** For $k=0$, the Coulomb-kernel gradient is recovered. The displacement vector has magnitude $R(x,y,z)$, so the gradient magnitude behaves as $1/(4\pi R(x,y,z)^2)$ near the source. The kernel itself behaves as $1/(4\pi R(x,y,z))$. Neither formula defines a value at the source. A distributional source equation cannot be inferred by simply substituting $R=0$ into these classical derivatives.
+**Step 5 — DOMAIN AND CHECK.** Let $R=R(x,y,z)$ and let $\mathbf u$ be the displacement vector in Step 4 divided by $R$. For $k=0$ the gradient reduces to $-\mathbf u/(4\pi R^2)$, the gradient of the Coulomb kernel. For fixed $k$, the product $\exp(-\mathrm i kR)(1+\mathrm i kR)=1+O(R^2)$ as $R\downarrow0$. Hence
+
+$$
+G(x,y,z)=\frac{1}{4\pi R}+O(1),\qquad
+\nabla_{x,y,z}G(x,y,z)=-\frac{\mathbf u}{4\pi R^2}+O(1).
+$$
+
+The leading direction of the gradient depends on the approach ray. Its magnitude grows like $1/(4\pi R^2)$ on every ray, so neither field nor gradient has a finite value at the source.
 
 **Discussion.** A radial chain rule reduces component work, but it preserves the excluded source point. Differentiation strengthens the singularity and can change whether a later integral exists.
 
 ### D3-003
 
-**Step 1 — SETUP.** The input is a real scalar $\omega$, and the output phase is real. A smooth local phase requires $H(\omega)\ne0$ and a chart avoiding the selected branch cut. $X(\omega)$ and $Y(\omega)$ both depend on $\omega$.
+**Step 1 — SETUP.** Where $H(\omega)$ avoids zero and the negative real axis, the principal argument is a smooth function of its two real inputs. Composing it with the differentiable functions $X$ and $Y$ gives a differentiable phase. A different choice of angle can also be made locally near any nonzero response.
 
 **Step 2 — CHOICE.** On a local chart with $X(\omega)\ne0$, a constant angular correction distinguishes $\operatorname{atan2}$ from $\arctan(Y/X)$. The correction has zero derivative on that chart.
 
@@ -405,11 +432,18 @@ $$
 =\frac{X(\omega)\frac{d}{d\omega}(Y(\omega))-Y(\omega)\frac{d}{d\omega}(X(\omega))}{X(\omega)^2+Y(\omega)^2}.
 $$
 
-A chart using $Y(\omega)\ne0$ gives the same expression. The expression therefore applies at $X=0,Y\ne0$ too, when the local phase is smooth.
+When $Y(\omega)\ne0$, the following formula also covers points with $X(\omega)=0$.
+
+$$
+\phi(\omega)=\operatorname{sgn}(Y(\omega))\frac{\pi}{2}
+-\arctan\left(\frac{X(\omega)}{Y(\omega)}\right).
+$$
+
+The sign is locally constant. Differentiating interchanges $X$ and $Y$ in Step 3 and changes the sign, giving exactly the same derivative.
 
 **Step 5 — TRICK: Euler identity.** The supporting identity is listed in [T-001](TRICKS_APPENDIX.md#t-001-euler-identities). For $H(\omega)=\exp(\mathrm{i}\omega)$, $X(\omega)=\cos\omega$ and $Y(\omega)=\sin\omega$. The numerator is $\cos^2\omega+\sin^2\omega=1$, and the denominator is also one. Every smooth local phase has derivative one.
 
-**Step 6 — DOMAIN AND CHECK.** The principal phase approaches $\pi$ from the left at $\omega=\pi$, but approaches $-\pi$ from the right. It is discontinuous there and has no derivative there. The unwrapped choice $\widetilde\phi(\omega)=\omega$ is smooth through that point, with derivative one. At a zero of $H(\omega)$, no phase is defined at all. A group-delay calculation based on phase differentiation depends on both a nonzero response and a consistent local phase choice.
+**Step 6 — DOMAIN AND CHECK.** The principal phase approaches $\pi$ from the left at $\omega=\pi$, but approaches $-\pi$ from the right. It is discontinuous there and has no derivative there. The unwrapped choice $\widetilde\phi(\omega)=\omega$ is smooth through that point, with derivative one. At a zero of a general response, the argument is undefined. Whether a phase from nearby inputs extends continuously then depends on the one-sided limits of the normalized response.
 
 **Discussion.** A finite algebraic derivative expression does not repair a discontinuity in the function being differentiated.
 
@@ -441,9 +475,9 @@ $$
 {\sqrt{x^2/a^4+y^2/b^4+z^2/c^4}}.
 $$
 
-It points outward since $F$ increases away from the ellipsoid.
+It points outward because $F$ is negative inside and positive outside. Indeed, the numerator in the dot product of this normal with the position vector is $x^2/a^2+y^2/b^2+z^2/c^2=1$.
 
-**Step 5 — DOMAIN AND CHECK.** At the equator $z=0$, the $z$ partial derivative of $F$ vanishes, so the implicit-function theorem does not provide a height graph there. For example, at $(a,0,0)$ the $x$ partial derivative is $2/a\ne0$, and a smooth graph of $x$ in terms of $y,z$ is available. The full gradient could vanish only at $(0,0,0)$, which is not on the ellipsoid. The unit normal is defined at every surface point and has length one.
+**Step 5 — DOMAIN AND CHECK.** At the equator $z=0$, the $z$ partial derivative of $F$ vanishes. Each nearby point inside the projected ellipse has two distinct heights approaching the same equatorial height. Thus a single height graph cannot describe the full surface near the equator. For example, at $(a,0,0)$ the $x$ partial derivative is $2/a\ne0$, and a smooth graph of $x$ in terms of $y,z$ is available. The full gradient could vanish only at $(0,0,0)$, which is not on the ellipsoid. The unit normal is defined at every surface point and has length one.
 
 **Discussion.** The failure of one coordinate chart is not the failure of the underlying geometry. The denominator in implicit differentiation identifies which chart is available.
 
@@ -478,14 +512,14 @@ $$
 \|\mathbf w(u,v)\|=a\cosh(u)\sqrt{c^2\cosh^2(u)+a^2\sinh^2(u)}>0.
 $$
 
-**Step 6 — RESULT AND CHECK.** $\mathbf w$ points toward the axis, so the requested real unit normal is
+**Step 6 — DOMAIN AND CHECK.** The dot product of $\mathbf w(u,v)$ with the outward radial unit vector $[\cos v,\sin v,0]^{\mathsf T}$ is $-ac\cosh^2(u)<0$. Reversing the cross product and dividing by its length gives the requested unit normal
 
 $$
 \mathbf n(u,v)=\frac{\begin{bmatrix}c\cosh(u)\cos(v)\\c\cosh(u)\sin(v)\\-a\sinh(u)\end{bmatrix}}
 {\sqrt{c^2\cosh^2(u)+a^2\sinh^2(u)}}.
 $$
 
-Its dot product with each tangent is zero; its length is one. At $u=0$ it is the horizontal radial unit vector. No finite $u,v$ makes the tangent cross product zero. Periodicity at the angular seam is a coordinate identification rather than a singularity.
+Its dot product with each tangent is zero and its length is one. At $u=0$ it is the horizontal radial unit vector. The tangent cross product never vanishes at finite parameters, and continuing $v$ periodically through zero gives the same tangents on both sides of the seam.
 
 **Discussion.** The sign in an indefinite quadratic form changes the geometry, while normal orientation still depends on the order of a cross product.
 
@@ -519,13 +553,13 @@ $$
 
 **Step 7 — DOMAIN AND CHECK.** For $\mathbf Q=\mathbf I$, the expression becomes $-\mathbf x/\|\mathbf x\|^3$. For an indefinite symmetric $\mathbf Q$, the same real formula is valid only in the open set $q(\mathbf x)>0$; nonzero inputs on the cone $q(\mathbf x)=0$ are also singular. Inputs with $q(\mathbf x)<0$ do not define this real scalar field. Matrix symmetry simplifies differentiation; positive definiteness supplies a separate domain guarantee.
 
-**Discussion.** A matrix property can justify a domain assumption, rather than merely make the algebra shorter.
+**Discussion.** For instance, $\mathbf Q=\operatorname{diag}(1,1,-1)$ restricts the real field to $x_1^2+x_2^2>x_3^2$. The gradient still obeys $\mathbf x^{\mathsf T}\nabla_{\mathbf x}\Phi(\mathbf x)=-\Phi(\mathbf x)$ there, in agreement with the scaling $\Phi(t\mathbf x)=\Phi(\mathbf x)/t$ for $t>0$.
 
 ### D3-007
 
 **Step 1 — SETUP.** The variable is the real scalar $t$; $\mathbf b$ is fixed and complex. $\mathbf A(t)$ is a real matrix and $\mathbf j(t)$ a complex $2\times1$ vector. The matrix is invertible exactly when $1-t^2\ne0$.
 
-**Step 2 — CHOICE.** Differentiation of the defining linear system preserves multiplication order and avoids a nonexistent rule for scalar-style matrix division.
+**Step 2 — CHOICE.** Differentiating $\mathbf A(t)\mathbf j(t)=\mathbf b$ gives a linear system for the unknown derivative. Solving that system keeps the order of multiplication explicit.
 
 **Step 3 — CALCULUS.** The matrix product rule is applied entry by entry:
 
@@ -560,9 +594,32 @@ $$
 =\frac{1}{(1-t^2)^2}\begin{bmatrix}2tb_1-(1+t^2)b_2\\2tb_2-(1+t^2)b_1\end{bmatrix}.
 $$
 
-**Step 5 — DOMAIN AND CHECK.** For $\mathbf b=[1,0]^{\mathsf T}$, the solution diverges at $t=1$, and the singular system there is inconsistent. For $\mathbf b=[1,1]^{\mathsf T}$, cancellation on $t\ne\pm1$ gives $\mathbf j(t)=[1,1]^{\mathsf T}/(1+t)$ and derivative $-[1,1]^{\mathsf T}/(1+t)^2$. This solution branch has a finite extension at $t=1$, but the matrix inverse still does not exist there; the singular system has infinitely many solutions. Substitution into the original nonsingular system verifies both component formulas.
+**Step 5 — DOMAIN.** At $t=1$ the two rows of $\mathbf A(1)$ coincide. For $\mathbf b=[1,0]^{\mathsf T}$ they prescribe incompatible sums of the two unknowns. For $t\ne\pm1$, partial fractions give
 
-**Discussion.** The sensitivity of a matrix solve depends on the right-hand side as well as proximity to a singular matrix. Cancellation in one solution does not extend the inverse operator.
+$$
+\begin{aligned}
+\mathbf j(t)&=\frac{1}{2(1-t)}\begin{bmatrix}1\\-1\end{bmatrix}
++\frac{1}{2(1+t)}\begin{bmatrix}1\\1\end{bmatrix},\\
+\frac{d}{dt}\left(\mathbf j(t)\right)
+&=\frac{1}{2(1-t)^2}\begin{bmatrix}1\\-1\end{bmatrix}
+-\frac{1}{2(1+t)^2}\begin{bmatrix}1\\1\end{bmatrix}.
+\end{aligned}
+$$
+
+As $t\to1$, the solution has a simple pole and its derivative a double pole, both along the null line spanned by $[1,-1]^{\mathsf T}$.
+
+For $\mathbf b=[1,1]^{\mathsf T}$, the factor $1-t$ cancels from both components in Step 4. This gives
+
+$$
+\mathbf j(t)=\frac1{1+t}\begin{bmatrix}1\\1\end{bmatrix},
+\qquad
+\frac{d}{dt}\left(\mathbf j(t)\right)
+=-\frac1{(1+t)^2}\begin{bmatrix}1\\1\end{bmatrix}.
+$$
+
+The smooth extension has value $[1/2,1/2]^{\mathsf T}$ and derivative $[-1/4,-1/4]^{\mathsf T}$ at one. The singular equation requires only $j_1+j_2=1$, so the extension selects one of infinitely many solutions.
+
+**Step 6 — CHECK.** Multiplying $[1,-1]^{\mathsf T}$ and $[1,1]^{\mathsf T}$ by $\mathbf A(t)$ scales them by $1-t$ and $1+t$, respectively. Only a component of $\mathbf b$ in the first direction can excite the pole at $t=1$. This explains both the divergence in the first example and the cancellation in the second.
 
 ### D3-008
 
@@ -577,7 +634,7 @@ $$
 
 If $\mathbf u=\mathbf0$, then $\mathbf B(t)=\mathbf A$ for every $t$, $s(t)=\beta$, and both requested derivatives are zero. From now on $\mathbf u\ne\mathbf0$, so $\alpha>0$ and $\mathbf v\ne\mathbf0$.
 
-**Step 2 — CHOICE.** Multiplication by the changing term depends on only one scalar projection. Indeed,
+**Step 2 — CHOICE.** The perturbation sends every vector into the span of $\mathbf u$. The vector $\mathbf v$ is especially useful because $\mathbf A\mathbf v=\mathbf u$. In fact,
 
 $$
 \mathbf B(t)\mathbf v
@@ -587,13 +644,13 @@ $$
 
 This identifies $t_*=-1/\alpha$ as a singular parameter and suggests correcting the original inverse only along $\mathbf v\mathbf v^{\mathsf T}$.
 
-**Step 3 — ALGEBRA.** For $t\ne t_*$, put
+**Step 3 — ALGEBRA.** Multiplication by the original inverse gives $\mathbf B(t)\mathbf A^{-1}=\mathbf I+t\mathbf u\mathbf v^{\mathsf T}$, since $\mathbf A^{-1}$ is symmetric. By Step 2, subtracting $\gamma(t)\mathbf v\mathbf v^{\mathsf T}$ from $\mathbf A^{-1}$ cancels the extra term when $\gamma(t)(1+t\alpha)=t$. For $t\ne t_*$, this gives the candidate
 
 $$
 \mathbf M(t)=\mathbf A^{-1}-\frac{t}{1+t\alpha}\mathbf v\mathbf v^{\mathsf T}.
 $$
 
-Symmetry gives $\mathbf u^{\mathsf T}\mathbf A^{-1}=\mathbf v^{\mathsf T}$. Direct multiplication, with matrix order retained, gives
+Direct multiplication confirms the cancellation.
 
 $$
 \begin{aligned}
@@ -641,9 +698,9 @@ $$
 \mathbf B(t_*)\mathbf y_0=\mathbf b+t_*\mathbf u c=\mathbf b.
 $$
 
-Every solution is $\mathbf y_0+\lambda\mathbf v$ for a real scalar $\lambda$: the kernel equation gives $\mathbf y=-t_*\mathbf v(\mathbf u^{\mathsf T}\mathbf y)$, so its null space is exactly the span of $\mathbf v$. All these solutions have $\mathbf b^{\mathsf T}\mathbf y=\beta$ since $\mathbf b^{\mathsf T}\mathbf v=c=0$. If $c\ne0$, the singular system is inconsistent and the response has a genuine pole.
+For any other solution, $\mathbf z=\mathbf y-\mathbf y_0$ satisfies $\mathbf B(t_*)\mathbf z=\mathbf0$. Multiplication by $\mathbf A^{-1}$ gives $\mathbf z=-t_*\mathbf v(\mathbf u^{\mathsf T}\mathbf z)$, so $\mathbf z$ is a multiple of $\mathbf v$. Conversely, $\mathbf B(t_*)\mathbf v=\mathbf0$, hence the solutions are exactly $\mathbf y_0+\lambda\mathbf v$ with $\lambda\in\mathbb R$. All these solutions have $\mathbf b^{\mathsf T}\mathbf y=\beta$ since $\mathbf b^{\mathsf T}\mathbf v=c=0$. If $c\ne0$, the singular system is inconsistent and the response has a genuine pole.
 
-**Step 6 — CHECK.** Take $\mathbf A=\operatorname{diag}(2,3)$ and $\mathbf u=[1,1]^{\mathsf T}$. Direct two-by-two inversion gives
+**Step 6 — CHECK.** For $\mathbf A=\operatorname{diag}(2,3)$ and $\mathbf u=[1,1]^{\mathsf T}$, direct inversion gives
 
 $$
 \mathbf B(t)^{-1}=\frac{1}{6+5t}
@@ -656,7 +713,7 @@ For $\mathbf b=[1,0]^{\mathsf T}$, this gives $s(t)=(3+t)/(6+5t)$, with derivati
 
 ### D3-009
 
-**Step 1 — SETUP.** All components are in the stated fixed basis, so no basis derivatives enter. Twice continuous differentiability on $J$ permits two ordinary derivatives of each finite product and finite sum. Define the symmetric stress-like matrix by its real scalar components
+**Step 1 — SETUP.** All components are in the stated fixed basis, so no basis derivatives enter. Twice continuous differentiability on $J$ permits two ordinary derivatives of each finite product and finite sum. The contraction of the tensor with $\mathbf E(t)$ defines a matrix $\mathbf S(t)$ with entries
 
 $$
 S_{ij}(t)=\sum_{k=1}^3\sum_{l=1}^3 C_{ijkl}E_{kl}(t),\qquad 1\le i,j\le3.
@@ -679,7 +736,7 @@ $$
 \end{aligned}
 $$
 
-In the second sum, rename its four dummy indices by $(i,j,k,l)\mapsto(k,l,i,j)$. Then $C_{klij}=C_{ijkl}$, so the renamed sum equals the first sum. Therefore
+Exchanging the two index pairs in the second sum sends $(i,j,k,l)$ to $(k,l,i,j)$. The major symmetry $C_{klij}=C_{ijkl}$ makes the resulting sum equal to the first, so
 
 $$
 \frac{d}{dt}\left(W(t)\right)
@@ -702,7 +759,7 @@ $$
 \end{aligned}
 $$
 
-Thus a symmetric off-diagonal component cannot be counted only once in a full matrix contraction. The major symmetry, rather than either minor symmetry alone, was what combined the two product-rule sums.
+Each off-diagonal component occurs twice because the contraction runs over both $(i,j)$ and $(j,i)$. This multiplicity remains after the major symmetry has combined the product-rule terms.
 
 **Step 5 — CALCULUS.** Differentiating the four-index first-derivative expression once more gives
 
@@ -719,7 +776,7 @@ $$
 
 Equivalently, the major symmetry moves the second derivative onto $E_{kl}(t)$ in the first term. If the calculation starts from the original energy instead, its four second-derivative terms consist of two equal acceleration terms and two equal products of first derivatives; the original factor $1/2$ gives exactly the two terms above.
 
-**Step 6 — CHECK.** For the specified anisotropic tensor, the four entries associated with the $12$ shear are $C_{1212}=C_{1221}=C_{2112}=C_{2121}=7$. Since $E_{21}(t)=E_{12}(t)$, these contribute $(1/2)\,4\,7E_{12}(t)^2=14E_{12}(t)^2$. Expanding every nonzero group gives
+**Step 6 — CHECK.** For the specified anisotropic tensor, the four entries associated with the $12$ shear are $C_{1212}=C_{1221}=C_{2112}=C_{2121}=7$. Since $E_{21}(t)=E_{12}(t)$, their combined contribution is $\frac12\cdot4\cdot7E_{12}(t)^2=14E_{12}(t)^2$. Expanding every nonzero group gives
 
 $$
 \begin{aligned}
@@ -736,7 +793,7 @@ W(t)=t^4+\frac{31}{2}t^2+\frac52,\qquad
 \frac{d^2}{dt^2}\left(W(t)\right)=12t^2+31.
 $$
 
-Independently, the nonzero stress entries are $S_{11}(t)=2t^2$, $S_{22}(t)=3t$, $S_{33}(t)=5$, and $S_{12}(t)=S_{21}(t)=14t$. The expanded first contraction gives $2t^2(2t)+3t+2(14t)=4t^3+31t$. In the second derivative, the product of first derivatives contributes $8t^2+31$ and the term containing the second derivative contributes $4t^2$, agreeing with the polynomial result.
+Independently, the only entries of $\mathbf S(t)$ that can be nonzero are $S_{11}(t)=2t^2$, $S_{22}(t)=3t$, $S_{33}(t)=5$, and $S_{12}(t)=S_{21}(t)=14t$. The expanded first contraction gives $2t^2(2t)+3t+2(14t)=4t^3+31t$. In the second derivative, the product of first derivatives contributes $8t^2+31$ and the term containing the second derivative contributes $4t^2$, agreeing with the polynomial result.
 
 **Step 7 — DOMAIN.** These are identities for every $t\in J$. The tensor is fixed and the sums are finite, so no convergence interchange is required. If the components were only once differentiable, the first formula would remain justified but the stated hypotheses would no longer guarantee the second. A varying tensor or a varying basis would introduce additional derivatives not present in this problem.
 
@@ -774,7 +831,7 @@ $$
 \end{aligned}
 $$
 
-The order cannot be collapsed by moving $\mathbf D$ through a rotation when $a\ne b$.
+For $a\ne b$, the matrix $\mathbf D$ commutes with $\mathbf R(t)$ only when $\sin t=0$, as comparison of their off-diagonal products shows. That equality at isolated angles cannot be used to simplify the path before differentiation.
 
 **Step 4 — ALGEBRA.** Multiplying the rotation matrices explicitly gives
 
@@ -804,7 +861,7 @@ $$
 \end{aligned}
 $$
 
-The cross term contains a factor two because the two off-diagonal entries both contribute to the scalar contraction.
+The factor of two in the cross term counts both off-diagonal entries.
 
 **Step 6 — CHECK.** The principal-direction coordinates of the same fixed vector are
 
@@ -837,7 +894,7 @@ $$
 =\begin{bmatrix}\exp t\\-\sin t\\0\end{bmatrix}.
 $$
 
-Introduce three real scalar functions to keep the normalization calculation readable:
+We write $r(t)$ for the norm and $p(t)$ for the dot product of the vector with its derivative. The derivative of this dot product will also enter the calculation.
 
 $$
 \begin{aligned}
@@ -912,17 +969,22 @@ $$
 -\frac{p(t)^2}{r(t)^4}.
 $$
 
-On contracting the second derivative with $\mathbf n(t)$, the last three terms combine to
+Contracting all four terms of the second derivative with $\mathbf n(t)$ gives
 
 $$
 \frac{\mathbf v(t)^{\mathsf T}\frac{d^2}{dt^2}(\mathbf v(t))-z(t)}{r(t)^2}
 +\frac{p(t)^2}{r(t)^4}.
 $$
 
-The product rule for $p(t)$ says
-$z(t)=\|\frac{d}{dt}(\mathbf v(t))\|^2+\mathbf v(t)^{\mathsf T}\frac{d^2}{dt^2}(\mathbf v(t))$,
-so this is precisely the negative squared length above. The component of the second derivative along the unit vector is therefore
-$-\|\frac{d}{dt}(\mathbf n(t))\|^2\mathbf n(t)$.
+The product rule gives
+
+$$
+z(t)=\left\|\frac{d}{dt}\left(\mathbf v(t)\right)\right\|^2
++\mathbf v(t)^{\mathsf T}\frac{d^2}{dt^2}\left(\mathbf v(t)\right).
+$$
+
+Substitution shows that the contraction is the negative squared length of the first derivative. The component of the second derivative along the unit vector is therefore
+$-\left\|\frac{d}{dt}(\mathbf n(t))\right\|^2\mathbf n(t)$.
 
 **Step 5 — CHECK.** At zero, $r(0)=1$, $p(0)=1$, and $z(0)=4$. Substitution gives
 
@@ -984,7 +1046,7 @@ q(r;k)=-\mathrm{i}k-\frac{k^2}{2}r+\frac{\mathrm{i}k^3}{6}r^2+\mathcal R(r;k),
 \qquad |\mathcal R(r;k)|\le\frac{|k|^4r^3}{24}.
 $$
 
-The bound follows from the integral remainder for the cubic exponential polynomial: its fourth derivative along the real argument has magnitude one. Division by $r>0$ leaves the displayed cubic bound, and continuity includes $r=0$. In particular,
+For $u=kr$, the expansion of $\exp(-\mathrm i u)$ through degree three has an integral remainder of magnitude at most $|u|^4/24$, since the fourth derivative of the exponential has magnitude one on the real axis. Division by $r>0$ yields the stated bound, which extends to $r=0$ by continuity. In particular,
 
 $$
 Q(\mathbf x;k)-Q(\mathbf0;k)
@@ -1038,7 +1100,7 @@ $$
 
 The gradient is a real $3\times1$ vector and the Hessian $\mathbf H_f(\mathbf x)$ is a real symmetric $3\times3$ matrix.
 
-**Step 2 — CHOICE.** Each norm is smooth where its displacement is nonzero. The Hessian of one distance penalizes changes transverse to its own displacement; whether the sum is strictly positive depends on whether the two displacements have a common direction.
+**Step 2 — CHOICE.** Each distance is smooth away from its focus. Moving along a line through that focus changes the distance linearly until the focus is reached. This suggests checking whether the two distances share a direction of zero second variation.
 
 **Step 3 — CALCULUS.** For either sign, component differentiation in the fixed basis gives
 
@@ -1081,7 +1143,7 @@ $$
 
 Thus its axial eigenvalue is zero, and its two transverse eigenvalues are the displayed positive coefficient. This holds both between and outside the foci.
 
-**Step 5 — DOMAIN AND STATIONARITY.** The gradient vanishes exactly when $\mathbf u_+(\mathbf x)=-\mathbf u_-(\mathbf x)$. The displacements must then be opposite parallel vectors. Since $\mathbf d_-(\mathbf x)-\mathbf d_+(\mathbf x)=2a\mathbf e_1$, the point lies on the focal axis, and their opposite signs require $-a<s<a$. These are all the differentiable stationary points. On the remaining axis the gradient is $2\mathbf e_1$ for $s>a$ and $-2\mathbf e_1$ for $s<-a$.
+**Step 5 — DOMAIN AND STATIONARITY.** The gradient vanishes exactly when $\mathbf u_+(\mathbf x)=-\mathbf u_-(\mathbf x)$. The displacements must then point in opposite directions. Since $\mathbf d_-(\mathbf x)-\mathbf d_+(\mathbf x)=2a\mathbf e_1$, the point lies on the focal axis, and their opposite signs require $-a<s<a$. These are all the differentiable stationary points. On the remaining axis the gradient is $2\mathbf e_1$ for $s>a$ and $-2\mathbf e_1$ for $s<-a$.
 
 The triangle inequality applied to $\mathbf d_-(\mathbf x)-\mathbf d_+(\mathbf x)$ gives $f(\mathbf x)\ge2a$. Equality holds precisely on the closed line segment $\{s\mathbf e_1:-a\le s\le a\}$. This closed segment is the complete set of global minimizers, including the two points where the derivative formulas do not apply.
 
@@ -1100,7 +1162,7 @@ $$
 \mathbf H_f(\mathbf x)=\operatorname{diag}\left(\frac{2b^2}{r^3},\frac{2a^2}{r^3},\frac2r\right).
 $$
 
-Independently, restricting to $\mathbf x=[0,b,0]^{\mathsf T}$ gives $f=2\sqrt{a^2+b^2}$, with first and second derivatives $2b/r$ and $2a^2/r^3$. Restricting instead to $[0,b,h]^{\mathsf T}$ gives $2\sqrt{a^2+b^2+h^2}$, whose second derivative at zero is $2/r$. These agree with the indicated transverse entries, all strictly positive off the axis.
+Independently, restricting to $\mathbf x=[0,b,0]^{\mathsf T}$ gives $f(\mathbf x)=2\sqrt{a^2+b^2}$, with first and second derivatives $2b/r$ and $2a^2/r^3$. Restricting instead to $[0,b,h]^{\mathsf T}$ gives $2\sqrt{a^2+b^2+h^2}$, whose second derivative at zero is $2/r$. These agree with the indicated transverse entries, all strictly positive off the axis.
 
 **Discussion.** A flat family of minimizers and a nonsmooth minimum can occur in the same convex distance problem. The direction of each displacement determines which second variations vanish.
 
@@ -1137,7 +1199,7 @@ $$
 \bigl(\mathbf x\mathbf v(\mathbf x)^{\mathsf T}+\mathbf v(\mathbf x)\mathbf x^{\mathsf T}\bigr).
 $$
 
-The two outer products contain the terms arising from both varying scalar factors; deleting either would destroy the full Hessian.
+Both outer products are needed in general. They are transposes of one another, so their sum preserves the symmetry of the Hessian.
 
 **Step 4 — ALGEBRA AND STATIONARITY.** The gradient vanishes exactly when $\mathbf A\mathbf x=R(\mathbf x)\mathbf x$. By the spectral theorem this means that $\mathbf x$ is any nonzero vector in one eigenspace of $\mathbf A$. In particular, a repeated eigenvalue permits every nonzero combination within its eigenspace, rather than only the chosen basis eigenvectors. At such a point with eigenvalue $\lambda$,
 
@@ -1147,7 +1209,9 @@ $$
 
 The radial direction has zero second variation, consistent with $R(c\mathbf x)=R(\mathbf x)$ for every nonzero real $c$.
 
-**Step 5 — DOMAIN AND SPHERE CLASSIFICATION.** Let $\mathbf u$ be a stationary unit vector with eigenvalue $\lambda$. A tangent increment $\mathbf h$ satisfies $\mathbf u^{\mathsf T}\mathbf h=0$. The second derivative of the restriction to the sphere at that stationary point is
+**Step 5 — DOMAIN AND SPHERE CLASSIFICATION.** At any unit vector $\mathbf u$, the gradient formula gives $\mathbf u^{\mathsf T}\nabla R(\mathbf u)=0$. The gradient is therefore tangent to the sphere. At a stationary point of the restriction it must also be orthogonal to every tangent vector, so it vanishes. Conversely, every zero of the gradient on the sphere is stationary there. Thus the stationary points on the sphere are precisely the unit eigenvectors.
+
+For a unit eigenvector $\mathbf u$ with eigenvalue $\lambda$, a tangent increment $\mathbf h$ satisfies $\mathbf u^{\mathsf T}\mathbf h=0$. The second variation in this direction is
 
 $$
 2\mathbf h^{\mathsf T}(\mathbf A-\lambda\mathbf I)\mathbf h.
@@ -1155,13 +1219,15 @@ $$
 
 For example, the spherical path $(\mathbf u+\epsilon\mathbf h)/\|\mathbf u+\epsilon\mathbf h\|$ has first derivative $\mathbf h$ at zero; its second-derivative contribution involving the ambient gradient vanishes because that gradient is zero.
 
-Choose an orthonormal eigenbasis $\mathbf w_1,\ldots,\mathbf w_n$ with eigenvalues $\lambda_1,\ldots,\lambda_n$. Writing $\mathbf h=\sum_{j=1}^n h_j\mathbf w_j$ makes this second variation
+In an orthonormal eigenbasis $\mathbf w_1,\ldots,\mathbf w_n$ with eigenvalues $\lambda_1,\ldots,\lambda_n$, writing $\mathbf h=\sum_{j=1}^n h_j\mathbf w_j$ gives
 
 $$
 2\sum_{j=1}^n(\lambda_j-\lambda)h_j^2.
 $$
 
-The smallest eigenvalue gives all global minima, and the largest gives all global maxima: for any unit $\mathbf z=\sum_{j=1}^n z_j\mathbf w_j$, the value $R(\mathbf z)=\sum_{j=1}^n\lambda_j z_j^2$ is a weighted average of the eigenvalues. An intermediate eigenvalue is a saddle, since directions into lower and higher eigenspaces give opposite signs. A repeated extremal eigenvalue leaves flat tangent directions within its eigenspace and a sphere of minimizers or maximizers. If the extremal eigenvalue is simple and $n>1$, the other tangent eigenvalues have a strict sign, so each of its two unit eigenvectors is a strict local extremum on the sphere. If every eigenvalue is equal, the response is constant and the Hessian vanishes, including when $n=1$.
+For any unit $\mathbf z=\sum_{j=1}^n z_j\mathbf w_j$, the value $R(\mathbf z)=\sum_{j=1}^n\lambda_j z_j^2$ is a weighted average of the eigenvalues. It attains its minimum precisely on the unit sphere in the lowest eigenspace and its maximum on the unit sphere in the highest. Unit eigenvectors for intermediate eigenvalues are saddle points because directions into lower and higher eigenspaces give opposite signs.
+
+A repeated extremal eigenvalue leaves flat tangent directions within its eigenspace and a sphere of minimizers or maximizers. If the extremal eigenvalue is simple and $n>1$, the other tangent eigenvalues have a strict sign, so each of its two unit eigenvectors is a strict local extremum on the sphere. If every eigenvalue is equal, the response is constant and the Hessian vanishes, including when $n=1$.
 
 **Step 6 — CHECK.** In the specified three-dimensional example, the unit eigenvectors and eigenvalues are
 
@@ -1210,7 +1276,7 @@ $$
 \mathbf F(t+h)=\mathbf F(t)\bigl(\mathbf I+h\mathbf L(t)+o(h)\bigr).
 $$
 
-The first-order determinant expansion $\det(\mathbf I+h\mathbf L)=1+h\operatorname{tr}(\mathbf L)+O(h^2)$ therefore yields
+In the determinant of $\mathbf I+h\mathbf L(t)+o(h)$, the terms linear in $h$ come from selecting one diagonal entry of $h\mathbf L(t)$ and identity entries in every other row. A nonidentity permutation uses at least two off-diagonal entries. The determinant is therefore $1+h\operatorname{tr}(\mathbf L(t))+o(h)$, giving
 
 $$
 \frac{d}{dt}\left(m(t)\right)=m(t)\operatorname{tr}(\mathbf L(t)).
@@ -1306,11 +1372,20 @@ which equals $\exp t$ in the example.
 
 **Step 7 — DOMAIN.** The general formula is valid throughout $I$ because positive determinant guarantees invertibility and the positive volume factor. Only first derivatives of $\mathbf F(t)$ are needed. The example has positive determinant for every finite real $t$, so no finite parameter is excluded. All coordinates and bases have been specified; there is no unrecorded derivative of a basis or of the fixed spatial tensor.
 
-**Discussion.** A volume factor changes the same energy as two ordered inverse-coordinate factors. Differentiating the congruence requires both sides even when the resulting matrix is symmetric.
+**Discussion.** The trace term measures the relative rate of volume change. Even if the volume stays constant, changes in the two inverse factors can still alter the energy.
 
 ### D3-016
 
-**Step 1 — SETUP.** At every admissible parameter, the spectral theorem supplies a positive square root: if $\mathbf A(t)=\mathbf U\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\mathbf U^{\mathsf T}$ with all $\lambda_i>0$, then its principal root is $\mathbf U\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})\mathbf U^{\mathsf T}$. We first justify differentiating this branch without assuming differentiable choices of eigenvectors.
+**Step 1 — SETUP.** At any admissible $t$, the spectral theorem gives an orthogonal matrix $\mathbf U$ and positive eigenvalues $\lambda_i$ such that
+
+$$
+\begin{aligned}
+\mathbf A(t)&=\mathbf U\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\mathbf U^{\mathsf T},\\
+\mathbf S(t)&=\mathbf U\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})\mathbf U^{\mathsf T}.
+\end{aligned}
+$$
+
+The second matrix is a symmetric positive-definite square root. To see why it is unique, observe that any such root commutes with its square and hence preserves each eigenspace of $\mathbf A(t)$. On the eigenspace for $\lambda$, every eigenvalue of the root is positive and squares to $\lambda$. By symmetry the root acts there as $\sqrt{\lambda}$ times the identity.
 
 **Step 2 — CHOICE AND LOCAL EXISTENCE.** On the finite-dimensional space of real symmetric matrices, consider the smooth equation $\boldsymbol\Phi(\mathbf S,\mathbf A)=\mathbf S^2-\mathbf A=\mathbf0$. Its derivative in a symmetric increment $\mathbf K$ of the first input is
 
@@ -1319,7 +1394,7 @@ $$
 =\mathbf S\mathbf K+\mathbf K\mathbf S.
 $$
 
-At a positive root, choose an orthonormal eigenbasis of $\mathbf S$ with positive eigenvalues $\sigma_1,\ldots,\sigma_n$. In this basis the $(i,j)$ component of that linear map is $(\sigma_i+\sigma_j)K_{ij}$. Every multiplier is strictly positive, including for repeated eigenvalues. Division by these multipliers defines a unique symmetric solution for every symmetric right-hand side, so the derivative map is invertible.
+At a positive-definite root, $\mathbf S$ has an orthonormal eigenbasis with eigenvalues $\sigma_1,\ldots,\sigma_n>0$. In this basis the $(i,j)$ component of the linear map is $(\sigma_i+\sigma_j)K_{ij}$. Every multiplier is strictly positive, including for repeated eigenvalues. Division by these multipliers defines a unique symmetric solution for every symmetric right-hand side, so the derivative map is invertible.
 
 The implicit function theorem therefore supplies a smooth square-root branch near each positive-definite input. Its values remain positive definite after reducing the neighborhood because that set is open. Uniqueness of the principal positive root makes these local branches agree where they overlap. Thus $\mathbf S(t)$ is smooth throughout its positive-definite parameter domain, and two derivatives of the affine path are justified.
 
@@ -1373,14 +1448,14 @@ $$
 \mathbf T(0)=\begin{bmatrix}-13/36&-2/9\\-2/9&-13/72\end{bmatrix}.
 $$
 
-In contrast, the proposed scalar-inspired rule at zero gives
+At zero the proposed rule gives
 
 $$
 \frac12\mathbf S(0)^{-1}\mathbf H
 =\begin{bmatrix}1/2&1/2\\1/4&1/2\end{bmatrix}.
 $$
 
-It is not even symmetric and differs from the unique root derivative. When $\mathbf S$ and $\mathbf H$ commute, their common diagonal representation does reduce the first equation to the scalar rule; the present example has no such commutation.
+This matrix is asymmetric, so it cannot be the derivative of a symmetric matrix path. The proposed formula works precisely when $\mathbf S(t)$ commutes with $\mathbf H$. Indeed, symmetry of $\mathbf S(t)^{-1}\mathbf H$ requires $\mathbf S(t)^{-1}\mathbf H=\mathbf H\mathbf S(t)^{-1}$, and under that condition substitution verifies the first equation in Step 3.
 
 **Step 6 — CHECK.** An independent two-by-two square-root expression follows from the characteristic equation. Set
 
@@ -1389,7 +1464,7 @@ d(t)=\sqrt{t^2+6t+4},\qquad
 \mathbf B(t)=\frac{\mathbf A(t)+d(t)\mathbf I}{\sqrt{5+3t+2d(t)}}.
 $$
 
-On the full positive-definite domain, the numerator and scalar denominator are positive definite and positive respectively. The characteristic identity $\mathbf A(t)^2-(5+3t)\mathbf A(t)+d(t)^2\mathbf I=\mathbf0$ gives $\mathbf B(t)^2=\mathbf A(t)$, so uniqueness identifies $\mathbf B(t)=\mathbf S(t)$. Around zero, ordinary scalar Taylor expansions give
+Throughout the domain, adding $d(t)\mathbf I$ preserves positive definiteness, and the scalar denominator is positive. The characteristic identity $\mathbf A(t)^2-(5+3t)\mathbf A(t)+d(t)^2\mathbf I=\mathbf0$ gives $\mathbf B(t)^2=\mathbf A(t)$, so uniqueness identifies $\mathbf B(t)=\mathbf S(t)$. Around zero, ordinary scalar Taylor expansions give
 
 $$
 d(t)=2+\frac32t-\frac5{16}t^2+O(t^3),\qquad
@@ -1415,7 +1490,7 @@ The linear coefficient is $\mathbf K(0)$ and twice the quadratic coefficient is 
 
 **Step 1 — SETUP.** Put $r(\mathbf x)=\|\mathbf x\|$. Although the norm itself needs care at zero, the map uses only its square $x_1^2+x_2^2+x_3^2$ and is polynomial on the whole space. Define its real $3\times3$ Jacobian by $J_{ij}(\mathbf x)=\frac{\partial}{\partial x_j}(F_i(\mathbf x))$, with $1\le i,j\le3$.
 
-**Step 2 — CHOICE.** A direction-preserving radial map can be analyzed on each ray, while its local derivative separates radial and transverse increments. The global inverse must be proved from the radius map as well as from the nonvanishing Jacobian.
+**Step 2 — CHOICE.** The map preserves direction, so its action on each ray determines global invertibility. The Jacobian separates radial and transverse increments and tells us whether the inverse is smooth.
 
 **Step 3 — CALCULUS.** Component differentiation gives
 
@@ -1475,7 +1550,7 @@ $$
 -\frac{4r^2}{(1+r^2)(1+3r^2)}=0.
 $$
 
-For nonzero $\mathbf y$, its radial eigenvalue is $1/(1+3r^2)$ and its two transverse eigenvalues are $1/(1+r^2)$. At zero all three are one and $\mathrm D\mathbf G(\mathbf0)=\mathbf I$. Independently differentiating the scalar inverse radius gives $dr/d\rho=1/(1+3r^2)$; changing direction at fixed radius gives the factor $r/\rho=1/(1+r^2)$, confirming both local scales.
+For nonzero $\mathbf y$, its radial eigenvalue is $1/(1+3r^2)$ and its two transverse eigenvalues are $1/(1+r^2)$. At zero all three are one and $\mathrm D\mathbf G(\mathbf0)=\mathbf I$. For an independent check, write $r=p(\rho)$ for the inverse radius. Differentiating $p(\rho)+p(\rho)^3=\rho$ gives $\frac{d}{d\rho}(p(\rho))=1/(1+3p(\rho)^2)$ for $\rho>0$. Changing direction at fixed radius gives the factor $r/\rho=1/(1+r^2)$, confirming the transverse scale.
 
 **Step 6 — CALCULUS: second inverse derivative.** Define $\mathbf B=\mathbf J(\mathbf x)^{-1}$, $\mathbf u=\mathbf B\mathbf h$, and $\mathbf v=\mathbf B\mathbf k$ for the given fixed increments. Differentiating $\mathbf F(\mathbf G(\mathbf y))=\mathbf y$ twice, once in each increment, gives
 
@@ -1509,7 +1584,15 @@ $$
 \mathrm D^2\mathbf G(2\mathbf e_1)(\mathbf e_2,\mathbf e_2)=-\frac18\mathbf e_1.
 $$
 
-For an independent radial check, differentiating $dr/d\rho=1/(1+3r^2)$ gives $d^2r/d\rho^2=-6r/(1+3r^2)^3$, whose value at $r=1$ is $-3/32$. For the transverse check, take $\mathbf y=[2,h,0]^{\mathsf T}$. Then $\rho=2+h^2/4+O(h^4)$ and $r=1+h^2/16+O(h^4)$, so $G_1(\mathbf y)=1-h^2/16+O(h^4)$ and its second derivative at zero is $-1/8$, as required.
+For an independent radial check, differentiating the scalar derivative from Step 5 gives
+
+$$
+\frac{d^2}{d\rho^2}\left(p(\rho)\right)
+=-\frac{6p(\rho)}{(1+3p(\rho)^2)^2}\frac{d}{d\rho}\left(p(\rho)\right)
+=-\frac{6p(\rho)}{(1+3p(\rho)^2)^3}.
+$$
+
+At $\rho=2$, $p(2)=1$ gives $-3/32$. For the transverse check, the path $\mathbf y(h)=[2,h,0]^{\mathsf T}$ has radius $\rho=\sqrt{4+h^2}=2+h^2/4+O(h^4)$. Taylor expansion of the smooth inverse radius at two gives $p(\rho)=1+h^2/16+O(h^4)$. Hence $G_1(\mathbf y(h))=2p(\rho)/\rho=1-h^2/16+O(h^4)$, whose second derivative in $h$ at zero is $-1/8$.
 
 **Step 8 — DOMAIN.** Both the forward and inverse maps are defined and smooth on all of $\mathbb R^3$. Every scalar denominator in the derivative formulas is strictly positive. The implicit radius description selects a unique nonnegative root and needs neither additional algebraic branches nor an exclusion of the spatial origin.
 
@@ -1518,7 +1601,7 @@ For an independent radial check, differentiating $dr/d\rho=1/(1+3r^2)$ gives $d^
 ## Application references
 
 These are original review problems. The waveguide model is motivated by
-[MIT 6.013, Lecture 16](https://www.ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/d9425aa2b1acd0c1fc121965ad7eafec_MIT6_013S09_lec16.pdf).
+[MIT 6.013, Lecture 16](https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/resources/mit6_013s09_lec16/).
 Singular Green kernels and discretized field systems occur in the integral-equation
 work discussed by [Tihon and Craeye, All-analytical evaluation of the singular integrals involved in the Method of Moments](https://arxiv.org/abs/1911.12660).
 The small scalar and matrix models isolate calculus issues; their solutions do

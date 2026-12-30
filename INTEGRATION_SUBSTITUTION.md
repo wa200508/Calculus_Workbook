@@ -4,7 +4,9 @@
 
 ### I2-001 — Evaluate a definite integral
 
-**Objects and dependencies.** $x$ is a scalar integration variable in $[0,1]$. Define the scalar-valued function $q(x)=2x(x^2+1)^3$. All quantities are real. Integrate with respect to $x$, with lower limit $x=0$ and upper limit $x=1$. Find the scalar number
+**Objects and dependencies.** The real scalar function $q(x)=2x(x^2+1)^3$
+is defined on $[0,1]$. Evaluate its integral with respect to $x$ from
+$x=0$ to $x=1$,
 
 $$
 \int_{0}^{1} q(x)\,dx
@@ -13,9 +15,9 @@ $$
 
 ### I2-002 — A derivative match needing a fixed multiplier
 
-**Objects and dependencies.** $x$ is a real scalar integration variable;
-$q(x)=x(1+x^2)^4$ is real scalar-valued on all real inputs. Find the scalar
-antiderivative family $\int q(x)\,dx$.
+**Objects and dependencies.** For the real scalar variable $x$, let
+$q(x)=x(1+x^2)^4$. Find the family of real antiderivatives
+$\int q(x)\,dx$ on $\mathbb R$.
 
 ### I2-003 — A cubic inside an exponential
 
@@ -40,14 +42,14 @@ $q(x)=2x/(1+x^2)$. Find the real scalar number $\int_1^0q(x)\,dx$.
 
 ### I2-001
 
-1. Compare the factor $2x$ with the derivative of the expression $x^2+1$.
-2. The derivative match suggests the scalar coordinate $u=g(x)=x^2+1$.
+1. Which expression occurs inside the cube? What is its derivative?
+2. Set $u=g(x)=x^2+1$. The factor $2x$ appears in the differential $du=2x\,dx$.
 3. The original endpoints $x=0$ and $x=1$ become $u=1$ and $u=2$. The transformed integrand is $u^3$.
 
 ### I2-002
 
 1. The inner expression is $1+x^2$, whose derivative is $2x$.
-2. Write $x=(1/2)(2x)$ rather than dropping the missing two.
+2. With $u=1+x^2$, write $x=(1/2)(2x)$ to supply the derivative factor.
 3. Integrate $(1/2)u^4$ and replace $u$ by $1+x^2$ afterward.
 
 ### I2-003
@@ -59,30 +61,36 @@ $q(x)=2x/(1+x^2)$. Find the real scalar number $\int_1^0q(x)\,dx$.
 ### I2-004
 
 1. The denominator's derivative is the numerator.
-2. Set $u=g(x)=2+\sin(x)$; its values are positive.
-3. Integrate $1/u$ and then display the original input of the logarithm.
+2. Set $u=g(x)=2+\sin(x)$. What is the smallest possible value of $u$?
+3. Integrate $1/u$ for $u>0$ and substitute $2+\sin(x)$ back into the logarithm.
 
 ### I2-005
 
 1. The derivative of the denominator matches the numerator.
-2. The old lower endpoint $x=1$ becomes $u=2$, and the old upper endpoint $x=0$ becomes $u=1$.
+2. With $u=1+x^2$, the lower limit $x=1$ becomes $u=2$ and the upper limit $x=0$ becomes $u=1$.
 3. Subtract the value at $u=2$ from the value at $u=1$.
 
 ## Complete solutions
 
 ### I2-001
 
-**Step 1 — SETUP.** The original scalar variable is $x\in[0,1]$, and the scalar integrand is $q(x)=2x(x^2+1)^3$. Introduce
+**Step 1 — SETUP.** For $x\in[0,1]$, we can express $q(x)=2x(x^2+1)^3$
+in terms of the two real scalar functions
 
 $$
 g(x)=x^2+1,\qquad u=g(x),\qquad h(u)=u^3.
 $$
 
-Both $g$ and $h$ are scalar-valued functions. The new coordinate $u$ depends on $x$ until we rewrite the integral in terms of $u$. Polynomials have the continuity and differentiability needed for the substitution theorem.
+The new coordinate $u$ depends on $x$ before substitution and becomes
+the integration variable afterward. The polynomial $g$ is continuously
+differentiable on $[0,1]$. The function $h$ is continuous on the full
+range $[1,2]$ of $g$ on this interval.
 
-**Step 2 — CHOICE.** The integrand contains a power of $x^2+1$ and the factor $2x$, which is the derivative of $x^2+1$. This derivative match identifies the direct substitution theorem.
+**Step 2 — CHOICE.** The factor $2x$ is the derivative of the expression
+inside the cube. Substitution therefore turns the integrand into a simple
+power of $u$.
 
-**Step 3 — CALCULUS.**
+**Step 3 — CALCULUS: derivative of the new coordinate.**
 
 $$
 \begin{aligned}
@@ -92,8 +100,6 @@ $$
 &=2x+0=2x.
 \end{aligned}
 $$
-
-The last removal of $+0$ is an **ALGEBRA** simplification.
 
 **Step 4 — ALGEBRA: the required derivative factor.** Since the factors are scalars,
 
@@ -123,21 +129,22 @@ $$
 \end{aligned}
 $$
 
-The whole integral changes coordinates, including the integration variable and both bounds. The derivative factor is accounted for by the theorem.
+The factor $2x$ combines with $dx$ to give $du=2x\,dx$. This step
+requires no division by $2x$, which vanishes at the lower endpoint.
 
-**Step 7 — CALCULUS: an antiderivative.** The power rule for integration is
+**Step 7 — CALCULUS: an antiderivative.** For a fixed real exponent
+$p\ne-1$ and $u>0$, the power rule gives
 
 $$
-\int u^p\,du=\frac{u^{p+1}}{p+1}+C,\qquad p\ne-1,
+\int u^p\,du=\frac{u^{p+1}}{p+1}+C,
 $$
 
-on an interval where the powers and this rule are defined. Here $p=3$ is a fixed scalar exponent and $u\in[1,2]$. Choose one antiderivative $H(u)$:
+where $C$ is independent of $u$. Here $p=3$ and $u\in[1,2]$. The constant
+cancels in the endpoint difference, so one convenient primitive is
 
 $$
 H(u)=\frac{u^{3+1}}{3+1}=\frac{u^4}{4}.
 $$
-
-The exponent and denominator simplifications are **ALGEBRA**. A definite integral needs one antiderivative; any added constant cancels in the endpoint difference.
 
 **Step 8 — CALCULUS: endpoint evaluation.**
 
@@ -164,31 +171,30 @@ $$
 \boxed{\int_{0}^{1} 2x(x^2+1)^3\,dx=\frac{15}{4}.}
 $$
 
-**Step 10 — CHECK: derivative in the original variable.** The candidate antiderivative is the scalar function $Q(x)=(x^2+1)^4/4$. The constant-multiple and chain rules give
+**Step 10 — CHECK: derivative in the original variable.** Composing the
+primitive with $g$ gives $Q(x)=H(g(x))=(x^2+1)^4/4$. By the chain rule,
 
 $$
 \frac{d}{dx}\left(Q(x)\right)
-=\frac14\,4(x^2+1)^3(2x).
+=\frac14\,4(x^2+1)^3(2x)
+=2x(x^2+1)^3=q(x).
 $$
 
-**ALGEBRA:** $(1/4)\cdot4=1$, so this becomes $2x(x^2+1)^3=q(x)$, the original integrand. Also,
+The factors $1/4$ and $4$ cancel. Evaluating at the original endpoints gives
 
 $$
 Q(1)-Q(0)=\frac{(1^2+1)^4}{4}-\frac{(0^2+1)^4}{4}
 =\frac{2^4}{4}-\frac{1^4}{4}=\frac{15}{4}.
 $$
 
-**Discussion.** A derivative factor identifies a candidate coordinate substitution. A proportional match requires an explicit constant multiplier; an inverse-coordinate substitution additionally requires a valid branch.
-
 ### I2-002
 
-**Step 1 — SETUP.** $x$ is the real scalar integration variable and
-$q(x)=x(1+x^2)^4$ is real scalar-valued. Let $g(x)=1+x^2$ and
-$h(u)=u^4$, with independent real scalar input $u$ when defining $h(u)$.
-Before substitution $u=g(x)$ is dependent on $x$. All real $x$ are allowed.
+**Step 1 — SETUP.** For real $x$, the integrand $q(x)=x(1+x^2)^4$
+contains the fourth power of $g(x)=1+x^2$. With $u=g(x)$ and
+$h(u)=u^4$, we have $q(x)=xh(g(x))$.
 
-**Step 2 — CHOICE.** The factor $x$ is one half of the inner derivative.
-The compensating multiplier is retained outside the transformed integral.
+**Step 2 — CHOICE.** The factor $x$ is half the derivative of $g(x)$.
+Factoring out $1/2$ supplies the exact derivative needed for substitution.
 
 **Step 3 — CALCULUS: the inner derivative.**
 
@@ -203,12 +209,14 @@ x(1+x^2)^4=\frac12(2x)(1+x^2)^4
 =\frac12h(g(x))\frac{d}{dx}\left(g(x)\right).
 $$
 
-No division by $x$ was used; the identity holds at $x=0$ too.
+The factorization holds even at $x=0$ because it involves no division by $x$.
 
-**Step 5 — CALCULUS: integration in the new variable.**
+**Step 5 — CALCULUS: integration in the new variable.** With
+$u=1+x^2$, the relation $du=2x\,dx$ gives $x\,dx=du/2$. The primitive
+in the new variable is
 
 $$
-\int q(x)\,dx=\frac12\int u^4\,du
+\frac12\int h(u)\,du=\frac12\int u^4\,du
 =\frac12\frac{u^{4+1}}{4+1}+C.
 $$
 
@@ -236,13 +244,12 @@ is $x(1+x^2)^4=q(x)$.
 
 ### I2-003
 
-**Step 1 — SETUP.** $x$ is the real scalar integration variable from zero to one.
-$q(x)=3x^2\exp(x^3)$ has real scalar output. Let $g(x)=x^3$ and
-$h(u)=\exp(u)$, with auxiliary independent real scalar input $u$.
-All functions used are smooth on the interval; the result is a number.
+**Step 1 — SETUP.** On $[0,1]$, the real integrand $q(x)=3x^2\exp(x^3)$
+has the form $3x^2h(g(x))$ with $g(x)=x^3$ and $h(u)=\exp(u)$.
+Both functions are smooth on $\mathbb R$.
 
-**Step 2 — CHOICE.** The numerator factor $3x^2$ is exactly the derivative
-of the exponential's inner input.
+**Step 2 — CHOICE.** The factor $3x^2$ is the derivative of the exponent.
+With $u=g(x)=x^3$, the product $3x^2\,dx$ becomes $du$.
 
 **Step 3 — CALCULUS: the coordinate derivative and bounds.**
 
@@ -259,7 +266,9 @@ $$
 =\int_0^1\exp(u)\,du.
 $$
 
-The numerical bounds happen to agree, but the variable and its meaning changed.
+The bounds retain their numerical values because $g$ fixes both endpoints.
+The new variable differs from the old one in the interior. For example,
+$x=1/2$ gives $u=(1/2)^3=1/8$.
 
 **Step 5 — CALCULUS: evaluation of the primitive.**
 
@@ -267,12 +276,12 @@ $$
 \int_0^1\exp(u)\,du=\exp(1)-\exp(0).
 $$
 
-**Step 6 — ALGEBRA: the constant value.** Since $\exp(0)=1$, the
-answer is $\exp(1)-1$. The notation $e=\exp(1)$ denotes a fixed real constant.
+**Step 6 — ALGEBRA: the constant value.** Since $\exp(0)=1$ and
+$\exp(1)=e$, the integral equals $e-1$.
 
-**Step 7 — CHECK.** The proposed antiderivative is the real scalar function $F(x)=\exp(x^3)$.
-Its derivative is $\exp(x^3)(3x^2)=q(x)$. Also
-$F(1)-F(0)=\exp(1)-1$. This verifies both the integrand match and endpoint result.
+**Step 7 — CHECK.** With $F(x)=\exp(x^3)$, the chain rule gives
+$\frac{d}{dx}\left(F(x)\right)=\exp(x^3)(3x^2)=q(x)$, including at zero.
+The original endpoints give $F(1)-F(0)=\exp(1)-1=e-1$.
 
 ### I2-004
 
@@ -281,8 +290,9 @@ $q(x)=\cos(x)/(2+\sin(x))$ is real scalar-valued for all real inputs.
 Let $g(x)=2+\sin(x)$ and $h(u)=1/u$ for independent real scalar $u>0$.
 The actual inner values satisfy $1\le g(x)\le3$.
 
-**Step 2 — CHOICE.** The denominator's derivative appears in the numerator.
-Use a reciprocal antiderivative after the change of variable.
+**Step 2 — CHOICE.** The numerator is the derivative of the denominator.
+With $u=g(x)$, the integral reduces to finding a primitive of $h(u)=1/u$
+on the positive real axis.
 
 **Step 3 — CALCULUS: the inner derivative.**
 
@@ -290,13 +300,15 @@ $$
 \frac{d}{dx}\left(g(x)\right)=0+\cos(x)=\cos(x).
 $$
 
-**Step 4 — CALCULUS: integration in the new variable.**
+**Step 4 — CALCULUS: integration in the new variable.** With
+$u=2+\sin(x)$ and $du=\cos(x)\,dx$, the primitive in $u$ is
 
 $$
-\int q(x)\,dx=\int\frac1u\,du=\ln(u)+C,\qquad u>0.
+\int h(u)\,du=\int\frac1u\,du=\ln(u)+C,\qquad u>0.
 $$
 
-The scalar constant $C$ is independent of the original input $x$.
+The real scalar constant $C$ is independent of $u$ and hence remains
+constant after substitution.
 
 **Step 5 — ALGEBRA: return to the original variable.**
 
@@ -314,18 +326,20 @@ $$
 =\frac{\cos(x)}{2+\sin(x)}=q(x).
 $$
 
-The substitution theorem does not require $g(x)$ to be one-to-one. A vanishing
-inner derivative at some inputs does not invalidate this antiderivative.
+**Step 7 — DOMAIN.** Although $g$ is periodic, the chain rule applies at
+every real $x$ because $g(x)\ge1$. At $x=\pi/2$ the inner derivative
+vanishes, and the resulting slope is exactly $q(\pi/2)=0/3=0$.
+The calculation never requires an inverse of $g$.
 
 ### I2-005
 
-**Step 1 — SETUP.** $x$ is the real scalar integration variable, with fixed
-lower limit one and upper limit zero. The real scalar function is
-$q(x)=2x/(1+x^2)$. Let $g(x)=1+x^2$ and $h(u)=1/u$ for independent real scalar
-$u>0$. The result is a real scalar number.
+**Step 1 — SETUP.** The integral of $q(x)=2x/(1+x^2)$ runs from $x=1$
+to $x=0$. Throughout $[0,1]$, the denominator $g(x)=1+x^2$ lies in
+$[1,2]$, where $h(u)=1/u$ is continuous.
 
-**Step 2 — CHOICE.** The derivative factor matches the denominator's rate.
-Preserve the endpoint order when mapping to the new variable.
+**Step 2 — CHOICE.** The numerator is the derivative of $g(x)$.
+Since $g$ is increasing on $[0,1]$, the substitution $u=g(x)$ also
+traverses the new interval from a larger value to a smaller one.
 
 **Step 3 — CALCULUS: the coordinate derivative and endpoint map.**
 
@@ -337,7 +351,11 @@ $$
 **Step 4 — CALCULUS: the transformed bounds.**
 
 $$
-\int_1^0q(x)\,dx=\int_2^1\frac1u\,du=\ln(1)-\ln(2).
+\begin{aligned}
+\int_1^0q(x)\,dx
+&=\int_1^0h(g(x))\frac{d}{dx}\left(g(x)\right)\,dx\\
+&=\int_2^1\frac1u\,du=\ln(1)-\ln(2).
+\end{aligned}
 $$
 
 **Step 5 — ALGEBRA: the resulting sign.** $\ln(1)=0$, so the value is

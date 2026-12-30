@@ -19,8 +19,8 @@ book. The label TRICK identifies the same passages in a monochrome copy.
 | [T-003 Binomial expansion](#t-003-binomial-expansion) | Powers of a sum | A finite exact expansion for nonnegative integer powers |
 | [T-004 Completing the square](#t-004-completing-the-square) | A quadratic form requires translation or factorization | An exact shifted-square form |
 | [T-005 Rationalization](#t-005-rationalization) | A difference of roots causes cancellation | An exact equivalent expression on a stated domain |
-| [T-007 Hyperbolic identities](#t-007-hyperbolic-identities-and-real-branches) | Quadratic radicals and hyperbolic parametrizations | Exact identities with real inverse branches and root signs |
 | [T-006 Logarithm identities](#t-006-logarithm-identities) | Products, quotients, and powers inside a logarithm | Exact sums and differences under real positivity assumptions |
+| [T-007 Hyperbolic identities](#t-007-hyperbolic-identities-and-real-branches) | Quadratic radicals and hyperbolic parametrizations | Exact identities with real inverse branches and root signs |
 
 ## T-001 Euler identities
 
@@ -52,7 +52,7 @@ $$
 
 At $\theta=\pi$, where $\pi$ is the fixed real circle constant,
 $\cos(\pi)=-1$ and $\sin(\pi)=0$, so $\exp(\mathrm i\pi)+1=0$.
-These formulas are recorded in [NIST DLMF §4.2](https://dlmf.nist.gov/4.2).
+See [NIST DLMF §4.14](https://dlmf.nist.gov/4.14) for the exponential definitions of sine and cosine.
 
 ### Worked use: derive double-angle identities
 
@@ -103,7 +103,8 @@ make angle combinations easier to manipulate. The real and imaginary parts then 
 
 **Objects and conditions.** $x$ is an independent real scalar and $a$ is a fixed
 real expansion center. $f(x)$ is a real scalar-valued function. $N$ is a fixed
-nonnegative integer polynomial degree. $k$ is an integer summation index;
+nonnegative integer giving the truncation order. The polynomial may have lower degree
+if its leading coefficients vanish. The derivatives through order $N$ at $a$ are assumed to exist. $k$ is an integer summation index;
 $t$ is an auxiliary real scalar input used when writing derivatives before
 evaluation. Both $f(t)$ and $f(x)$ are values of the same function at their
 displayed inputs. The factorial is $k!=1\cdot2\cdots k$ for $k\ge1$, with $0!=1$.
@@ -304,8 +305,8 @@ $$
 (r+s)^n=\sum_{k=0}^n\binom nk r^{n-k}s^k.
 $$
 
-For a zero power, the corresponding factor is $1$; the endpoint terms are
-$r^n$ and $s^n$. This is a finite polynomial identity. A fractional exponent
+A factor with exponent zero is interpreted as $1$ in this polynomial.
+For $n=0$ the sum has just one term, $1$. For $n>0$ the two endpoint terms are $r^n$ and $s^n$. This is a finite polynomial identity. A fractional exponent
 requires a different, generally infinite expansion with convergence conditions.
 
 ### Worked use: expand a shifted cubic
@@ -409,7 +410,7 @@ $r+s\ne0$.
 
 ### Worked use: remove a root difference
 
-**Step 1 — SETUP.** $x$ is an independent real scalar with $x>-1$ and $x\ne0$.
+**Step 1 — SETUP.** $x$ is an independent real scalar with $x\ge-1$ and $x\ne0$.
 The real scalar function under consideration is
 
 $$
@@ -434,15 +435,15 @@ f(x)&=\frac{(\sqrt{1+x}-1)(\sqrt{1+x}+1)}{x(\sqrt{1+x}+1)}\\
 &=\frac{(\sqrt{1+x})^2-1^2}{x(\sqrt{1+x}+1)}\\
 &=\frac{1+x-1}{x(\sqrt{1+x}+1)}\\
 &=\frac{x}{x(\sqrt{1+x}+1)}\\
-&=\frac1{\sqrt{1+x}+1},\qquad x>-1,\quad x\ne0.
+&=\frac1{\sqrt{1+x}+1},\qquad x\ge-1,\quad x\ne0.
 \end{aligned}
 $$
 
 **Step 4 — CHECK.** At the allowed input $x=3$, the original expression gives
 $(\sqrt4-1)/3=(2-1)/3=1/3$; the rewritten expression gives $1/(\sqrt4+1)=1/3$.
-The original function remains undefined at $x=0$. The rewritten expression has
-a value there and supplies a continuous extension, not a new value of the original
-function. See D1-004 for the same domain distinction.
+At the endpoint $x=-1$ both forms give $1$. The original quotient is
+undefined at zero, but the new form gives the limiting value $1/2$ there.
+Assigning that value defines a continuous extension. See D1-004 for the same domain distinction.
 
 **When it helps.** A root difference may be hard to simplify or numerically
 evaluate near cancellation. Rationalization preserves exact equality where its
@@ -518,10 +519,8 @@ $$
 \cosh^2(u)=\frac{1+\cosh(2u)}{2}.
 $$
 
-The first identity converts a difference of squares into a hyperboloid equation;
-the second and third simplify its surface-area factor. These are supporting
-identities. The coordinate substitution and the integral rule remain calculus
-operations in the main chapters.
+The first identity verifies a hyperboloid parametrization. The other two help
+simplify the surface-area factor.
 
 ### Worked use: a square root with its sign accounted for
 
@@ -548,10 +547,6 @@ $\operatorname{arcosh}(t)=\ln(t+\sqrt{t^2-1})$ is defined for $t\ge1$.
 The expressions with inverse hyperbolic functions used in I3-006 and I3-009
 refer to these real conventions.
 
-## Returning to the calculation
-
-A useful identity changes the representation without losing the original
-conditions. An approximation also introduces an error that becomes part of the
-answer. In the worked problems, the supporting calculation is followed by a
-return to the derivative, integral, or limit for which it was needed. This makes
-it possible to see both why the tool was chosen and what it accomplished.
+**When it helps.** In I3-006, setting $t=s/\rho=\sinh(u)$ turns the factor
+$dt/\sqrt{1+t^2}$ into $du$ because $dt=\cosh(u)\,du$. A choice of branch
+becomes essential for $t=\cosh(u)$, where $\sqrt{t^2-1}=|\sinh(u)|$.

@@ -4,13 +4,14 @@
 
 ### D2-001 — Differentiate a composition
 
-**Objects and dependencies.** $x\in\mathbb R$ is an independent scalar variable. The scalar-valued function $f:\mathbb R\to\mathbb R$ is
+**Objects and dependencies.** The real scalar input $x$ is the only variable.
+For the function $f:\mathbb R\to\mathbb R$ given by
 
 $$
-f(x)=(3x^2+1)^4.
+f(x)=(3x^2+1)^4,
 $$
 
-There are no other variables or parameters. Find the scalar-valued derivative
+find the scalar derivative
 
 $$
 \frac{d}{dx}\left(f(x)\right).
@@ -19,9 +20,8 @@ $$
 ### D2-002 — A polynomial times a sine
 
 **Objects and dependencies.** $x$ is an independent real scalar angle in radians.
-The real scalar function $f(x)=x^2\sin(x)$ is defined for all real $x$. No parameters
-vary. Find $\frac{d}{dx}\left(f(x)\right)$ and its value at $x=\pi$, where $\pi$ is
-the fixed circle constant.
+The real scalar function $f(x)=x^2\sin(x)$ is defined for all real $x$.
+Find $\frac{d}{dx}\left(f(x)\right)$ and its value at $x=\pi$.
 
 ### D2-003 — A quotient with an excluded input
 
@@ -58,18 +58,18 @@ $\frac{d}{dx}\left(f(x)\right)$ for all real $x$ and evaluate at $x=\pi/4$.
 ### D2-001
 
 1. Which expression is raised to the fourth power?
-2. Define the inner function $g(x)=3x^2+1$, and the outer function $h(u)=u^4$. Then $f(x)=h(g(x))$.
+2. Define the inner function $g(x)=3x^2+1$ and the outer function $h(u)=u^4$. Then $f(x)=h(g(x))$.
 3. Differentiate $h(u)$ with respect to $u$, evaluate at $u=g(x)$, and multiply by the derivative of $g(x)$ with respect to $x$.
 
 ### D2-002
 
-1. Both factors change with $x$; use the product rule.
-2. Differentiate $x^2$ and $\sin(x)$ separately.
-3. Keep the unchanged factor in each product-rule term; then substitute $x=\pi$.
+1. How many factors in this product vary with $x$?
+2. The product rule has two terms. Differentiate one factor at a time, keeping the other unchanged.
+3. At $x=\pi$, the term containing $\sin(\pi)$ vanishes. What sign does the term containing $\cos(\pi)$ have?
 
 ### D2-003
 
-1. The numerator and denominator have different rates of change.
+1. Evaluate the numerator at the excluded input. Can the denominator cancel?
 2. Use the quotient rule with numerator $u(x)=x^2+1$ and denominator $v(x)=x-1$.
 3. Expand $2x(x-1)-(x^2+1)$ before evaluating.
 
@@ -101,15 +101,19 @@ $\frac{d}{dx}\left(f(x)\right)$ for all real $x$ and evaluate at $x=\pi/4$.
 
 ### D2-001
 
-**Step 1 — SETUP.** The independent input $x$ is scalar. The output $f(x)=(3x^2+1)^4$ is scalar and is defined for all real $x$. Introduce scalar-valued functions
+**Step 1 — SETUP.** The polynomial $f(x)=(3x^2+1)^4$ is defined for all
+real $x$. It is the composition of two real scalar functions,
 
 $$
 g(x)=3x^2+1,\qquad h(u)=u^4,\qquad f(x)=h(g(x)).
 $$
 
-Here $u$ is an independent scalar input when defining and differentiating $h(u)$. In the composition, set $u=g(x)$, so the inner value depends on $x$.
+Here $u$ is the independent input of $h$. In the composition it takes the
+value $g(x)$.
 
-**Step 2 — CHOICE.** The fourth power is a composition with the nonconstant inner function $g(x)$. The chain rule supplies the outer derivative evaluated at $g(x)$ and the derivative of $g(x)$.
+**Step 2 — CHOICE.** The chain rule lets us keep $3x^2+1$ intact. It
+multiplies the rate of change of the fourth power with respect to $u$,
+evaluated at $u=g(x)$, by the rate of change of $g(x)$ with respect to $x$.
 
 **Step 3 — CALCULUS: the outer derivative.** The power rule gives
 
@@ -119,7 +123,7 @@ $$
 =4u^3.
 $$
 
-**Step 4 — CALCULUS: the inner derivative.** Linearity and the power rule give the inner derivative:
+**Step 4 — CALCULUS: the inner derivative.** Linearity and the power rule give
 
 $$
 \begin{aligned}
@@ -130,7 +134,7 @@ $$
 \end{aligned}
 $$
 
-**Step 5 — ALGEBRA.** Multiplication of the numerical factors and removal of the zero term give:
+**Step 5 — ALGEBRA: the inner coefficient.**
 
 $$
 3(2x)+0=(3\cdot2)x+0=6x+0=6x.
@@ -148,7 +152,8 @@ $$
 \end{aligned}
 $$
 
-**Step 7 — ALGEBRA.** All factors are scalar, so they may be reordered:
+**Step 7 — ALGEBRA.** Since all factors are scalars, we can collect the
+coefficients to obtain
 
 $$
 4(3x^2+1)^3(6x)=(4\cdot6)x(3x^2+1)^3=24x(3x^2+1)^3.
@@ -160,14 +165,24 @@ $$
 \boxed{\frac{d}{dx}\left(f(x)\right)=24x(3x^2+1)^3.}
 $$
 
-**Step 8 — CHECK.** At $x=0$, the formula gives $24(0)(1)^3=0$. Independently, the derivative definition at zero is
+**Step 8 — CHECK.** At $x=0$, the formula gives $24(0)(1)^3=0$. The
+definition of the derivative gives a second way to compute this slope,
 
 $$
 \lim_{\varepsilon\to0}\frac{f(\varepsilon)-f(0)}{\varepsilon}.
 $$
 
-Here $\varepsilon$ is a nonzero scalar increment tending to zero. For the check, the binomial identity
-$(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4$, with $a=1$, $b=3\varepsilon^2$, gives the following **IDENTITY and ALGEBRA** steps:
+Here $\varepsilon$ is a nonzero real increment tending to zero.
+
+**Step 9 — TRICK: the fourth power.** For real $a,b$, the
+[binomial expansion](TRICKS_APPENDIX.md#t-003-binomial-expansion) gives
+
+$$
+(a+b)^4=a^4+4a^3b+6a^2b^2+4ab^3+b^4.
+$$
+
+**Step 10 — ALGEBRA: expansion of the difference quotient.** Taking
+$a=1$ and $b=3\varepsilon^2$ gives
 
 $$
 \begin{aligned}
@@ -180,18 +195,30 @@ f(0)&=1,\\
 \end{aligned}
 $$
 
-Each term tends to zero, so the limit is zero. This checks the answer at one input; it is not a separate proof of the derivative formula at every input.
+**Step 11 — CHECK: the limit and a nonzero slope.** Every term tends to
+zero. This check alone would miss an incorrect coefficient multiplying
+$x$. Differentiating the expanded polynomial from Step 10 term by term
+at $x=1$ gives
 
-**Discussion.** A composition is differentiated with respect to the outer function's argument before evaluation at the inner function. The chain-rule factor depends on the declared functional dependence, not the apparent complexity of the expression.
+$$
+\begin{aligned}
+\left.\frac{d}{dx}\left(f(x)\right)\right|_{x=1}
+&=2(12)+4(54)+6(108)+8(81)\\
+&=24+216+648+648=1536,
+\end{aligned}
+$$
+
+which agrees with $24(1)(3+1)^3=24\cdot64=1536$.
 
 ### D2-002
 
-**Step 1 — SETUP.** $x$ is an independent real scalar angle in radians.
-$f(x)=x^2\sin(x)$ is real scalar-valued. Let $u(x)=x^2$ and $v(x)=\sin(x)$;
-both are real scalar functions on all real inputs. The output derivative is scalar.
+**Step 1 — SETUP.** The angle $x$ is measured in radians. Both factors
+$u(x)=x^2$ and $v(x)=\sin(x)$ in $f(x)=u(x)v(x)$ are differentiable on
+$\mathbb R$.
 
-**Step 2 — CHOICE.** Both factors depend on $x$; the product rule is therefore applicable. Differentiating
-both and multiplying would omit the product rule's two terms.
+**Step 2 — CHOICE.** Both factors vary with $x$. The product rule adds
+the contribution from the change in each factor, weighted by the value
+of the other.
 
 **Step 3 — CALCULUS: the product derivative.**
 
@@ -201,8 +228,12 @@ $$
 $$
 
 $$
+\begin{aligned}
 \frac{d}{dx}\left(f(x)\right)
-=(2x)\sin(x)+x^2\cos(x).
+&=\frac{d}{dx}\left(u(x)\right)v(x)
++u(x)\frac{d}{dx}\left(v(x)\right)\\
+&=(2x)\sin(x)+x^2\cos(x).
+\end{aligned}
 $$
 
 **Step 4 — ALGEBRA: evaluation of the derivative.** Since $\sin(\pi)=0$ and
@@ -232,19 +263,24 @@ $$
 =(\pi+h)^2\frac{\sin(\pi+h)}h.
 $$
 
-Using the identity from Step 5, the limit as
-$h\to0$ is $\pi^2(-1)=-\pi^2$, using $\lim_{h\to0}\sin(h)/h=1$ in radians.
-This independently verifies the requested evaluated derivative.
+By Step 5 and the radian limit $\lim_{h\to0}\sin(h)/h=1$,
+
+$$
+\lim_{h\to0}\frac{f(\pi+h)-f(\pi)}h
+=-\lim_{h\to0}(\pi+h)^2\frac{\sin(h)}h
+=-\pi^2\cdot1=-\pi^2.
+$$
 
 ### D2-003
 
-**Step 1 — SETUP.** $x\ne1$ is an independent real scalar and
-$f(x)=(x^2+1)/(x-1)$ is real scalar-valued. Let $u(x)=x^2+1$ and $v(x)=x-1$.
-All coefficients are fixed. The derivative is scalar-valued on this domain.
+**Step 1 — SETUP.** For real $x\ne1$, the quotient $f(x)=u(x)/v(x)$
+has numerator $u(x)=x^2+1$ and denominator $v(x)=x-1$.
 
-**Step 2 — CHOICE.** The nonconstant denominator does not cancel against the numerator. The quotient rule applies on the domain excluding its zero.
+**Step 2 — CHOICE.** At $x=1$, the numerator is $1^2+1=2$, so $x-1$
+cannot cancel. Both polynomials are differentiable, and the quotient rule
+applies wherever $v(x)\ne0$.
 
-**Step 3 — CALCULUS: the quotient-rule numerator.**
+**Step 3 — CALCULUS: the quotient rule.**
 
 $$
 \frac{d}{dx}\left(u(x)\right)=2x,\qquad
@@ -252,15 +288,23 @@ $$
 $$
 
 $$
+\begin{aligned}
 \frac{d}{dx}\left(f(x)\right)
-=\frac{(2x)(x-1)-(x^2+1)(1)}{(x-1)^2}.
+&=\frac{\displaystyle\frac{d}{dx}\left(u(x)\right)v(x)
+-u(x)\frac{d}{dx}\left(v(x)\right)}{(v(x))^2}\\
+&=\frac{(2x)(x-1)-(x^2+1)(1)}{(x-1)^2}.
+\end{aligned}
 $$
 
 **Step 4 — ALGEBRA: expansion of the numerator.**
 
 $$
+\begin{aligned}
 (2x)(x-1)-(x^2+1)(1)
-=2x^2-2x-x^2-1=(2-1)x^2-2x-1=x^2-2x-1.
+&=2x^2-2x-x^2-1\\
+&=(2-1)x^2-2x-1\\
+&=x^2-2x-1.
+\end{aligned}
 $$
 
 Therefore
@@ -291,19 +335,22 @@ $$
 =\frac{x^2-2x+1-2}{(x-1)^2}.
 $$
 
-This matches the result. The excluded input remains excluded.
+The numerator simplifies to $x^2-2x-1$, as before.
+
+**Step 6 — DOMAIN.** The term $2/(x-1)$ diverges as $x$ approaches $1$
+from either side, with opposite signs. No finite value at $1$ would give
+a continuous extension.
 
 ### D2-004
 
-**Step 1 — SETUP.** $x$ is an independent real scalar;
-$f(x)=\exp(2x^2-3)$ is real scalar-valued on all real inputs. Define
-$g(x)=2x^2-3$ and $h(t)=\exp(t)$, where $t$ is an independent real scalar
-input for the outer function. In $f(x)=h(g(x))$, its input depends on $x$.
+**Step 1 — SETUP.** For real scalar inputs $x$ and $t$, the functions
+$g(x)=2x^2-3$ and $h(t)=\exp(t)$ are differentiable everywhere.
+In the composition $f(x)=h(g(x))$, $t$ takes the value $2x^2-3$.
 
 **Step 2 — CHOICE.** The exponential composition requires the derivative of the outer
 function evaluated at $g(x)$, multiplied by the derivative of $g(x)$.
 
-**Step 3 — CALCULUS: the two factor derivatives.**
+**Step 3 — CALCULUS: the outer and inner derivatives.**
 
 $$
 \frac{d}{dt}\left(h(t)\right)=\exp(t),\qquad
@@ -324,13 +371,13 @@ $$
 =\exp(2x^2-3)(4x).
 $$
 
-**Step 6 — ALGEBRA: evaluation.** At $x=0$, $2(0)^2-3=-3$ and $4(0)=0$;
-the value is $\exp(-3)(0)=0$.
+**Step 6 — ALGEBRA: evaluation.** At $x=0$, $2(0)^2-3=-3$ and $4(0)=0$.
+The slope is $\exp(-3)(0)=0$.
 
-**Step 7 — CHECK.** $f(-x)=\exp(2(-x)^2-3)=f(x)$, so the differentiable graph
-is symmetric about zero and has derivative zero there. Also $\exp(2x^2-3)>0$,
-so the derivative has the sign of $x$, consistent with a minimum at zero.
-These are plausibility checks; the chain rule establishes the formula.
+**Step 7 — CHECK.** Since $f(-x)=\exp(2(-x)^2-3)=f(x)$, the graph is
+symmetric about the vertical axis. The function is differentiable there,
+so its slope at zero must vanish. Moreover, $\exp(2x^2-3)>0$, so the
+derivative has the sign of $x$, as expected for this minimum at zero.
 
 ### D2-005
 
@@ -338,10 +385,11 @@ These are plausibility checks; the chain rule establishes the formula.
 $f(x)=\ln(1+x^2)$ is real scalar-valued. Define $g(x)=1+x^2$ and $h(t)=\ln(t)$
 for independent real scalar $t>0$. Since $g(x)\ge1$, every real $x$ is allowed.
 
-**Step 2 — CHOICE.** The logarithm rule is applied to $t$, then evaluated at
-$t=g(x)$. Its input has a separate derivative.
+**Step 2 — CHOICE.** The derivative of $\ln(t)$ is $1/t$. The chain rule
+evaluates this factor at $t=g(x)$ and multiplies it by the rate of change
+of $g(x)$.
 
-**Step 3 — CALCULUS: the two dependent layers.**
+**Step 3 — CALCULUS: the inner and outer derivatives.**
 
 $$
 \frac{d}{dt}\left(h(t)\right)=\frac1t,\qquad
@@ -363,8 +411,11 @@ $$
 
 **Step 5 — CHECK.** The denominator is always positive. The derivative vanishes
 at zero and changes from negative to positive there, consistent with
-$f(x)\ge\ln(1)=0=f(0)$. Do not replace $\ln(1+x^2)$ by $\ln(1)+\ln(x^2)$:
-logarithm rules separate products, not sums.
+$f(x)\ge\ln(1)=0=f(0)$.
+
+**Discussion.** The logarithm of a product of positive numbers splits
+into a sum of logarithms. The corresponding rule for a sum would fail
+even at $x=1$, where $\ln(1+1^2)=\ln(2)$ but $\ln(1)+\ln(1^2)=0$.
 
 ### D2-006
 
@@ -376,7 +427,7 @@ $f(x)=h(g(x))$. The inner value is at least one, so all real $x$ are allowed.
 The power rule applies to the outer argument, while the chain rule retains
 the derivative of $g(x)$.
 
-**Step 3 — CALCULUS: the two dependent layers.**
+**Step 3 — CALCULUS: the inner and outer derivatives.**
 
 $$
 \frac{d}{dt}\left(h(t)\right)=\frac12t^{1/2-1},\qquad
@@ -411,18 +462,20 @@ $$
 2f(x)\frac{d}{dx}\left(f(x)\right)=2x.
 $$
 
-Dividing by $2f(x)>0$ gives $x/f(x)=x/\sqrt{1+x^2}$, which agrees.
+**Step 8 — DOMAIN.** The inequality $f(x)=\sqrt{1+x^2}\ge1$ allows
+division by $2f(x)$ for every real $x$. This recovers the derivative
+$x/f(x)=x/\sqrt{1+x^2}$ even at $x=0$.
 
 ### D2-007
 
-**Step 1 — SETUP.** $x$ is an independent real scalar angle in radians.
-Let $g(x)=2x$, $u(x)=\sin(g(x))$, and $f(x)=(u(x))^3$; all outputs are real
-scalars. Use auxiliary independent real scalar inputs $t$ for $h(t)=\sin(t)$
-and $s$ for $p(s)=s^3$. All real $x$ are allowed.
+**Step 1 — SETUP.** The angle $x$ is measured in radians. For independent
+real scalar inputs $x,t,s$, the functions $g(x)=2x$, $h(t)=\sin(t)$
+and $p(s)=s^3$ are defined on $\mathbb R$. Their composition gives
+$u(x)=h(g(x))$ and $f(x)=p(u(x))$.
 
-**Step 2 — CHOICE.** The nested composition has three derivative factors: the linear
-argument, the sine function, and the outer cubic power. Their dependencies
-are represented separately before the factors are assembled.
+**Step 2 — CHOICE.** Doubling the angle, taking the sine and cubing the
+result each contribute a derivative factor. Two applications of the chain
+rule combine all three.
 
 **Step 3 — CALCULUS: derivative of the inner composition.**
 
@@ -450,9 +503,11 @@ $$
 **Step 5 — ALGEBRA: constant factors and evaluation.**
 
 $$
+\begin{aligned}
 3(\sin(2x))^2(2\cos(2x))
-=(3\cdot2)(\sin(2x))^2\cos(2x)
-=6(\sin(2x))^2\cos(2x).
+&=(3\cdot2)(\sin(2x))^2\cos(2x)\\
+&=6(\sin(2x))^2\cos(2x).
+\end{aligned}
 $$
 
 At $x=\pi/4$, $2x=2(\pi/4)=\pi/2$, $\sin(\pi/2)=1$, and
@@ -460,16 +515,15 @@ $\cos(\pi/2)=0$. The derivative's value is $6(1)^2(0)=0$.
 
 **Step 6 — TRICK: the angle-addition identity.** For real scalar angles
 $a,b$ in radians, $\sin(a+b)=\sin(a)\cos(b)+\cos(a)\sin(b)$.
-At $a=\pi/2$ and $b=2h$, for real scalar increment $h$,
+At $a=\pi/2$ and $b=2\delta$, for real scalar increment $\delta$,
 
 $$
-\sin(\pi/2+2h)=1\cos(2h)+0\sin(2h)=\cos(2h).
+\sin(\pi/2+2\delta)=1\cos(2\delta)+0\sin(2\delta)=\cos(2\delta).
 $$
 
-This is another use of the [Euler identities](TRICKS_APPENDIX.md#t-001-euler-identities).
+The angle-addition formula follows from the [Euler identities](TRICKS_APPENDIX.md#t-001-euler-identities).
 
 **Step 7 — CHECK.** Substitution into the original function gives
-$f(\pi/4+h)=(\sin(\pi/2+2h))^3=(\cos(2h))^3$.
-This expression is even in $h$ and differentiable,
-so its derivative at $h=0$ is zero. This checks the evaluated slope; the chain-rule
-calculation establishes the general formula.
+$f(\pi/4+\delta)=(\sin(\pi/2+2\delta))^3=(\cos(2\delta))^3$.
+This expression is even in $\delta$ and differentiable, so its derivative
+at $\delta=0$ is zero. That is precisely the slope of $f$ at $\pi/4$.

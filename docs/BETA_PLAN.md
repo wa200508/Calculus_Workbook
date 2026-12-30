@@ -1,49 +1,26 @@
 # Path to beta.1
 
-Recorded October 18, 2026, at the user's request. **The next substantive push is
-to drive toward a beta release.** This plan captures the assessment and direction;
-it does not declare the existing alpha manuscript ready for beta.
+Recorded October 18, 2026. Updated December 29, 2026.
+The next milestone is beta.1. The development edition remains alpha.
 
-## Baseline and intended outcome
+## Baseline and progress
 
-The October 18 planning baseline was 0.4.0-alpha.7: 52 complete worked problems, comprising
-28 challenging mixed problems and 24 simpler reference exercises. The book has
-135 pages, a stable notation chapter, a methods reference, and a four-page quick
-reference included in the book and also published separately. Site and PDF
-publication are established. The last recorded validation has 16 content tests
-and 141 numerical spot checks; these counts will change as coverage grows.
+The planning baseline was 0.4.0-alpha.7 with 28 challenging mixed problems
+and 24 reference exercises in 135 pages. Two batches added 20 problems each
+on November 5 and 6. The [earlier recheck](RECHECK_2026-11-06.md) covered the
+first 72. The [December review](EDITORIAL_REVIEW_2026-12-29.md) covers all 92
+problems, the reference chapters and both reading formats.
 
-Presentation and publishing are sufficiently established for beta preparation.
-The remaining gates are breadth of challenging practice, complete analytical
-review, and reader/usability validation. The design can support this work;
-necessary corrections and layout repairs remain part of it.
-
-A November 5 development batch adds 20 substantial problems, bringing the
-working manuscript to 48 main problems and 24 reference exercises. The baseline
-and new problems have analytical agent evidence in the review ledger. Human
-reader trials and the remaining layout, usability, and release gates continue
-to determine beta readiness; the larger count alone does not declare a beta.
-
-At the user's subsequent request, a November 6 second batch adds another twenty
-fully worked problems, bringing the manuscript to 68 main problems and
-24 reference exercises. New problems receive their own author derivations and
-independent review; the earlier all-problem recheck applies to the 72-problem
-baseline. Reader trials and the other release gates remain required.
+The revised book has 234 pages. Analytical and editorial agent reviews,
+a full pagination survey, grayscale renderings and browser-based checks are
+recorded in the [ledger](BETA_REVIEW.md). Representative external reader
+trials and release preparation remain open.
 
 ## 1. Expand the challenging problem collection
 
-The planning target is **about 12 additional substantial problems**, bringing
-the main collection to roughly 40 mixed graduate problems alongside the existing
-24 reference exercises. The count is a scope target; mathematical quality and
-representative coverage determine readiness.
-
-Start with the concrete proposals in [PROBLEM_BACKLOG.md](PROBLEM_BACKLOG.md).
-Its recommended first group is proposals 1, 7, 8, 13, 19, 20, 22, 23, 25, 27,
-29, and 31. Prioritize the matrix/tensor entries first, then difficult geometry
-and oscillatory or singular integrals. Proposal 32, the matrix-valued resolvent
-integral, is a useful substitution or addition to cover matrix integration.
-Selection may change when derivations expose redundancy or unsuitable scope;
-record the reason and preserve the coverage goals.
+The original target was approximately 40 main problems. The collection now
+contains 68, plus the 24 reference exercises. The [proposal list](PROBLEM_BACKLOG.md)
+maps all 32 original proposals and eight additional subjects to problems.
 
 The beta collection should provide substantive practice in:
 
@@ -58,8 +35,7 @@ The beta collection should provide substantive practice in:
 Each new problem requires a direct statement, declared types and dependencies,
 three graduated hints, a full worked solution with explicit algebra, domain
 analysis, a reasoned method choice, and an independent check. Mix the problems
-among appropriate settings; retain stable published IDs. The complete 32-problem
-backlog is available for later expansion and need not be exhausted before beta.
+among appropriate settings and retain stable published IDs.
 
 ## 2. Audit every included solution and reference
 
@@ -113,8 +89,10 @@ Reader/usability checks include:
 - [x] Every included problem has a completed analytical agent audit record;
   external human review is not claimed.
 - [x] Introductory references and supporting identities have analytical agent audits.
-- [ ] Editorial, full-book layout, and representative reader/usability reviews
-  are recorded; blocking findings are resolved and remaining limitations listed.
+- [x] Record the editorial review, full-book layout survey, grayscale checks
+  and browser trials with the limitations of each check.
+- [ ] Record representative external reader trials, resolve blocking findings
+  and document remaining limitations.
 - [ ] Content tests, independent mathematical checks, production site checks,
   and standalone/embedded PDF layout checks pass for the release revision.
 - [ ] Generated sources match the manuscript; links, citations, and attribution
@@ -138,7 +116,7 @@ adding problems; retain checks that detect missing statements, hints, or solutio
 Update the review ledger and PROJECT_STATUS.md at substantive checkpoints.
 
 At handoff, state the latest pushed revision, problems added or audited, checks
-actually run, unresolved findings, and the next concrete task. The November 5
-expansion and analytical agent audit are complete. The immediate next task is
-the complete reader/pagination review and representative reader trials, followed
-by the remaining usability and beta publication gates.
+actually run, unresolved findings, and the next concrete task. Begin reader
+trials with D4-010, D3-016, I4-006 and I3-015. Include a printed reference
+sheet and a physical mobile device. Record which steps or hints help readers
+resume a calculation and where they still need help.
