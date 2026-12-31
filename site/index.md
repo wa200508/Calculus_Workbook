@@ -25,6 +25,9 @@ features:
 
 ## Where to begin
 
+Use the [interactive test stand](/test-stand) to check a prediction as
+you change the heating, measurement and spring settings.
+
 - **Heating.** Compare [adding cooling time](/problems/e1-001) with
   [changing the pulse width](/problems/e1-002).
 - **Measurement.** [Time a force reading](/problems/e1-003) and

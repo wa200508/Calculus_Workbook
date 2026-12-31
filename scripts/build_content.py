@@ -28,6 +28,11 @@ PROBLEM_SOURCES = tuple(item[0] for item in MAIN_SETS + REFERENCE_SETS)
 CHAPTER_TITLES = {code: title for _, _, code, title in MAIN_SETS + REFERENCE_SETS}
 CHAPTER_SLUGS = {code: slug for _, slug, code, _ in MAIN_SETS + REFERENCE_SETS}
 REFERENCE_CODES = {item[2] for item in REFERENCE_SETS}
+EXPERIMENTS = {
+    'E1-001': 'heating', 'E1-002': 'heating',
+    'E1-003': 'measurement', 'E1-004': 'measurement',
+    'E1-005': 'motion', 'E1-006': 'motion',
+}
 PROBLEM_ID = r"[DEI]\d+-\d{3}"
 PROBLEM_LINK = re.compile(rf"[A-Z_]+\.md#({PROBLEM_ID})--[\w-]+", re.I)
 
@@ -464,6 +469,8 @@ def build():
             page += f'::: details Hint {number}\n\n{hint}\n\n:::\n\n'
         page += '## Complete solution\n\n<details class="solution"><summary>Open the complete worked solution</summary>\n\n' + style_algebra(solution) + '\n\n</details>\n\n'
         collection = '/reference-exercises' if chapter in REFERENCE_CODES else '/practice'
+        if identifier in EXPERIMENTS:
+            page += f'[Check a prediction on the interactive test stand](/test-stand#{EXPERIMENTS[identifier]})\n\n'
         page += f'[Quick reference](/generated/quick-reference) · [Methods](/generated/methods) · [Choose another problem]({collection})\n'
         (ROOT / "site/problems" / f"{identifier.lower()}.md").write_text(site_links(page))
     (ROOT / 'site/generated/problem-index.json').write_text(json.dumps(index, indent=2) + '\n')

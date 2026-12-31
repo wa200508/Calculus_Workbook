@@ -10,6 +10,8 @@
 - Compare force readings with equal delay and design a spring fixture for
   uncertain load sharing. Link all three pairs to related beta problems in
   the printed and online editions.
+- Add an interactive test stand to the reading site with a temperature
+  trace, ripple measurements and carriage travel under a variable load.
 
 ## 0.4.0-beta.1 — December 30, 2026
 

@@ -8,7 +8,12 @@ change the temperature peak?
 The engineering draft adds six problems to the original 92. Run the local
 preview below to try them with three hints and each solution hidden. The
 [introduction](INTRODUCTION.md) connects the physical questions to the
-other chapters. To build the draft PDF, run `pnpm content` followed by
+other chapters. Open **Interactive test stand** in the practice sidebar
+to change the heating schedule, ripple frequency or spring arrangement.
+The interactive controls run in the reading site. Each problem is also
+self-contained on paper.
+
+To build the draft PDF, run `pnpm content` followed by
 `latexmk -pdf -outdir=build calculus_workbook.tex` with TeX Live installed.
 
 | Start with an observation | Change the constraint | Carry the idea further |

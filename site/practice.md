@@ -10,6 +10,9 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
 
 ## Problems to try together
 
+The [interactive test stand](/test-stand) lets you check your predictions
+for the first three pairs.
+
 - **Heat left in the fixture.** [Slow the cycle](/problems/e1-001) or
   [spread out the energy](/problems/e1-002). Which setting still works when
   cooling is weaker than expected?

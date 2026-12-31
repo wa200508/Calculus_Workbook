@@ -16,6 +16,13 @@ compared with the tag. The six new numerical tests use time stepping,
 quadrature, finite differences and static balance equations. These checks
 supplement the author's derivations. Engineering reader trials remain open.
 
+The interactive test stand lets readers compare the model with their
+predictions for each pair. The branch passed 30 Python tests, three
+JavaScript tests, the 1,445 existing numerical comparisons and production
+checks on 122 HTML pages with 14,760 rendered expressions. Browser tests
+covered the six practice pages and the interactive controls. The branch
+has a local preview only. The published site continues to track main.
+
 ## Original edition · December 30, 2026
 
 The remainder of this record describes [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).

@@ -20,9 +20,27 @@ use idealized models and illustrative data.
 | E1-005 | A smaller gap and a moving tool | Sum and difference balances separate common and relative motion. Direct elimination checks the displacements of the uncoupled, measured and adjusted systems. Central differences check both stiffness sensitivities. |
 | E1-006 | Where should the extra springs go? | The worst split is at either endpoint. Strict convexity leaves two neighboring integer candidates. Elimination checks all eleven allocations at 101 splits each, including equal loading. The ideal travel margin excludes manufacturing tolerances. |
 
-The heater pair first appeared in `a0395d8`. The force and fixture work starts
-from that checkpoint. The original beta review below applies only to the
-original 92.
+The heater pair first appeared in `a0395d8`. Revision `7103b29` adds the
+force and fixture pairs and the follow-up links. The six engineering pages
+were exercised with keyboard controls in Chromium at viewport widths of
+320 and 1240 pixels. Each hint and solution opened from its closed state.
+The [interactive models](../site/.vitepress/theme/stand.js) use the
+equations from E1-002, E1-004 and E1-006. Their [regression tests](../tests/stand.test.js)
+check the temperature trace at switches, the ripple bound on the frequency
+grid and force balance at every selectable load and allocation. These are
+model calculations. We have no measurements from a physical stand.
+
+The local production build was checked in Chromium at 320 and 1280 pixels.
+Keyboard changes to all five controls reproduced the worked examples,
+including the change in verdict between eight and nine seconds under weak
+cooling. At 375 pixels each of the six practice links led back to the
+corresponding experiment. These are browser viewport checks. Physical
+device use and reader feedback remain open.
+
+For an engineering reader trial, ask for a prediction before the first
+hint and record which observation motivated the calculation. Then ask what
+changes if the energy is fixed, the ripple drifts or the tool changes sides.
+The original beta review below applies only to the original 92.
 
 ## Published beta review
 

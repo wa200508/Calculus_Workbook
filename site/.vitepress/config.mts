@@ -57,7 +57,10 @@ export default defineConfig({
         { text: 'Notation standard', link: '/generated/notation' },
         { text: 'Calculus methods reference', link: '/generated/methods' },
       ] },
-      { text: 'Practice', items: [{ text: 'All problems', link: '/practice' }] },
+      { text: 'Practice', items: [
+        { text: 'All problems', link: '/practice' },
+        { text: 'Interactive test stand', link: '/test-stand' }
+      ] },
       ...chapterSidebar(false),
       { text: 'Optional reference exercises', collapsed: true, items: [{ text: 'Reference collection', link: '/reference-exercises' }, ...chapterSidebar(true)] },
       { text: 'Reference & project', items: [
