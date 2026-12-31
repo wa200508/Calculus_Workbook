@@ -4,7 +4,7 @@
 
 The [complete book](/generated/book) contains the entire manuscript. Individual
 [practice pages](/practice) keep each hint and solution closed until it is opened.
-The [PDF edition](/downloads) is arranged for reading and working on paper.
+The [downloads page](/downloads) offers printable draft sources and the original beta PDFs.
 
 The [four-page quick reference](/generated/quick-reference) appears before the
 problem chapters in the main book and is also available as a separate PDF.

@@ -1,27 +1,27 @@
 # About this workbook
 
-A substitution can take both endpoints of an integral to the same value.
-Does the integral vanish? In I3-001 the integrand is positive throughout the
-open interval, so the answer must be positive. The apparent contradiction is
-a useful place to start. Which part of the calculation would have to change
-when the new coordinate turns around?
+A fixture passes a heating test on Monday morning. By the tenth cycle it
+exceeds the temperature limit. The technician checks the power supply and
+finds exactly the expected energy in every pulse. What would you measure
+just before the next pulse begins?
 
-This workbook is for readers who have studied calculus and want practice
-carrying an argument from the choice of a method to a checked answer. The
-four main sets mix problems about functions, fields, geometry, and integrals.
-Some use linear algebra, complex numbers, or series. The 24 shorter exercises
-in the appendices offer a way to revisit an individual rule.
+This workbook is for engineering graduates who have studied calculus. Start
+with the test stand in E1. Each problem gives enough information to work
+independently. The paired problems let you reuse a model while changing
+what the equipment must do. Four further sets explore functions, fields,
+geometry and integrals. The 24 shorter exercises revisit individual rules.
 
-## Choosing a starting point
+## Following a calculation from the bench
 
-- **Limits and derivatives.** D4-001 asks what happens at an excluded input.
-  D4-007 asks how much a derivative at one point tells us about nearby slopes.
-- **Fields and matrices.** D3-004 examines a surface near the edge of a coordinate
-  chart. D3-007 and D3-008 explore how a singular system affects a measured response.
-- **Integration and limits.** I4-001 begins with a cancellation between two
-  kernels. I3-005 and I3-015 ask what it means to integrate across a pole.
-- **Geometry and approximation.** I3-007 and I4-006 treat the same triangle
-  at different observation distances. I3-018 adds a varying weight.
+In E1-001, sketch two cycles. Where should the temperature reach its peak?
+Mark the heat still in the fixture at the start of the second pulse. Now
+imagine a much longer wait. A formula for the peak should recover the
+cold test as the wait grows.
+
+In E1-002 the production rate is fixed. A longer pulse now requires less
+power. Before reusing the first calculation, decide which quantities must
+change together. Carry that question into D4-006, where a moving interval
+changes both the material included in an integral and the weight it receives.
 
 ## Working through a problem
 

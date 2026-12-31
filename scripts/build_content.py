@@ -8,7 +8,8 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 INTRO_SOURCES = (("NOTATION_STANDARD.md", "notation", "Notational conventions"),
                  ("METHODS_REFERENCE.md", "methods", "Calculus methods reference"))
-MAIN_SETS = (("DIFFERENTIATION_MIXED.md", "nonlinear-scalars", "D4", "Nonlinear scalar and parameter problems"),
+MAIN_SETS = (("ENGINEERING.md", "engineering", "E1", "Engineering decisions on a test stand"),
+             ("DIFFERENTIATION_MIXED.md", "nonlinear-scalars", "D4", "Nonlinear scalar and parameter problems"),
              ("DIFFERENTIATION_FIELDS.md", "fields-and-geometry", "D3", "Fields and geometric constraints"),
              ("INTEGRATION_MIXED.md", "parameter-integrals", "I4", "Parameter integrals and geometric accumulation"),
              ("INTEGRATION_DOMAINS.md", "oscillation-and-domains", "I3", "Oscillatory and singular integrals"))
@@ -27,6 +28,7 @@ PROBLEM_SOURCES = tuple(item[0] for item in MAIN_SETS + REFERENCE_SETS)
 CHAPTER_TITLES = {code: title for _, _, code, title in MAIN_SETS + REFERENCE_SETS}
 CHAPTER_SLUGS = {code: slug for _, slug, code, _ in MAIN_SETS + REFERENCE_SETS}
 REFERENCE_CODES = {item[2] for item in REFERENCE_SETS}
+PROBLEM_ID = r"[DEI]\d+-\d{3}"
 
 
 def problem_sections(text):
@@ -37,7 +39,7 @@ def problem_sections(text):
     result = {}
     for index in (1, 3, 5):
         name, body = sections[index:index + 2]
-        chunks = re.split(r"^### ([DI]\d+-\d{3})([^\n]*)\n", body, flags=re.M)
+        chunks = re.split(rf"^### ({PROBLEM_ID})([^\n]*)\n", body, flags=re.M)
         items = {}
         for j in range(1, len(chunks), 3):
             identifier, title, content = chunks[j:j + 3]
@@ -491,11 +493,11 @@ def build():
     manuscript += "\n\\chapter{Literature review and notation decisions}\\label{notation:sources}\n\\markright{}\n" + markdown_to_tex(content["NOTATION_REVIEW.md"]) + "\n\\end{document}\n"
     (ROOT / "calculus_workbook.tex").write_text(manuscript)
     shutil.copyfile(ROOT / "calculus_workbook.tex", ROOT / "site/public/downloads/calculus_workbook.tex")
-    combined = f'# Calculus: A Worked Review\n\nVersion {version} · CC BY-SA 4.0 · Provided as-is; correctness is not guaranteed.\n\n'
+    combined = f'# Calculus for engineering graduates\n\nEngineering draft based on v{version} · CC BY-SA 4.0 · Errors may remain.\n\n'
     combined += "\n\n---\n\n".join(content.values())
     (ROOT / "site/public/downloads/calculus-workbook.md").write_text(combined)
-    book = '---\noutline: 2\n---\n\n# Calculus: A Worked Review\n\n'
-    book += f'[Download the workbook PDF (v{version})]({assets}/calculus_workbook.pdf) · [Practice with hidden solutions](/practice)\n\n'
+    book = '---\noutline: 2\n---\n\n# Calculus for engineering graduates\n\n'
+    book += '[Start the test stand problems](/problems/e1-001) · [Download the engineering draft sources](/downloads)\n\n'
     for filename, slug in SOURCES.items():
         source = style_quick_reference(content[filename]) if slug == 'quick-reference' else content[filename]
         chapter = re.sub(r'^(#{1,5}) ', r'\1# ', source, flags=re.M)

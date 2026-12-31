@@ -1,8 +1,18 @@
 # Project status
 
-Updated December 30, 2026. The first beta is [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+## Engineering draft on `for-engineers` · December 31, 2026
 
-## Current manuscript
+The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 and
+E1-002. The draft has 70 mixed problems and 24 reference exercises. The
+original 92 problems and the quick reference are unchanged. The
+[branch review](docs/BETA_REVIEW.md#engineering-draft) records the evidence
+separately from the published beta. No engineering release has been tagged.
+
+## Original edition · December 30, 2026
+
+The remainder of this record describes [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+
+## Beta manuscript
 
 The 234-page book contains **68 mixed problems and 24 reference exercises**.
 Each of the 92 has a statement, three hints and a worked solution. The same

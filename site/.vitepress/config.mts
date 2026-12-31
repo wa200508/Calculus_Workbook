@@ -27,7 +27,7 @@ if (!base.startsWith('/') || !base.endsWith('/')) throw new Error('SITE_BASE mus
 
 export default defineConfig({
   title: 'Calculus Workbook',
-  description: 'A worked calculus review with explicit notation, visible algebra, and help one step at a time.',
+  description: 'Calculus for engineering graduates, with test stand problems, graduated hints and worked solutions.',
   lang: 'en-US',
   base,
   cleanUrls: false,

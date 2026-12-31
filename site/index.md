@@ -2,18 +2,18 @@
 layout: home
 hero:
   name: Calculus Workbook
-  text: A worked review
-  tagline: Practice choosing a method, carrying out the calculation, and checking where your answer holds.
+  text: For engineering graduates
+  tagline: A heater passes its first test. Will it pass after an hour of production?
   actions:
     - theme: brand
-      text: Try a problem
-      link: /practice
+      text: Start at the test stand
+      link: /problems/e1-001
     - theme: alt
       text: Read the full book
       link: /generated/book
 features:
-  - title: 68 mixed problems
-    details: Work through derivatives, fields, geometry, and integrals. Open a hint when you need one, or compare your reasoning with the full solution.
+  - title: 70 mixed problems
+    details: Predict a result, work through the calculation and decide whether the design meets its target. Each problem has three hints and a full solution.
     link: /practice
   - title: 24 reference exercises
     details: Revisit a single calculation, from the difference quotient to a substitution that reverses the bounds of an integral.
@@ -25,10 +25,10 @@ features:
 
 ## Where to begin
 
-The [introduction](/start) suggests problems to try together. For a first
-example, consider [an angle near a branch cut](/problems/d3-003) or
-[a difference of exponential kernels](/problems/i4-001).
+Compare [adding cooling time](/problems/e1-001) with
+[changing the pulse width](/problems/e1-002). If the same energy goes in
+every cycle, why would the peak temperature change?
 
-The [first beta edition](/generated/book) includes 92 worked problems.
-[Download the workbook and quick reference](/downloads) for use offline.
+The [engineering draft](/generated/book) includes 94 worked problems.
+[Download draft sources or the original beta PDFs](/downloads).
 [Read the accuracy and sharing notice](/about).

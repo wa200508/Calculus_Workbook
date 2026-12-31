@@ -34,8 +34,8 @@ class ContentTests(unittest.TestCase):
     def test_all_chapters_have_complete_problem_sets(self):
         manuscripts = {name: (ROOT / name).read_text() for name in content.PROBLEM_SOURCES}
         groups = content.collect_problems(manuscripts)
-        self.assertEqual(len(groups['Problems']), 92)
-        counts = {'D4': 16, 'D3': 17, 'I4': 16, 'I3': 19,
+        self.assertEqual(len(groups['Problems']), 94)
+        counts = {'E1': 2, 'D4': 16, 'D3': 17, 'I4': 16, 'I3': 19,
                   'D1': 6, 'D2': 7, 'I1': 6, 'I2': 5}
         expected_ids = {f'{code}-{number:03d}'
                         for code, count in counts.items()
@@ -60,7 +60,7 @@ class ContentTests(unittest.TestCase):
                     reference_count += count
                 else:
                     main_count += count
-        self.assertEqual((main_count, reference_count), (68, 24))
+        self.assertEqual((main_count, reference_count), (70, 24))
         filenames = list(content.SOURCES)
         self.assertLess(filenames.index('METHODS_REFERENCE.md'), filenames.index(content.MAIN_SETS[0][0]))
         self.assertLess(filenames.index(content.MAIN_SETS[-1][0]), filenames.index('TRICKS_APPENDIX.md'))
@@ -156,7 +156,7 @@ class ContentTests(unittest.TestCase):
         start = tex.index(r'\label{quick-reference:start}')
         end = tex.index(r'\label{quick-reference:end}')
         self.assertLess(start, end)
-        self.assertLess(end, tex.index(r'\label{problem:D4-001}'))
+        self.assertLess(end, tex.index(r'\label{problem:E1-001}'))
         standalone = (ROOT / 'calculus_quick_reference.tex').read_text()
         body = standalone.split(r'\begin{document}', 1)[1].split(r'\end{document}', 1)[0]
         self.assertIn(body, tex[start:end])

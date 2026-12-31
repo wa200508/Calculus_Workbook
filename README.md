@@ -1,11 +1,20 @@
-# Calculus: A Worked Review
+# Calculus for engineering graduates
 
-A graduate workbook for readers who have studied calculus. The 68 mixed
-problems ask you to choose a method, carry out the calculation and check
-where the answer holds. Another 24 exercises focus on individual rules.
-Each problem has three hints and a worked solution.
+On the `for-engineers` branch, begin with [the test stand](ENGINEERING.md).
+A cold fixture passes its first heating test. Can the line repeat that test
+every ten seconds? If the line cannot slow down, how else could the operator
+change the temperature peak?
 
-## First beta edition · v0.4.0-beta.1
+The engineering draft adds two problems to the original 92. Run the local
+preview below to try them with three hints and each solution hidden. The
+[introduction](INTRODUCTION.md) connects the physical questions to the
+other chapters. To build the draft PDF, run `pnpm content` followed by
+`latexmk -pdf -outdir=build calculus_workbook.tex` with TeX Live installed.
+
+## Original release · v0.4.0-beta.1
+
+These published links cover the original 92 problems. The engineering
+chapter is available on this branch.
 
 [Workbook PDF · 234 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_workbook.pdf) ·
 [Quick reference PDF · 4 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_quick_reference.pdf) ·
@@ -35,8 +44,8 @@ The single-page edition is at `/generated/book.html`; its compiled HTML file is
 `site/.vitepress/dist/generated/book.html` after `pnpm build`. Serve the built
 site with `pnpm preview` so its styles and math assets load correctly.
 
-The PDF workflow builds every manuscript checkpoint. Pushing a matching version
-tag such as `v0.4.0-beta.1` also publishes the PDF as a GitHub prerelease.
+The PDF workflow builds on main and on relevant pull requests. The
+engineering draft has no release tag.
 
 ```sh
 pnpm check     # tests, production build, and internal-link/math checks
@@ -50,6 +59,7 @@ pnpm preview   # serve the production output
 - [Notation standard](NOTATION_STANDARD.md)
 - [Four-page quick reference](CHEAT_SHEET.md)
 - [Introductory calculus methods reference](METHODS_REFERENCE.md)
+- [Engineering decisions on a test stand](ENGINEERING.md)
 - [Nonlinear scalar and parameter problems](DIFFERENTIATION_MIXED.md)
 - [Fields and geometric constraints](DIFFERENTIATION_FIELDS.md)
 - [Parameter integrals and geometric accumulation](INTEGRATION_MIXED.md)
@@ -73,8 +83,8 @@ site artifact for review. A separate workflow produces the book and four-page re
 printable margins and reference-sheet length, and attaches both to prereleases. The
 repository name determines the Pages base path automatically.
 
-The SSH remote is `git@github.com:wa200508/Calculus_Workbook.git`. Work is pushed
-incrementally on `main`; no stable release has been tagged. See [development and publishing](docs/DEVELOPMENT.md),
+The SSH remote is `git@github.com:wa200508/Calculus_Workbook.git`. Engineering draft
+changes belong on `for-engineers`. See [development and publishing](docs/DEVELOPMENT.md),
 [contributing](CONTRIBUTING.md), and [project status](PROJECT_STATUS.md).
 
 ## Licenses

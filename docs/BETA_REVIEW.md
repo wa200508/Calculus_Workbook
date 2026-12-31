@@ -3,7 +3,20 @@
 Started October 18, 2026. Updated December 29, 2026.
 See [the beta plan](BETA_PLAN.md) for the review criteria.
 
-## Current review
+## Engineering draft
+
+On December 31, 2026, Codex developed the following problems on
+`for-engineers` from beta.1 (`ca9975e`). The evidence covers author
+derivations and numerical checks in [the engineering tests](../tests/test_engineering.py).
+Independent review and engineering reader trials are pending. The problems
+use idealized models and illustrative data.
+
+| ID | Question | Derivation and numerical evidence |
+|---|---|---|
+| E1-001 | The first pulse passes | Integrate one energy balance for the mean and propagate the two constant-power segments for the peak. The peak map contracts for every positive period. Time stepping from cold checks the first and settled peaks and brackets the threshold between 10.664 and 10.665 seconds. |
+| E1-002 | Keeping the production rate | Sum retained energy by age, compare positive terms for conductance and differentiate the mean weight for duration. Time stepping checks all six widths at three conductances, both power constraints and the continuous-input limit. At the lowest conductance an eight-second pulse misses by about 0.018 K. |
+
+## Published beta review
 
 The [December editorial review](EDITORIAL_REVIEW_2026-12-29.md) covers all
 92 problems in revision `9509912` and the resulting corrections. For the

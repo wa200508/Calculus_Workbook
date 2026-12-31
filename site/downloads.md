@@ -4,12 +4,7 @@ import { withBase } from 'vitepress'
 
 # Read offline or adapt the book
 
-## First beta edition
-
-The workbook includes all 92 problems, hints and worked solutions. The same
-four-page reference is available separately for printing.
-
-<!--@include: ./generated/release.inc-->
+## Engineering draft
 
 - [Read the complete book online](/generated/book)
 - [Read the quick reference online](/generated/quick-reference)
@@ -20,6 +15,7 @@ The following files are generated from the manuscript used for this site.
 
 - <a :href="withBase('/downloads/calculus-workbook.md')" download>Complete Markdown manuscript</a>
 - <a :href="withBase('/downloads/calculus_workbook.tex')" download>Standalone LaTeX source</a>
+- <a :href="withBase('/downloads/ENGINEERING.md')" download>Engineering decisions on a test stand</a>
 - <a :href="withBase('/downloads/NOTATION_STANDARD.md')" download>Notation standard</a>
 - <a :href="withBase('/downloads/METHODS_REFERENCE.md')" download>Calculus methods reference</a>
 - <a :href="withBase('/downloads/DIFFERENTIATION_MIXED.md')" download>Nonlinear scalar and parameter problems</a>
@@ -49,5 +45,9 @@ actual size, including as two double-sided sheets, or keeping open beside a prob
 You can print any reading page using your browser. The complete
 [book](/generated/book) includes all solutions without disclosure
 controls. The downloadable LaTeX source can be compiled with a TeX distribution.
-The two PDF links above
-preserve the tagged edition so you can refer back to the same page numbers.
+
+The following PDFs preserve the original 92-problem beta edition. The new
+engineering problems appear in the draft sources above. The four-page
+reference is unchanged.
+
+<!--@include: ./generated/release.inc-->

@@ -1,6 +1,6 @@
 # Mixed problem sets
 
-Choose any of the 68 problems below. Each opens with its statement and three
+Choose any of the 70 problems below. Each opens with its statement and three
 hints you can reveal one at a time. The worked solution explains the choice of
 method, shows the algebra, and checks the result against the original question.
 
@@ -10,6 +10,9 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
 
 ## Problems to try together
 
+- **Heat left in the fixture.** [Slow the cycle](/problems/e1-001) or
+  [spread out the energy](/problems/e1-002). Which setting still works when
+  cooling is weaker than expected?
 - **Near a source.** Start with [a singular vertex](/problems/i3-007), move
   the observation point [above the panel](/problems/i4-006), then
   [vary the weight](/problems/i3-018). Which features of the limit survive?
@@ -20,9 +23,9 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
   [one that has quadratic phase](/problems/i3-019). What changes when the
   phase stops increasing?
 
-## All 68 mixed problems
+## All 70 mixed problems
 
 <!--@include: ./generated/practice-table.inc-->
 
 The [24 reference exercises](/reference-exercises) focus on individual rules.
-The [complete manuscript](/generated/book) includes all 92 problems and solutions.
+The [complete manuscript](/generated/book) includes all 94 problems and solutions.

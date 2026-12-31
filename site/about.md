@@ -1,10 +1,10 @@
 # Sharing, accuracy, and contributions
 
-## First beta edition
+## Engineering draft
 
-Calculus Workbook is available as a beta for reader feedback. This graduate review text emphasizes method selection, explicit
-notation, and intermediate calculations. Prior study of calculus is assumed. Its source is designed to remain useful
-for reading, printing, tutoring, and adaptation.
+This adaptation of the first beta opens with a test stand for engineering
+graduates. Each calculation starts with a question about the equipment and
+ends with a decision under stated assumptions. Prior study of calculus is assumed.
 
 ## Sharing
 

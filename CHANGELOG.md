@@ -1,5 +1,13 @@
 # Development log
 
+## Unreleased engineering draft · December 31, 2026
+
+- Open the mixed sets with two problems on a heated fixture. Compare peak
+  and average temperature, then choose a pulse width at fixed throughput
+  under uncertain cooling.
+- Include the engineering chapter in the print and practice editions, with
+  a separate numerical check of repeated heating from a cold start.
+
 ## 0.4.0-beta.1 — December 30, 2026
 
 The first beta collects all 92 worked problems and the corrections below.

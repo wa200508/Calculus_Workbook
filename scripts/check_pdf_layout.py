@@ -7,9 +7,9 @@ import sys
 import xml.etree.ElementTree as ET
 
 if __name__ == '__main__' and not __package__:
-    from build_content import PROBLEM_SOURCES, ROOT, collect_problems
+    from build_content import PROBLEM_ID, PROBLEM_SOURCES, ROOT, collect_problems
 else:
-    from scripts.build_content import PROBLEM_SOURCES, ROOT, collect_problems
+    from scripts.build_content import PROBLEM_ID, PROBLEM_SOURCES, ROOT, collect_problems
 
 NS = '{http://www.w3.org/1999/xhtml}'
 
@@ -25,7 +25,7 @@ def check_problems(text_pages, first_folio, groups):
     """Read the printed problem sequence after the reference sheet, including continuations."""
     statements, hints, steps = {}, {}, {}
     active = None
-    heading = re.compile(r'^([DI]\d+-\d{3}) — (.+)\n(Hints|Problem and worked solution): page (\d+)\.', re.M)
+    heading = re.compile(rf'^({PROBLEM_ID}) — (.+)\n(Hints|Problem and worked solution): page (\d+)\.', re.M)
     for folio, page in enumerate(text_pages, first_folio):
         page = re.sub(r'[ \t]+', ' ', page)
         if '??' in page:
