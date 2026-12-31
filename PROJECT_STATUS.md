@@ -2,11 +2,19 @@
 
 ## Engineering draft on `for-engineers` · December 31, 2026
 
-The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 and
-E1-002. The draft has 70 mixed problems and 24 reference exercises. The
+The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 through
+E1-006. The draft has 74 mixed problems and 24 reference exercises. The
 original 92 problems and the quick reference are unchanged. The
 [branch review](docs/BETA_REVIEW.md#engineering-draft) records the evidence
 separately from the published beta. No engineering release has been tagged.
+
+The 247-page print draft passed the layout checks. The cover, introduction,
+twelve engineering pages and two pages of hints were visually inspected.
+The six round trips to the hints and the six follow-up links were checked
+in the PDF. The original exercise sources and the four-page reference were
+compared with the tag. The six new numerical tests use time stepping,
+quadrature, finite differences and static balance equations. These checks
+supplement the author's derivations. Engineering reader trials remain open.
 
 ## Original edition · December 30, 2026
 

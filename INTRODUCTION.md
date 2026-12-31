@@ -1,9 +1,8 @@
 # About this workbook
 
-A fixture passes a heating test on Monday morning. By the tenth cycle it
-exceeds the temperature limit. The technician checks the power supply and
-finds exactly the expected energy in every pulse. What would you measure
-just before the next pulse begins?
+A cold fixture passes a heating test. Each new pulse delivers exactly the
+same energy. Would you sign off on a full shift after watching that first
+cycle? What would you measure just before the next pulse begins?
 
 This workbook is for engineering graduates who have studied calculus. Start
 with the test stand in E1. Each problem gives enough information to work
@@ -13,15 +12,15 @@ geometry and integrals. The 24 shorter exercises revisit individual rules.
 
 ## Following a calculation from the bench
 
-In E1-001, sketch two cycles. Where should the temperature reach its peak?
-Mark the heat still in the fixture at the start of the second pulse. Now
-imagine a much longer wait. A formula for the peak should recover the
-cold test as the wait grows.
-
-In E1-002 the production rate is fixed. A longer pulse now requires less
-power. Before reusing the first calculation, decide which quantities must
-change together. Carry that question into D4-006, where a moving interval
-changes both the material included in an integral and the weight it receives.
+- **Heat.** In [E1-001](ENGINEERING.md#e1-001--the-first-pulse-passes), sketch two cycles. Imagine a much longer wait.
+  What must the peak approach? In [E1-002](ENGINEERING.md#e1-002--keeping-the-production-rate), the line cannot slow down.
+  Which quantities must change together? Try the moving interval in [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints).
+- **Measurement.** In [E1-003](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) and [E1-004](ENGINEERING.md#e1-004--two-readings-with-the-same-delay), draw the samples that contribute
+  to one reading. Which samples count most? In [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching), the same cancellation
+  takes place across an aperture in space.
+- **Motion.** In [E1-005](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) and [E1-006](ENGINEERING.md#e1-006--where-should-the-extra-springs-go), imagine pushing both carriages
+  together and then pushing them apart. In [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response), which of those two
+  motions would a particular load excite?
 
 ## Working through a problem
 

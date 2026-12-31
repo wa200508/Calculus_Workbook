@@ -29,6 +29,7 @@ CHAPTER_TITLES = {code: title for _, _, code, title in MAIN_SETS + REFERENCE_SET
 CHAPTER_SLUGS = {code: slug for _, slug, code, _ in MAIN_SETS + REFERENCE_SETS}
 REFERENCE_CODES = {item[2] for item in REFERENCE_SETS}
 PROBLEM_ID = r"[DEI]\d+-\d{3}"
+PROBLEM_LINK = re.compile(rf"[A-Z_]+\.md#({PROBLEM_ID})--[\w-]+", re.I)
 
 
 def problem_sections(text):
@@ -89,6 +90,8 @@ def style_quick_reference(text):
 
 
 def site_links(text):
+    # A GitHub link to a statement opens its practice page with answers hidden.
+    text = PROBLEM_LINK.sub(lambda m: "/problems/" + m[1].lower(), text)
     for filename, slug in SOURCES.items():
         text = text.replace(f"]({filename})", f"](/generated/{slug})")
         text = text.replace(f"]({filename}#", f"](/generated/{slug}#")
@@ -131,6 +134,8 @@ def tex_inline(text):
             }.get(target)
             if tool:
                 destination = "tool:" + tool[1].upper()
+            if problem := PROBLEM_LINK.fullmatch(target):
+                destination = "problem:" + problem[1].upper()
             if destination:
                 result.append(r"\hyperref[" + destination + "]{" + tex_escape(label) + "}")
             elif target.startswith("https://"):

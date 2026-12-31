@@ -36,7 +36,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(chapters), 15)
         self.assertEqual(sum(chapters), book)
         exercises = [n for name, n in counts.items() if name.startswith('problems/')]
-        self.assertEqual(len(exercises), 94)
+        self.assertEqual(len(exercises), 98)
         self.assertTrue(all(exercises))
 
     def test_next_heading_must_be_outside_the_styled_step(self):

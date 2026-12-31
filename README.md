@@ -5,11 +5,17 @@ A cold fixture passes its first heating test. Can the line repeat that test
 every ten seconds? If the line cannot slow down, how else could the operator
 change the temperature peak?
 
-The engineering draft adds two problems to the original 92. Run the local
+The engineering draft adds six problems to the original 92. Run the local
 preview below to try them with three hints and each solution hidden. The
 [introduction](INTRODUCTION.md) connects the physical questions to the
 other chapters. To build the draft PDF, run `pnpm content` followed by
 `latexmk -pdf -outdir=build calculus_workbook.tex` with TeX Live installed.
+
+| Start with an observation | Change the constraint | Carry the idea further |
+|---|---|---|
+| [The first pulse passes](ENGINEERING.md#e1-001--the-first-pulse-passes) | [Keep the production rate](ENGINEERING.md#e1-002--keeping-the-production-rate) | [A changing interval and weight](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints) |
+| [The force reading lags](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) | [Compare filters at equal delay](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) | [Cancellation across an aperture](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching) |
+| [The gap closes but the tool moves](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) | [Allocate a fixed stock of springs](ENGINEERING.md#e1-006--where-should-the-extra-springs-go) | [A coupled field response](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response) |
 
 ## Original release · v0.4.0-beta.1
 

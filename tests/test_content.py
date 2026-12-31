@@ -34,8 +34,8 @@ class ContentTests(unittest.TestCase):
     def test_all_chapters_have_complete_problem_sets(self):
         manuscripts = {name: (ROOT / name).read_text() for name in content.PROBLEM_SOURCES}
         groups = content.collect_problems(manuscripts)
-        self.assertEqual(len(groups['Problems']), 94)
-        counts = {'E1': 2, 'D4': 16, 'D3': 17, 'I4': 16, 'I3': 19,
+        self.assertEqual(len(groups['Problems']), 98)
+        counts = {'E1': 6, 'D4': 16, 'D3': 17, 'I4': 16, 'I3': 19,
                   'D1': 6, 'D2': 7, 'I1': 6, 'I2': 5}
         expected_ids = {f'{code}-{number:03d}'
                         for code, count in counts.items()
@@ -60,7 +60,7 @@ class ContentTests(unittest.TestCase):
                     reference_count += count
                 else:
                     main_count += count
-        self.assertEqual((main_count, reference_count), (70, 24))
+        self.assertEqual((main_count, reference_count), (74, 24))
         filenames = list(content.SOURCES)
         self.assertLess(filenames.index('METHODS_REFERENCE.md'), filenames.index(content.MAIN_SETS[0][0]))
         self.assertLess(filenames.index(content.MAIN_SETS[-1][0]), filenames.index('TRICKS_APPENDIX.md'))
@@ -92,6 +92,28 @@ class ContentTests(unittest.TestCase):
             for identifier in groups['Problems']:
                 self.assertIn(r'\label{hints:' + identifier + '}', hints)
                 self.assertIn(r'\pageref{problem:' + identifier + '}', hints)
+
+    def test_engineering_reading_routes(self):
+        content.build()
+        tex = (ROOT / 'calculus_workbook.tex').read_text()
+        intro = (ROOT / 'site/generated/introduction.md').read_text()
+        for first, second, extension in [
+                ('E1-001', 'E1-002', 'D4-006'),
+                ('E1-003', 'E1-004', 'I3-004'),
+                ('E1-005', 'E1-006', 'D3-007')]:
+            for src, target in [(first, second), (second, extension)]:
+                link = f'](/problems/{target.lower()})'
+                page = (ROOT / 'site/problems' / f'{src.lower()}.md').read_text()
+                self.assertIn(link, page)
+                self.assertIn(link, intro)
+                self.assertIn(r'\hyperref[problem:' + target + ']', tex)
+        # Keep links useful to readers opening the Markdown on GitHub too.
+        for name in ('ENGINEERING.md', 'INTRODUCTION.md', 'README.md'):
+            for link in content.PROBLEM_LINK.finditer((ROOT / name).read_text()):
+                filename, anchor = link[0].split('#')
+                groups = content.problem_sections((ROOT / filename).read_text())
+                title = groups['Problems'][link[1].upper()][0]
+                self.assertEqual(anchor, link[1] + '--' + title.lower().rstrip('?').replace(' ', '-'))
 
     def test_numeric_comparisons_reject_nonfinite_values(self):
         # Load the actual comparison functions without executing each script's

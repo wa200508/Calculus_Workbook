@@ -7,6 +7,9 @@
   under uncertain cooling.
 - Include the engineering chapter in the print and practice editions, with
   a separate numerical check of repeated heating from a cold start.
+- Compare force readings with equal delay and design a spring fixture for
+  uncertain load sharing. Link all three pairs to related beta problems in
+  the printed and online editions.
 
 ## 0.4.0-beta.1 — December 30, 2026
 

@@ -1,6 +1,6 @@
 # Beta review ledger
 
-Started October 18, 2026. Updated December 29, 2026.
+Started October 18, 2026. Updated December 31, 2026.
 See [the beta plan](BETA_PLAN.md) for the review criteria.
 
 ## Engineering draft
@@ -15,6 +15,14 @@ use idealized models and illustrative data.
 |---|---|---|
 | E1-001 | The first pulse passes | Integrate one energy balance for the mean and propagate the two constant-power segments for the peak. The peak map contracts for every positive period. Time stepping from cold checks the first and settled peaks and brackets the threshold between 10.664 and 10.665 seconds. |
 | E1-002 | Keeping the production rate | Sum retained energy by age, compare positive terms for conductance and differentiate the mean weight for duration. Time stepping checks all six widths at three conductances, both power constraints and the continuous-input limit. At the lowest conductance an eight-second pulse misses by about 0.018 K. |
+| E1-003 | What time belongs on the force reading? | Pair equal offsets from the center to separate lag and phase. Midpoint quadrature checks ramp readings at three phases for 50 Hz and a counterexample at 49 Hz for both allowed widths. |
+| E1-004 | Two readings with the same delay | A second average squares the ripple multiplier. Taylor's bound and the second moment of the triangular weight bound curvature bias by 1 mN. Nested quadrature checks a quadratic signal at four frequencies and two phases. The guarantee assumes continuous averages. |
+| E1-005 | A smaller gap and a moving tool | Sum and difference balances separate common and relative motion. Direct elimination checks the displacements of the uncoupled, measured and adjusted systems. Central differences check both stiffness sensitivities. |
+| E1-006 | Where should the extra springs go? | The worst split is at either endpoint. Strict convexity leaves two neighboring integer candidates. Elimination checks all eleven allocations at 101 splits each, including equal loading. The ideal travel margin excludes manufacturing tolerances. |
+
+The heater pair first appeared in `a0395d8`. The force and fixture work starts
+from that checkpoint. The original beta review below applies only to the
+original 92.
 
 ## Published beta review
 
