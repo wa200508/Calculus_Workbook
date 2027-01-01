@@ -3,8 +3,10 @@
 import cmath
 import itertools
 import math
+import re
 import unittest
 from math import pi
+from pathlib import Path
 
 
 def reflected(mhz, pf):
@@ -91,6 +93,20 @@ def response(weights, offset_hz):
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_printed_curve_samples(self):
+        figures = Path(__file__).resolve().parents[1] / 'scripts' / 'receiver-figures.tex'
+        plots = re.findall(r'plot coordinates \{([^}]+)\}', figures.read_text())
+        self.assertEqual(len(plots), 3)
+        for plot, freq, factor in zip(plots, (90, 110, None), (.99, 1.01, None)):
+            points = re.findall(r'\((\d+),([\d.]+)\)', plot)
+            self.assertEqual(len(points), 13 if freq else 21)
+            for x, y in points:
+                if freq:
+                    cap = (10.1 + .025*int(x))*factor
+                    self.assertAlmostEqual(8+float(y), 100*abs(reflected(freq, cap))**2, delta=5e-5)
+                else:
+                    self.assertAlmostEqual(float(y), 1-.99**int(x), delta=5e-6)
+
     def test_record_length(self):
         feasible = []
         for n, target in [(16, .99361), (32, .97452), (64, .90034), (128, .63664)]:

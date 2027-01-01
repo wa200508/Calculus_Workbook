@@ -24,12 +24,16 @@ self-contained on paper.
 
 To build the draft PDF, run `pnpm content` followed by
 `latexmk -pdf -outdir=build calculus_workbook.tex` with TeX Live installed.
+Run `python3 scripts/build_receiver_review.py` for the receiver excerpt.
 
 | Start with an observation | Change the constraint | Carry the idea further |
 |---|---|---|
-| [Match the RF input](ELECTRICAL_ENGINEERING.md#e2-001--a-perfect-match-on-the-bench) | [Allow for capacitor spread](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band) | Compare phase and power near a zero in D4-013. |
+| [Match the RF input](ELECTRICAL_ENGINEERING.md#e2-001--a-perfect-match-on-the-bench) | [Allow for capacitor spread](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band) | Compare [RF phase at a branch cut](DIFFERENTIATION_FIELDS.md#d3-003--rf-phase-and-the-branch-cut) and [phase at a zero](DIFFERENTIATION_MIXED.md#d4-013--a-phase-zero-in-a-complex-response). |
 | [Find the alias](ELECTRICAL_ENGINEERING.md#e2-003--a-tone-that-lands-in-the-passband) | [Remove the buffer](ELECTRICAL_ENGINEERING.md#e2-004--the-missing-buffer) | Identify the extra current that changes the passband. |
-| [Approximate a source panel](ELECTRICAL_ENGINEERING.md#e2-005--a-source-panel-under-the-probe) | [Move the probe closer](ELECTRICAL_ENGINEERING.md#e2-006--a-mesh-that-loses-the-electric-field) | Compare the triangular panel in I4-006. |
+| [Approximate a source panel](ELECTRICAL_ENGINEERING.md#e2-005--a-source-panel-under-the-probe) | [Move the probe closer](ELECTRICAL_ENGINEERING.md#e2-006--a-mesh-that-loses-the-electric-field) | Compare [a triangular panel](INTEGRATION_MIXED.md#i4-006--a-panel-kernel-at-positive-observation-distance). |
+| [Choose a record length](ELECTRICAL_ENGINEERING.md#e2-007--a-quieter-trace-and-a-weaker-tone) | [Reject a neighbor](ELECTRICAL_ENGINEERING.md#e2-008--a-strong-neighbor-in-the-spectrum) | Look for cancellation in [a circular aperture](INTEGRATION_MIXED.md#i4-011--a-circular-aperture-transform). |
+| [Combine noisy channels](ELECTRICAL_ENGINEERING.md#e2-009--a-noisy-channel-worth-keeping) | [Calibrate against drift](ELECTRICAL_ENGINEERING.md#e2-010--a-calibration-that-drifts) | Compare how the two designs reject an unknown constant. |
+| [Limit scan alarms](ELECTRICAL_ENGINEERING.md#e2-011--one-alarm-in-a-hundred-channels) | [Measure the noise level](ELECTRICAL_ENGINEERING.md#e2-012--a-threshold-set-by-nearby-bins) | Which independence assumptions survive windowing? |
 | [The first pulse passes](ENGINEERING.md#e1-001--the-first-pulse-passes) | [Keep the production rate](ENGINEERING.md#e1-002--keeping-the-production-rate) | [A changing interval and weight](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints) |
 | [The force reading lags](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) | [Compare filters at equal delay](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) | [Cancellation across an aperture](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching) |
 | [The gap closes but the tool moves](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) | [Allocate a fixed stock of springs](ENGINEERING.md#e1-006--where-should-the-extra-springs-go) | [A coupled field response](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response) |

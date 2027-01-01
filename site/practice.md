@@ -23,6 +23,16 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
 - **Detection.** [Set a threshold for a scan](/problems/e2-011) and
   [estimate the noise from nearby bins](/problems/e2-012).
 
+## Further work in electrical engineering
+
+- At the input, compare the slope at [waveguide cutoff](/problems/d3-001)
+  with what a phase display shows [at a wrap](/problems/d3-003) or
+  [at a zero](/problems/d4-013).
+- For the field solver, follow the [gradient near a source](/problems/d3-002)
+  and the [integral over a panel containing that source](/problems/i3-014).
+- For coherent averaging, change the shape of the receiving region from
+  [a line](/problems/i3-004) to [a disk](/problems/i4-011).
+
 ## Other applications
 
 Try the [interactive test stand](/test-stand) for the next three pairs.

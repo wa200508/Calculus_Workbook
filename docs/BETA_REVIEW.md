@@ -25,6 +25,24 @@ and trials with electrical engineering readers are pending.
 | E2-011 | Scan alarms | Apply the quiet-scan probability to the normal tail. Numerical integration checks both thresholds, detection and the union bound design. |
 | E2-012 | Fluctuating reference | Integrate the radial density and average conditional tails. Quadrature against the reference sum density checks both multipliers and signal detection. |
 
+### Receiver presentation checks
+
+- The PDF layout check covered 110 worked problems in 275 pages, with
+  four quick-reference pages in the book and four in the companion.
+  The 29-page excerpt passed the same problem, step and hint checks.
+- All 54 internal excerpt links and 442 internal book links resolved.
+  Each receiver problem was reachable from the excerpt cover and book
+  introduction. Its hint link led to a page with a return link.
+- Visual inspection covered the receiver spreads and hints, the six
+  print diagrams and the excerpt cover. Numerical tests also check the
+  samples plotted for reflected power and scan probability.
+- In Chromium at widths of 320 and 1240 pixels, each of the twelve
+  practice pages opened with all disclosures closed. The keyboard opened
+  all three hints and the solution without page-level horizontal overflow.
+  These are browser checks. Physical phone and reader trials remain open.
+- Byte comparisons confirmed unchanged beta problem manuscripts and quick
+  reference, and an unchanged test stand manuscript from `828a5ad`.
+
 ## Engineering draft
 
 On December 31, 2026, Codex developed the following problems on

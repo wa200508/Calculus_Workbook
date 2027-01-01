@@ -748,7 +748,7 @@ $$
 k=M(100^{1/M}-1)\simeq5.33634.
 $$
 
-At $B=10P$ the resulting detection probability is $(1+k/160)^{-16}\simeq0.59160$. A low reference occasionally lowers the threshold enough to admit noise. The convexity of $e^{-kT/P}$ makes those excursions outweigh equally large upward fluctuations.
+At $B=10P$ the resulting detection probability is $(1+k/160)^{-16}\simeq0.59160$. With known noise power this probability would be $e^{-k_0/10}\simeq0.63096$ at the same false-alarm rate. A low reference occasionally lowers the threshold enough to admit noise. The convexity of $e^{-kT/P}$ makes those excursions outweigh equally large upward fluctuations.
 
 **Step 5 — DOMAIN.** This is a one-bin guarantee. Correlation between tapered frequency bins can invalidate the product, and a strong neighbor can contaminate the reference. A deterministic tone changes the Gaussian mean and would require a different signal calculation.
 

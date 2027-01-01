@@ -1,0 +1,123 @@
+% Print diagrams for the receiver problems, included in the generated standalone TeX.
+% Each heading supplies the problem ID and the figure title.
+% E2-002 | Reflected power at opposite tolerance limits
+\begin{tikzpicture}[x=0.95cm,y=1.05cm]
+  % x = (nominal pF - 10.10) / 0.025, y = reflected percentage - 8.
+  \foreach \iy/\pct in {0/8,1/9,2/10,3/11}{
+    \draw[Ink!16] (0,\iy) -- (12,\iy);
+    \node[left] at (0,\iy) {\pct\%};}
+  \draw (0,3.4) -- (0,0) -- (12,0);
+  \foreach \ix/\cap in {0/10.10,2/10.15,4/10.20,6/10.25,8/10.30,10/10.35,12/10.40}
+    \draw (\ix,0) -- ++(0,-0.08) node[below]{\cap};
+  \node[below] at (6,-0.53) {Nominal capacitance (pF)};
+  \draw[DomainAmber,dashed,thick] (0,2) -- (12,2);
+  \draw[AlgebraBlue,very thick] plot coordinates {
+    (0,3.1835) (1,2.9399) (2,2.6992) (3,2.4613) (4,2.2264) (5,1.9943)
+    (6,1.7651) (7,1.5389) (8,1.3156) (9,1.0951) (10,0.8776) (11,0.6630) (12,0.4512)};
+  \draw[TrickPurple,very thick] plot coordinates {
+    (0,0.7428) (1,0.9240) (2,1.1056) (3,1.2876) (4,1.4699) (5,1.6526)
+    (6,1.8355) (7,2.0187) (8,2.2021) (9,2.3857) (10,2.5694) (11,2.7533) (12,2.9374)};
+  \node[AlgebraBlue,anchor=west] at (1.7,3.23) {90 MHz, $-1\%$};
+  \node[TrickPurple,anchor=east] at (10.4,3.23) {110 MHz, $+1\%$};
+  \draw[Ink,dotted,thick] (5.829,0) -- (5.829,1.804);
+  \fill[Ink] (5.829,1.804) circle (2.4pt);
+  \node[anchor=west,align=left] at (6.02,0.68) {Balanced\\9.804\%};
+\end{tikzpicture}
+
+% E2-004 | Current paths after the buffer is removed
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.9pt]
+  \draw (0,0) node[left] {$V_0$} -- (1,0);
+  \foreach \x in {1,6}{
+    \begin{scope}[xshift=\x cm]
+      \draw (0,-.44) rectangle (1.8,.44);
+      \node at (.9,0) {$R$};
+      \draw (1.8,0) -- (4,0) -- (4,-1.25);
+      \draw (3.53,-1.25) -- (4.47,-1.25) (3.53,-1.45) -- (4.47,-1.45);
+      \node[right] at (4.55,-1.35) {$C$};
+      \draw (4,-1.45) -- (4,-2.05);
+      \draw (3.65,-2.05) -- (4.35,-2.05)
+        (3.77,-2.17) -- (4.23,-2.17) (3.9,-2.29) -- (4.1,-2.29);
+      \fill (4,0) circle (2pt);
+    \end{scope}}
+  \draw (5,0) node[above] {$V_1$} -- (6,0) (10,0) node[above] {$V_2$} -- (11,0);
+  \draw[AlgebraBlue,very thick,->] (.5,.91) -- (3.4,.91) node[midway,above] {$I_1+I_2$};
+  \draw[TrickPurple,very thick,->] (5.5,.91) -- (8.4,.91) node[midway,above] {$I_2$};
+  \draw[AlgebraBlue,thick,->] (4.55,-.16) -- (4.55,-1.03) node[midway,left] {$I_1$};
+  \draw[TrickPurple,thick,->] (9.55,-.16) -- (9.55,-1.03) node[midway,left] {$I_2$};
+  \node[anchor=west] at (0,-1.42) {$I_j=\mathrm{i}2\pi f C V_j$};
+\end{tikzpicture}
+
+% E2-006 | Fraction of the axial field inside a given radius
+\begin{tikzpicture}[x=.74cm,y=3.1cm]
+  \foreach \iy/\pct in {0/0,.5/50,.9/90,1/100}{
+    \draw[Ink!18] (0,\iy) -- (15,\iy);
+    \node[left] at (0,\iy) {\pct\%};}
+  \draw (0,1) -- (0,0) -- (15,0);
+  \foreach \ix in {0,5,10,15} \draw (\ix,0) -- ++(0,-.025) node[below]{\ix};
+  \draw[AlgebraBlue,very thick] plot[domain=0:15,samples=91]
+    (\x,{(1-1/sqrt(1+\x*\x))/.999});
+  \draw[DomainAmber,dashed,thick] (5,0) -- (5,.80468);
+  \draw[TrickPurple,dashed,thick] (9.86,0) -- (9.86,.9);
+  \fill[DomainAmber] (5,.80468) circle (2.3pt);
+  \fill[TrickPurple] (9.86,.9) circle (2.3pt);
+  \node[anchor=west,align=left,DomainAmber] at (5.1,.35) {First mesh\\midpoint};
+  \node[anchor=west,align=left,TrickPurple] at (10,.61) {90\% within\\$9.86h$};
+  \node[below] at (7.5,-.16) {Radius in probe heights, $r/h$ \qquad ($h/a=0.001$)};
+\end{tikzpicture}
+
+% E2-007 | Sample directions at a residual frequency of 250 Hz
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \foreach \dx/\nsamp/\gain in {0/32/0.975,4.75/128/0.637,9.5/256/0}{
+    \begin{scope}[xshift=\dx cm]
+      \draw[Ink!28] (0,0) circle (1.55cm);
+      \draw[Ink!20] (-1.76,0)--(1.76,0) (0,-1.76)--(0,1.76);
+      \foreach \n in {1,...,\nsamp}
+        \fill[AlgebraBlue] ({1.40625*(\n-1)}:1.55cm) circle (0.85pt);
+      \ifnum\nsamp<256
+        \draw[TrickPurple,very thick,->] (0,0) -- ({.703125*(\nsamp-1)}:{1.55*\gain});
+      \else
+        \fill[TrickPurple] (0,0) circle (2.3pt);
+      \fi
+      \node at (0,-2.08) {$N=\nsamp$};
+      \node[TrickPurple] at (0,-2.59) {Gain \gain};
+    \end{scope}}
+  \node at (4.75,-3.35) {Unit samples in blue \quad / \quad Mean voltage in purple};
+\end{tikzpicture}
+
+% E2-010 | Two schedules with the same noise variance
+\begin{tikzpicture}[x=.165cm,y=1cm]
+  \foreach \y/\labeltext in {1.6/Grouped,0/Paired}{
+    \node[left] at (-1,\y) {\labeltext};
+    \foreach \n in {0,...,63}
+      \fill[AlgebraBlue!19] (\n,\y-.28) rectangle ++(.89,.56);}
+  \foreach \n in {48,...,63}
+    \fill[TrickPurple] (\n,1.32) rectangle ++(.89,.56);
+  \foreach \k in {0,...,7}{
+    \fill[TrickPurple] (4*\k+1,-.28) rectangle ++(.89,.56);
+    \fill[TrickPurple] (62-4*\k,-.28) rectangle ++(.89,.56);}
+  \draw[DomainAmber,dashed,thick] (31.94,-.41) -- (31.94,2.04);
+  \node[above,DomainAmber] at (31.94,2.04) {Mean slot 31.5};
+  \foreach \n in {0,15,31,47,63} \node[below] at (\n+.45,-.38) {\n};
+  \node at (32,-1.43) {\textcolor{AlgebraBlue}{48 signal slots in light blue}
+    \quad / \quad \textcolor{TrickPurple}{16 reference slots in purple}};
+\end{tikzpicture}
+
+% E2-011 | Chance of any false alarm with a one percent limit per channel
+\begin{tikzpicture}[x=.113cm,y=5cm]
+  \foreach \iy/\pct in {0/0,.2/20,.4/40,.6/60}{
+    \draw[Ink!18] (0,\iy) -- (100,\iy);
+    \node[left] at (0,\iy) {\pct\%};}
+  \draw (0,.68) -- (0,0) -- (100,0);
+  \foreach \ix in {0,20,...,100} \draw (\ix,0) -- ++(0,-.018) node[below]{\ix};
+  \draw[AlgebraBlue,very thick] plot coordinates {
+    (1,.01) (5,.04901) (10,.09562) (15,.13994) (20,.18209) (25,.22218)
+    (30,.26030) (35,.29655) (40,.33103) (45,.36381) (50,.39499) (55,.42465)
+    (60,.45284) (65,.47966) (70,.50516) (75,.52941) (80,.55248) (85,.57441)
+    (90,.59527) (95,.61510) (100,.63397)};
+  \draw[TrickPurple,dashed,thick] (69,0) -- (69,.50016);
+  \fill[TrickPurple] (69,.50016) circle (2.3pt);
+  \node[right,TrickPurple,align=left] at (70,.29) {Over 50\% at\\69 channels};
+  \fill[AlgebraBlue] (100,.63397) circle (2.3pt);
+  \node[above left,AlgebraBlue] at (100,.63397) {63.4\%};
+  \node[below] at (50,-.104) {Independent noise-only channels};
+\end{tikzpicture}

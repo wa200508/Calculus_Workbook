@@ -26,6 +26,14 @@ quick reference and standalone `calculus_quick_reference.tex`; its layout is in
 opening in a LaTeX editor. Keep content edits in Markdown and regenerate before
 committing. `scripts/book-preamble.tex` controls the typeset layout.
 
+On the electrical engineering branch, run `python3 scripts/build_receiver_review.py`
+with the PDF toolchain installed to create and check `build/receiver_review.pdf`.
+The excerpt and full book use the same receiver chapter, solution and hint
+generators. The print diagrams in `scripts/receiver-figures.tex` are embedded
+in the standalone TeX by problem ID. Check their data against the solutions
+when changing the measurement models. The review copy has its own linked
+cover and page numbers.
+
 The website shell lives in `site/`; styling and navigation are in
 `site/.vitepress/`. Generated pages, dependency folders, and build products are
 ignored by Git. Avoid committing credentials or local runtime folders.

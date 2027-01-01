@@ -14,15 +14,15 @@ measurement will change, then find the calculation that can settle the question.
 
 - **RF.** Compare a [center match](ELECTRICAL_ENGINEERING.md#e2-001--a-perfect-match-on-the-bench)
   and a [production tolerance](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band). What does the power reading hide?
-- **Circuit design.** In E2-003 and E2-004, trace the path of the current
+- **Circuit design.** In [E2-003](ELECTRICAL_ENGINEERING.md#e2-003--a-tone-that-lands-in-the-passband) and [E2-004](ELECTRICAL_ENGINEERING.md#e2-004--the-missing-buffer), trace the path of the current
   that charges the second capacitor. What changes if the buffer goes away?
-- **Fields.** In E2-005 and E2-006, draw the rings under a probe and mark
+- **Fields.** In [E2-005](ELECTRICAL_ENGINEERING.md#e2-005--a-source-panel-under-the-probe) and [E2-006](ELECTRICAL_ENGINEERING.md#e2-006--a-mesh-that-loses-the-electric-field), draw the rings under a probe and mark
   the ones a field solver samples. Which rings dominate as the probe moves closer?
-- **Signal processing.** In E2-007 and E2-008, draw the rotating voltages.
+- **Signal processing.** In [E2-007](ELECTRICAL_ENGINEERING.md#e2-007--a-quieter-trace-and-a-weaker-tone) and [E2-008](ELECTRICAL_ENGINEERING.md#e2-008--a-strong-neighbor-in-the-spectrum), draw the rotating voltages.
   When would you want them to cancel?
-- **Estimation.** In E2-009 and E2-010, separate shared interference
+- **Estimation.** In [E2-009](ELECTRICAL_ENGINEERING.md#e2-009--a-noisy-channel-worth-keeping) and [E2-010](ELECTRICAL_ENGINEERING.md#e2-010--a-calibration-that-drifts), separate shared interference
   from independent errors. Can changing the sampling order remove drift?
-- **Detection.** In E2-011 and E2-012, specify what counts as one false
+- **Detection.** In [E2-011](ELECTRICAL_ENGINEERING.md#e2-011--one-alarm-in-a-hundred-channels) and [E2-012](ELECTRICAL_ENGINEERING.md#e2-012--a-threshold-set-by-nearby-bins), specify what counts as one false
   alarm. What changes if you have to estimate the noise level too?
 
 ## Other experiments

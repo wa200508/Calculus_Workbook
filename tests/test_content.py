@@ -120,6 +120,20 @@ class ContentTests(unittest.TestCase):
                 title = groups['Problems'][link[1].upper()][0]
                 self.assertEqual(anchor, link[1] + '--' + title.lower().rstrip('?').replace(' ', '-'))
 
+    def test_receiver_excerpt_uses_book_problems_and_figures(self):
+        review = load('build_receiver_review')
+        source = (ROOT / 'ELECTRICAL_ENGINEERING.md').read_text()
+        excerpt = review.review_tex(source, 'test')
+        self.assertNotIn('@VERSION@', excerpt)
+        self.assertIn(content.worked_chapter_to_tex(source), excerpt)
+        self.assertIn(content.hints_to_tex(content.problem_sections(source)), excerpt)
+        figures = content.receiver_figures()
+        self.assertEqual(set(figures), {'E2-002', 'E2-004', 'E2-006', 'E2-007', 'E2-010', 'E2-011'})
+        for identifier, drawing in figures.items():
+            self.assertEqual(excerpt.count(drawing), 1, identifier)
+        for identifier in content.problem_sections(source)['Problems']:
+            self.assertIn(r'\hyperref[problem:' + identifier + ']', excerpt.split(r'\chapter{')[0])
+
     def test_numeric_comparisons_reject_nonfinite_values(self):
         # Load the actual comparison functions without executing each script's
         # top-level numerical suite a second time during the unit-test run.

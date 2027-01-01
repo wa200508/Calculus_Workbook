@@ -8,6 +8,8 @@
 - Follow the digitized signal through coherent averaging, leakage from
   nearby tones, combining two noisy channels, calibration drift, scan
   thresholds and detection with a measured noise reference.
+- Add six print diagrams and a standalone receiver review with a linked
+  contents page. Link the full book introduction to each receiver problem.
 
 ## Unreleased engineering draft · December 31, 2026
 

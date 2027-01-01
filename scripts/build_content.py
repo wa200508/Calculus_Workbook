@@ -381,7 +381,7 @@ def quick_reference_for_book(sheet):
 # check or isolated discussion on a fresh page. Reserve space, allowing a
 # natural break if the preceding material later becomes shorter.
 CLOSING_STEPS = {
-    'E2-002': 4, 'E2-003': 4, 'E2-004': 5,
+    'E2-001': 3, 'E2-002': 4, 'E2-003': 4, 'E2-004': 5,
     'E2-007': 5, 'E2-008': 5, 'E2-009': 4, 'E2-010': 4,
     'E2-011': 4, 'E2-012': 4,
     'D4-004': 5, 'D4-006': 5, 'D4-007': 5, 'D4-014': 6,
@@ -392,9 +392,26 @@ CLOSING_STEPS = {
 }
 
 
+def receiver_figures():
+    """Embed the drawings in the standalone source, grouped by problem ID."""
+    source = (ROOT / 'scripts/receiver-figures.tex').read_text()
+    parts = re.split(rf'^% ({PROBLEM_ID}) \| (.+)\n', source, flags=re.M)
+    drawings = {}
+    for i in range(1, len(parts), 3):
+        identifier, title, picture = parts[i:i+3]
+        drawings[identifier] = '\n'.join([
+            r'\par\bigskip\noindent\begin{minipage}{\linewidth}',
+            r'\centering\sffamily\color{Ink}',
+            r'{\bfseries ' + tex_inline(title) + r'\par}\medskip\small',
+            picture.strip(), r'\end{minipage}\par',
+        ])
+    return drawings
+
+
 def worked_chapter_to_tex(text):
     """Keep each statement and its solution together in the printed edition."""
     groups = problem_sections(text)
+    figures = receiver_figures() if 'E2-001' in groups['Problems'] else {}
     output = [r'\begingroup\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}']
     for number, (identifier, (title, prompt)) in enumerate(groups['Problems'].items()):
         if number:
@@ -409,6 +426,8 @@ def worked_chapter_to_tex(text):
             markdown_to_tex('# Solution\n\n' + groups['Complete solutions'][identifier][1],
                             closing_step=CLOSING_STEPS.get(identifier)),
         ])
+        if identifier in figures:
+            output.append(figures[identifier])
     output.append(r'\endgroup')
     # Chapter bibliographies belong after the calculations, not inside the last solution.
     references = re.search(r'^## Application references\s*\n(.*)', text, flags=re.M | re.S)
