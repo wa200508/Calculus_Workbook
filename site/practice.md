@@ -1,8 +1,10 @@
 # Mixed problem sets
 
-Choose any of the 68 problems below. Each opens with its statement and three
-hints you can reveal one at a time. The worked solution explains the choice of
-method, shows the algebra, and checks the result against the original question.
+[Browse all 68 problems](#all-68-mixed-problems) · [24 reference exercises](/reference-exercises) · [Print the full set](/downloads#print-by-problem)
+
+Open a problem to work online with three hints and a hidden solution.
+For paper practice, choose **Worksheet PDF** for the question and writing
+space or **Book PDF with solution** for the original pages.
 
 Keep the [quick reference](/generated/quick-reference) nearby, or consult the
 [methods reference](/generated/methods) for the assumptions behind a rule.

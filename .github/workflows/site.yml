@@ -30,6 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install PDF and worksheet tools
+        run: |
+          python3 -m pip install -r requirements-print.txt
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk lmodern texlive-latex-extra texlive-fonts-recommended poppler-utils
       - run: pnpm install --frozen-lockfile
       - name: Determine the Pages path
         shell: bash

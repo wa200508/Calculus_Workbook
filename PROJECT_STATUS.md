@@ -1,6 +1,16 @@
 # Project status
 
-Updated December 30, 2026. The first beta is [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+Updated January 1, 2027. The first beta is [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+
+## Printing from the practice pages
+
+The [practice index](https://wa200508.github.io/Calculus_Workbook/practice.html)
+and [reference exercises](https://wa200508.github.io/Calculus_Workbook/reference-exercises.html)
+offer a statement-only worksheet and the corresponding typeset book pages
+for every problem. [Print downloads](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
+include all worksheets and the complete book as 95 numbered PDFs. A local
+rendering comparison matched all 234 assembled pages to the compiled book.
+The beta tag and its release assets are unchanged.
 
 ## Current manuscript
 
@@ -33,7 +43,7 @@ since alpha.7 to their published IDs.
 
 ## Verification
 
-- All 23 automated tests and 1,445 maintained numerical comparisons passed.
+- All 27 automated tests and 1,445 maintained numerical comparisons passed.
   The comparisons supplement the mathematical arguments.
 - Both PDFs compiled. The print checks matched the 609 numbered solution
   steps and all 276 hints to the manuscript, verified the running headers

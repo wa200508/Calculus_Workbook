@@ -10,7 +10,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "content": "python3 scripts/build_content.py",
+    "content": "python3 scripts/build_content.py && python3 scripts/build_print.py",
     "dev": "pnpm content && vitepress dev site --host 127.0.0.1",
     "build": "pnpm content && node --max-old-space-size=6144 node_modules/vitepress/bin/vitepress.js build site",
     "preview": "vitepress preview site --host 127.0.0.1",

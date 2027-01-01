@@ -14,6 +14,26 @@ four-page reference is available separately for printing.
 - [Read the complete book online](/generated/book)
 - [Read the quick reference online](/generated/quick-reference)
 
+## Print by problem
+
+Open a [mixed problem](/practice) or a [reference exercise](/reference-exercises)
+to download a single worksheet or the original book pages with the solution.
+
+- <a :href="withBase('/downloads/print/worksheets.pdf')" download>All 92 worksheets in one PDF</a> · One question per page, with writing space and no answers.
+- <a :href="withBase('/downloads/print/workbook-in-order.zip')" download>Complete book in numbered PDF files (ZIP)</a> · Includes the 92 worked problems and all three sections below.
+
+### Assemble a printed copy
+
+Keep the **Book PDF with solution** files. Their four-digit prefixes give the
+order of the pages in the PDF, counting the cover as page one. The printed
+page numbers start later. To complete the book, add these three files once.
+
+<!--@include: ./generated/print-sections.inc-->
+
+Sort the files by name and print in that order. For double-sided printing,
+combine the files before printing to avoid blank backs between problems.
+Use the [full PDF](#first-beta-edition) for continuous bookmarks and links.
+
 ## Editable files
 
 The following files are generated from the manuscript used for this site.

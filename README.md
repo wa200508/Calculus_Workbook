@@ -1,5 +1,21 @@
 # Calculus: A Worked Review
 
+## [Open the interactive workbook →](https://wa200508.github.io/Calculus_Workbook/practice.html)
+
+[68 mixed problems](https://wa200508.github.io/Calculus_Workbook/practice.html#all-68-mixed-problems) ·
+[24 reference exercises](https://wa200508.github.io/Calculus_Workbook/reference-exercises.html) ·
+[Read the full book](https://wa200508.github.io/Calculus_Workbook/generated/book.html) ·
+[Print the full set](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
+
+Open any problem, such as [D4-001](https://wa200508.github.io/Calculus_Workbook/problems/d4-001.html),
+and choose **Worksheet PDF** to work by hand without seeing the answer.
+Choose **Book PDF with solution** to keep the original typeset pages.
+The [numbered ZIP](https://wa200508.github.io/Calculus_Workbook/downloads/print/workbook-in-order.zip)
+includes all 92 worked problems and the three remaining sections. Sort by
+filename to assemble the complete book in order.
+
+## About the workbook
+
 A graduate workbook for readers who have studied calculus. The 68 mixed
 problems ask you to choose a method, carry out the calculation and check
 where the answer holds. Another 24 exercises focus on individual rules.
@@ -11,8 +27,6 @@ Each problem has three hints and a worked solution.
 [Quick reference PDF · 4 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_quick_reference.pdf) ·
 [Release notes](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1)
 
-[Read the complete book online](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
-or [practice with the answers hidden](https://wa200508.github.io/Calculus_Workbook/practice.html).
 The [December review](docs/EDITORIAL_REVIEW_2026-12-29.md) covers the mathematics,
 prose, print layout and practice pages. Errors may remain. When reporting a
 correction, please include the problem ID, step number and edition.
@@ -21,9 +35,12 @@ correction, please include the problem ID, step number and edition.
 
 ## Preview locally
 
-Requirements: Node.js 22+, Python 3.10+, and pnpm 10.11.0.
+Local builds use Node.js 22+, Python 3.10+, pnpm 10.11.0 and
+[LaTeX with latexmk](docs/DEVELOPMENT.md#printable-problems).
+GitHub Actions installs the tools and publishes the site on pushes to main.
 
 ```sh
+python3 -m pip install -r requirements-print.txt
 pnpm install --frozen-lockfile
 pnpm dev
 ```

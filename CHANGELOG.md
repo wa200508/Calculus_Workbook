@@ -1,5 +1,10 @@
 # Development log
 
+## Unreleased · January 1, 2027
+
+- Link the practice index at the top of the README and provide two PDF downloads for every problem. The worksheet leaves space to work by hand. The original pages include the worked solution.
+- Add a combined worksheet PDF and a ZIP with all workbook pages in print order. Generate and check the files in the GitHub Pages build.
+
 ## 0.4.0-beta.1 — December 30, 2026
 
 The first beta collects all 92 worked problems and the corrections below.
