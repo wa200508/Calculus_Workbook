@@ -1,5 +1,11 @@
 # Calculus for engineering graduates
 
+[Review the six new problems · 16-page PDF](docs/review-copies/5962098/engineering-review.pdf) ·
+[Read the full engineering draft · 247-page PDF](docs/review-copies/5962098/engineering-workbook.pdf)
+
+Both PDFs use revision `5962098`. The short copy includes a reading guide,
+worked solutions, hints and a page of plots for offline review.
+
 On the `for-engineers` branch, begin with [the test stand](ENGINEERING.md).
 A cold fixture passes its first heating test. Can the line repeat that test
 every ten seconds? If the line cannot slow down, how else could the operator

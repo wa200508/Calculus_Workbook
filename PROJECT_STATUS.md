@@ -1,6 +1,6 @@
 # Project status
 
-## Engineering draft on `for-engineers` · December 31, 2026
+## Engineering draft on `for-engineers` · January 1, 2027
 
 The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 through
 E1-006. The draft has 74 mixed problems and 24 reference exercises. The
@@ -20,8 +20,10 @@ The interactive test stand lets readers compare the model with their
 predictions for each pair. The branch passed 30 Python tests, three
 JavaScript tests, the 1,445 existing numerical comparisons and production
 checks on 122 HTML pages with 14,760 rendered expressions. Browser tests
-covered the six practice pages and the interactive controls. The branch
-has a local preview only. The published site continues to track main.
+covered the six practice pages and the interactive controls. The published
+site continues to track main. [PDFs of revision 5962098](docs/review-copies/5962098/)
+include the full draft and a 16-page excerpt with its own pagination, hints
+and offline comparisons of the three models.
 
 ## Original edition · December 30, 2026
 
