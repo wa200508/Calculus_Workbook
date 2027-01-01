@@ -382,6 +382,8 @@ def quick_reference_for_book(sheet):
 # natural break if the preceding material later becomes shorter.
 CLOSING_STEPS = {
     'E2-002': 4, 'E2-003': 4, 'E2-004': 5,
+    'E2-007': 5, 'E2-008': 5, 'E2-009': 4, 'E2-010': 4,
+    'E2-011': 4, 'E2-012': 4,
     'D4-004': 5, 'D4-006': 5, 'D4-007': 5, 'D4-014': 6,
     'D3-001': 5, 'D3-002': 4, 'D3-003': 5, 'D3-004': 4,
     'D3-007': 5, 'D3-011': 5, 'D3-014': 6, 'D3-017': 8,

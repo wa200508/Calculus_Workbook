@@ -18,6 +18,12 @@ and trials with electrical engineering readers are pending.
 | E2-004 | Interstage loading | Two node balances give the loaded gain. Input admittance including the second branch checks both gains and brackets the crossings. |
 | E2-005 | CEM potential | Integrate the radial kernel through its integrable surface limit. Midpoint rings check two point-model errors and the surface value. |
 | E2-006 | CEM field | Integrating the inner rings exposes noncommuting limits. Coarse and refined midpoint sums, partial radii and potential differences check the field. |
+| E2-007 | Digital averaging | Paired projections bound gain over a continuous frequency interval. Direct sums at integer offsets check amplitude, phase and a null. |
+| E2-008 | Spectral leakage | A shifted sum gives the taper response. Time samples check two spacings, unit gain and squared weights. |
+| E2-009 | Shared pickup | Minimize the noise variance under unit gain. Enumerating independent two-point sources checks constrained and free weights. |
+| E2-010 | Calibration | Balance the marginal variance reductions and match mean times. All 63 counts and three drift examples check the schedule. |
+| E2-011 | Scan alarms | Apply the quiet-scan probability to the normal tail. Numerical integration checks both thresholds, detection and the union bound design. |
+| E2-012 | Fluctuating reference | Integrate the radial density and average conditional tails. Quadrature against the reference sum density checks both multipliers and signal detection. |
 
 ## Engineering draft
 

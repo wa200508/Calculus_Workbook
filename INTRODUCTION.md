@@ -18,6 +18,12 @@ measurement will change, then find the calculation that can settle the question.
   that charges the second capacitor. What changes if the buffer goes away?
 - **Fields.** In E2-005 and E2-006, draw the rings under a probe and mark
   the ones a field solver samples. Which rings dominate as the probe moves closer?
+- **Signal processing.** In E2-007 and E2-008, draw the rotating voltages.
+  When would you want them to cancel?
+- **Estimation.** In E2-009 and E2-010, separate shared interference
+  from independent errors. Can changing the sampling order remove drift?
+- **Detection.** In E2-011 and E2-012, specify what counts as one false
+  alarm. What changes if you have to estimate the noise level too?
 
 ## Other experiments
 

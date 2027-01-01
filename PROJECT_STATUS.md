@@ -3,8 +3,9 @@
 ## Electrical engineering draft on `for-engineers` · January 1, 2027
 
 The [receiver](ELECTRICAL_ENGINEERING.md) now opens the mixed sets.
-E2-001 through E2-006 add RF design, anti-alias filtering and numerical
-field calculations. The draft contains 80 mixed problems and 24 reference
+E2-001 through E2-012 cover RF design, anti-alias filtering, numerical
+field calculations, digital signal processing, measurement, estimation
+and detection. The draft contains 86 mixed problems and 24 reference
 exercises. The [review ledger](docs/BETA_REVIEW.md#receiver-problems)
 separates these new derivations from the earlier reviews. The engineering
 branch preserves the original beta tag and the four-page quick reference.

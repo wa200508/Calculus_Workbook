@@ -62,12 +62,12 @@
 \vspace{0.15in}
 {\sffamily\LARGE for electrical engineers\par}
 \vspace{0.45in}
-{\Large From an RF measurement\par}
-{\Large to a design decision\par}
+{\Large From RF matching\par}
+{\Large to signal detection\par}
 \vfill
 {\sffamily\large Engineering draft\par}
 \medskip
-80 mixed problems and 24 reference exercises with worked solutions.\\
+86 mixed problems and 24 reference exercises with worked solutions.\\
 Based on v0.4.0-beta.1, January 1, 2027.\\
 The four-page quick reference is also available separately.
 \end{titlepage}
@@ -91,6 +91,9 @@ measurement will change, then find the calculation that can settle the question.
 \item \textbf{RF.} Compare a \hyperref[problem:E2-001]{center match} and a \hyperref[problem:E2-002]{production tolerance}. What does the power reading hide?
 \item \textbf{Circuit design.} In E2-003 and E2-004, trace the path of the current that charges the second capacitor. What changes if the buffer goes away?
 \item \textbf{Fields.} In E2-005 and E2-006, draw the rings under a probe and mark the ones a field solver samples. Which rings dominate as the probe moves closer?
+\item \textbf{Signal processing.} In E2-007 and E2-008, draw the rotating voltages. When would you want them to cancel?
+\item \textbf{Estimation.} In E2-009 and E2-010, separate shared interference from independent errors. Can changing the sampling order remove drift?
+\item \textbf{Detection.} In E2-011 and E2-012, specify what counts as one false alarm. What changes if you have to estimate the noise level too?
 
 \end{itemize}
 \section{Other experiments}
@@ -1914,6 +1917,388 @@ At \(q=0.9F(u)\) this gives \(s\approx0.00986\) for the test height. Thus 90 per
 \]
 
 which reproduces the field and its sign. For a triangular panel, I4-006 asks where the same concentration invalidates a pointwise limit.
+\clearpage
+\section{E2-007 --- A quieter trace and a weaker tone}
+\label{problem:E2-007}
+\markright{E2-007}
+{\small Hints: page~\pageref{hints:E2-007}.}\par\medskip
+
+A receiver removes the nominal carrier and averages the remaining complex samples. A longer average makes the noise trace quieter. Can it also erase the tone?
+
+\textbf{Objects and dependencies.} The in-phase and quadrature (I/Q) voltages form complex samples at \(F_s=64\,\mathrm{kHz}\). After mixing, the samples are
+\[
+z_n=A\exp(2\pi\mathrm{i}\,\Delta f\,n/F_s)+e_n,\qquad 0\le n<N.
+\]
+
+The initial voltage \(A\ne0\) is complex. The residual frequency \(\Delta f\) is real and constant over the record, with \(|\Delta f|\le250\,\mathrm{Hz}\). The independent complex errors have zero mean and \(\mathbb E|e_n|^2=\sigma^2>0\).
+
+Choose \(N\) from \(16,32,64,128\) to minimize the noise variance in the average. The magnitude of its expected value must retain at least \(95\) percent of \(|A|\) throughout the frequency range. Which time does its phase represent?
+\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}
+
+\par\Needspace{4\baselineskip}
+\textbf{Step 1 --- SETUP.} Let \(x=N\Delta f/F_s\) be the drift in cycles over \(N\) sample intervals. For the average \(\bar z\),
+\[
+\mathbb E\bar z=A D_N(x),\qquad
+D_N(x)=\frac1N\sum_{n=0}^{N-1}\exp(2\pi\mathrm{i}xn/N).
+\]
+
+The desired arrows turn by a fixed angle per sample. Independent errors have no preferred direction in the mean. Their cross terms vanish, giving
+\[
+\mathbb E|\bar z-\mathbb E\bar z|^2
+=\frac{1}{N^2}\sum_{n=0}^{N-1}\mathbb E|e_n|^2=\frac{\sigma^2}{N}.
+\]
+
+\par\Needspace{4\baselineskip}
+\begin{ChoiceStep}
+\textbf{Step 2 --- CHOICE.} The longest feasible record will win on noise. To check the signal, rotate the arrows together until the first and last make opposite angles with the real axis. The sideways components then cancel in pairs.
+
+\end{ChoiceStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{TrickPurple}
+\textbf{Step 3 --- TRICK.} Put \(r=\exp(2\pi\mathrm{i}x/N)\). Multiplying the sum by \(1-r\) cancels all interior terms. Using \(1-e^{2\mathrm{i}u}=-2\mathrm{i}e^{\mathrm{i}u}\sin u\) gives
+\[
+D_N(x)=\frac{1-r^N}{N(1-r)}
+=\exp\!\left(\mathrm{i}\pi x\frac{N-1}{N}\right)
+\frac{\sin(\pi x)}{N\sin(\pi x/N)}.
+\]
+
+\endgroup
+\par\Needspace{4\baselineskip}
+\begin{DomainStep}
+\textbf{Step 4 --- DOMAIN.} For \(x\) an integer multiple of \(N\), the original average gives \(D_N=1\). Other integer drifts give zero. Here \(|x|\le1/2\), so no null occurs. The sine ratio is positive by continuity at zero. The phase of the mean is the signal phase at \((N-1)/(2F_s)\), midway between the first and last samples.
+
+\end{DomainStep}
+\par\Needspace{21\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 5 --- ALGEBRA.} For \(a_n=2\pi(n-(N-1)/2)/N\) the rotated mean response is the real average of \(\cos(a_n x)\). On \(0\le x\le1/2\) each term has slope
+\[
+\frac{d}{dx}\left(\cos(a_n x)\right)=-a_n\sin(a_n x)\le0
+\]
+
+since \(|a_n x|<\pi/2\). The response is even. Thus the edge \(|x|=N/256\) gives the minimum for each record. In increasing order of \(N\) the retained fractions are
+\[
+0.99361,\qquad 0.97452,\qquad 0.90034,\qquad 0.63664.
+\]
+
+Choose \(N=32\). The variance is \(\sigma^2/32\) and the midpoint is \(242.1875\,\mu\mathrm{s}\) after the first sample.
+
+\endgroup
+\par\Needspace{4\baselineskip}
+\textbf{Step 6 --- CHECK.} At zero drift all four records retain the full tone. At \(250\,\mathrm{Hz}\) a record of \(256\) samples would trace a full circle and cancel it exactly. In \hyperref[problem:E2-008]{E2-008} that cancellation becomes useful when the turning arrows belong to another tone.
+\clearpage
+\section{E2-008 --- A strong neighbor in the spectrum}
+\label{problem:E2-008}
+\markright{E2-008}
+{\small Hints: page~\pageref{hints:E2-008}.}\par\medskip
+
+The wanted tone now sits exactly at the center of the measurement bin. A neighboring tone has ten times its voltage amplitude. An engineer suggests giving less weight to the ends of the record. Will that keep the neighbor's contribution below \(0.30\) times the wanted amplitude?
+
+\textbf{Objects and dependencies.} Take \(N=32\) complex samples at \(F_s=64\,\mathrm{kHz}\). One bin spans \(F_s/N\). Let \(A,B\) be fixed complex voltages with \(|B|=10|A|>0\). For integer \(0\le n<N\) let
+\[
+z_n=A+B\exp(2\pi\mathrm{i}xn/N)+e_n,\qquad
+T=\frac1N\sum_{n=0}^{N-1} w_n z_n .
+\]
+
+The errors are independent with zero mean and \(\mathbb E|e_n|^2=\sigma^2\). Compare \(w_n=1\) with the periodic taper \(w_n=1-\cos(2\pi n/N)\). Test a separation of \(4500\,\mathrm{Hz}\), then move the neighbor to exactly one bin away. Compare the noise variances at equal gain for the wanted tone.
+\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}
+
+\par\Needspace{4\baselineskip}
+\textbf{Step 1 --- SETUP.} A bin is \(2000\,\mathrm{Hz}\) wide, so the first separation is \(x=2.25\). Write \(D(x)=N^{-1}\sum_{n=0}^{N-1}\exp(2\pi\mathrm{i}xn/N)\). Equal weights give \(\mathbb E T=A+B D(x)\). Measure the unwanted contribution by \(|B D(x)|\), independently of its phase relative to \(A\).
+
+\par\Needspace{4\baselineskip}
+\begin{ChoiceStep}
+\textbf{Step 2 --- CHOICE.} The taper is a constant minus a cosine. Resolve the cosine into two rotating waves. Each moves the neighbor by one bin, so we can use three copies of the same response.
+
+\end{ChoiceStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{TrickPurple}
+\textbf{Step 3 --- TRICK.} With \(u=2\pi n/N\), multiplication gives
+\[
+(1-\cos u)e^{\mathrm{i}xu}
+=e^{\mathrm{i}xu}-\tfrac12 e^{\mathrm{i}(x-1)u}-\tfrac12 e^{\mathrm{i}(x+1)u}.
+\]
+
+The tapered response is \(W(x)=D(x)-[D(x-1)+D(x+1)]/2\). A full turn sums to zero, so \(D(\pm1)=0\) and \(W(0)=D(0)=1\). Both estimates preserve the wanted voltage.
+
+\endgroup
+\par\Needspace{4\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 4 --- ALGEBRA.} For these noninteger arguments sum the geometric series using \(D(x)=(1-e^{2\pi\mathrm{i}x})/[32(1-e^{2\pi\mathrm{i}x/32})]\). This gives
+\[
+\begin{aligned}
+D(1.25)&\simeq0.14231+0.11106\mathrm{i},\\
+D(2.25)&\simeq0.08521+0.05396\mathrm{i},\\
+D(3.25)&\simeq0.06292+0.03167\mathrm{i},\\
+W(2.25)&\simeq-0.01741-0.01741\mathrm{i}.
+\end{aligned}
+\]
+
+The respective contributions in units of \(|A|\) are \(10|D|\simeq1.009\) and \(10|W|\simeq0.246\). Only the taper meets the requirement at this separation.
+
+\endgroup
+\par\Needspace{21\baselineskip}
+\begin{DomainStep}
+\textbf{Step 5 --- DOMAIN.} At one bin, \(D(1)=D(2)=0\) but \(D(0)=1\). The taper moves half the unwanted amplitude directly into the measurement, giving \(W(1)=-1/2\). The contributions are now zero and \(5|A|\). An exact null is valuable only to the extent that the frequency separation stays there.
+
+\end{DomainStep}
+\par\Needspace{4\baselineskip}
+\textbf{Step 6 --- CHECK.} Independence gives \(\mathbb E|T-\mathbb E T|^2=\sigma^2\sum_n w_n^2/N^2\). For the taper,
+\[
+\sum_{n=0}^{N-1}(1-\cos u_n)^2
+=\sum_{n=0}^{N-1}\left(\tfrac32-2\cos u_n+\tfrac12\cos(2u_n)\right)
+=\tfrac32 N,\qquad u_n=2\pi n/N .
+\]
+
+The cosines complete one and two turns. The noise variance rises from \(\sigma^2/N\) to \(3\sigma^2/(2N)\). Reducing leakage at \(2.25\) bins costs half again as much noise power. The force loggers in E1-004 also give different rejection at the same delay by changing the weights.
+\clearpage
+\section{E2-009 --- A noisy channel worth keeping}
+\label{problem:E2-009}
+\markright{E2-009}
+{\small Hints: page~\pageref{hints:E2-009}.}\par\medskip
+
+Two calibrated receiver channels measure the same voltage. The second has more noise and picks up twice as much interference from a shared supply. Is there any reason to keep it connected?
+
+\textbf{Objects and dependencies.} Use numerical voltages in millivolts and variances in squared millivolts. For a fixed unknown real signal \(s\) the simultaneous readings are
+\[
+X_1=s+Z+n_1,\qquad X_2=s+2Z+n_2 .
+\]
+
+The real random variables \(Z,n_1,n_2\) are independent and have zero mean. Their variances are \(4,1,1\), respectively. A digital combiner can use any fixed real coefficients.
+
+Find the linear estimate with minimum variance among estimates unbiased for every \(s\). Compare it with the best nonnegative combination and with exact rejection of \(Z\). How would the design change if the supply contribution were an unknown constant during the experiment?
+\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}
+
+\par\Needspace{4\baselineskip}
+\textbf{Step 1 --- SETUP.} For real weights \(w,v\), \(\mathbb E(wX_1+vX_2)=(w+v)s\). Unit signal gain requires \(v=1-w\). Thus
+\[
+\widehat s=wX_1+(1-w)X_2
+=s+(2-w)Z+w n_1+(1-w)n_2.
+\]
+
+\par\Needspace{4\baselineskip}
+\begin{ChoiceStep}
+\textbf{Step 2 --- CHOICE.} The second channel also measures the disturbance. Subtracting some of that reading can remove pickup while increasing the contribution from its private noise. Track the three independent sources separately. Counting the two copies of \(Z\) as independent would lose the cancellation.
+
+\end{ChoiceStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 3 --- ALGEBRA.} The variance at fixed \(s\) is
+\[
+\begin{aligned}
+V(w)&=4(2-w)^2+w^2+(1-w)^2\\
+&=6w^2-18w+17=6(w-3/2)^2+7/2,\\
+\frac{d}{dw}\left(V(w)\right)&=12w-18.
+\end{aligned}
+\]
+
+The positive square gives the unique minimum at \(w=3/2\). The estimate \(1.5X_1-0.5X_2\) has variance \(3.5\,\mathrm{mV}^2\). It keeps half the original supply amplitude and pays \(2.5\,\mathrm{mV}^2\) in private noise.
+
+\endgroup
+\par\Needspace{21\baselineskip}
+\begin{DomainStep}
+\textbf{Step 4 --- DOMAIN.} Nonnegative weights restrict \(w\) to \([0,1]\). The variance decreases up to the right endpoint. Use channel 1 alone for variance \(5\,\mathrm{mV}^2\), compared with \(17\,\mathrm{mV}^2\) for channel 2 alone. Exact rejection requires \(w=2\). The supply disappears, but \(2n_1-n_2\) also has variance \(5\,\mathrm{mV}^2\).
+
+If \(Z=z\) is fixed and unknown, the bias at a given \(z\) is \((2-w)z\). Unbiasedness for all \(s,z\) forces exact rejection. The statistical optimum depended on being able to average over supply fluctuations.
+
+\end{DomainStep}
+\par\Needspace{4\baselineskip}
+\textbf{Step 5 --- CHECK.} The difference \(X_1-X_2\) contains no signal. Any further weight change adds a multiple of this difference. At the optimum the covariance of the error with that direction is
+\[
+\operatorname{Cov}\left(\tfrac12 Z+\tfrac32 n_1-\tfrac12 n_2,
+-Z+n_1-n_2\right)=-2+\tfrac32+\tfrac12=0.
+\]
+
+An adjustment by \(h(X_1-X_2)\) can therefore only add \(6h^2\) to the variance. In \hyperref[problem:E2-010]{E2-010} a single channel must measure its own disturbance at other times.
+\clearpage
+\section{E2-010 --- A calibration that drifts}
+\label{problem:E2-010}
+\markright{E2-010}
+{\small Hints: page~\pageref{hints:E2-010}.}\par\medskip
+
+A switch connects one readout either to a signal or to a zero reference. The signal path is noisier. How much of a 64-slot record should the reference occupy? The technician proposes taking all reference readings at the end.
+
+\textbf{Objects and dependencies.} There is one real reading per equally spaced slot \(j=0,\ldots,63\). Values are in millivolts. A signal reading is \(s+b_j+e_j\) and a reference reading is \(b_j+e_j\), with \(s\) constant. Independent zero-mean errors have standard deviation \(3\) on signal and \(1\) on reference. The switch settles within each slot. Report the difference between the two sample means.
+
+First take \(b_j=b_0\) and minimize the variance over the integer number \(n\) of signal slots. Then let \(b_j=b_0+d j\) for unknown real \(b_0,d\). Calculate the bias of the proposed order at \(d=0.010\) millivolts per slot. Keep the optimal counts and give an explicit schedule that cancels every linear drift.
+\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}
+
+\par\Needspace{4\baselineskip}
+\textbf{Step 1 --- SETUP.} Let \(S\) and \(R\) be the signal and reference slot sets, of sizes \(n\) and \(64-n\). Write the estimate and its expectation as
+\[
+\widehat s=\frac1n\sum_{j\in S}Y_j-\frac1{64-n}\sum_{j\in R}Y_j,
+\qquad
+\mathbb E\widehat s=s+\bar b_S-\bar b_R ,
+\]
+
+where \(Y_j\) denotes the reading. A constant offset cancels. Independent errors contribute variance
+\[
+V(n)=n\frac{9}{n^2}+(64-n)\frac{1}{(64-n)^2}
+=\frac9n+\frac1{64-n}.
+\]
+
+\par\Needspace{4\baselineskip}
+\begin{ChoiceStep}
+\textbf{Step 2 --- CHOICE.} Moving one slot to the signal side improves that mean and worsens the reference mean. Balance the two rates of change before checking the integer counts. Equal time would make sense for equal noise levels.
+
+\end{ChoiceStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 3 --- ALGEBRA.} Continue the expression to a real allocation \(0<x<64\). At a stationary point,
+\[
+\begin{aligned}
+\frac{d}{dx}\left(V(x)\right)&=-\frac9{x^2}+\frac1{(64-x)^2}=0,\\
+\frac3x&=\frac1{64-x},\qquad 3(64-x)=x .
+\end{aligned}
+\]
+
+Both denominators are positive. The second derivative \(18/x^3+2/(64-x)^3\) is positive everywhere on this interval. The continuous minimum \(48\) is feasible. Use \(48\) signal readings and \(16\) references. The variance is \(9/48+1/16=0.25\,\mathrm{mV}^2\), down from \(10/32=0.3125\,\mathrm{mV}^2\) at equal allocation.
+
+\endgroup
+\par\Needspace{21\baselineskip}
+\begin{DomainStep}
+\textbf{Step 4 --- DOMAIN.} With a ramp the bias becomes \(d(\bar j_S-\bar j_R)\). In the proposed order the mean slots are \(47/2=23.5\) and \((48+63)/2=55.5\). The bias is \(-32d=-0.320\,\mathrm{mV}\) for the stated drift. A later, higher reference makes the reported signal too low.
+
+\end{DomainStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 5 --- ALGEBRA.} Pair each slot \(j\) in the first half with \(63-j\). Every pair has mean slot \(31.5\). Assign eight pairs to the reference using
+\[
+\{4k+1,\ 62-4k\},\qquad k=0,1,\ldots,7.
+\]
+
+Use the other 24 pairs for the signal. Each mean now samples the same average offset \(b_0+31.5d\). The error variances and counts are unchanged.
+
+\endgroup
+\par\Needspace{4\baselineskip}
+\textbf{Step 6 --- CHECK.} The first reference pair is \((1,62)\) and the last is \((29,34)\). The schedule has one reference in each block of four. It removes every affine drift and keeps the \(0.50\,\mathrm{mV}\) standard deviation. Quadratic drift depends on mean squared times, which this symmetry alone does not equalize.
+\clearpage
+\section{E2-011 --- One alarm in a hundred channels}
+\label{problem:E2-011}
+\markright{E2-011}
+{\small Hints: page~\pageref{hints:E2-011}.}\par\medskip
+
+A single channel passes a false-alarm test at one percent. The receiver scans 100 channels and lights one indicator if any channel crosses threshold. With no signal anywhere, how often will the light come on?
+
+\textbf{Objects and dependencies.} In each channel use a real voltage estimate \(Y\) in millivolts. Assume Gaussian errors with known standard deviation \(\sigma=0.50\,\mathrm{mV}\). The mean is zero under noise alone and \(s=2.50\,\mathrm{mV}\) in a channel with a known positive signal. Declare a detection if \(Y>t\). For the scan, assume independent channel errors and a common real threshold \(t\).
+
+Find the threshold that maximizes the probability of detecting the signal in its own channel subject to a one percent false-alarm limit, first for a single test and then for an entire noise-only scan. Compare detection probabilities. Give a conservative scan design if independence is uncertain. You may use a normal quantile calculator.
+\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}
+
+\par\Needspace{4\baselineskip}
+\textbf{Step 1 --- SETUP.} Write the upper tail of a standard normal variable as
+\[
+Q(z)=\int_z^\infty\phi(u)\,du,\qquad
+\phi(u)=\frac{1}{\sqrt{2\pi}}e^{-u^2/2}.
+\]
+
+With \(z=t/\sigma\), a noise-only channel crosses with probability \(p=Q(z)\). In an active channel the probability is \(P_D=Q(z-s/\sigma)=Q(z-5)\).
+
+\par\Needspace{4\baselineskip}
+\begin{ChoiceStep}
+\textbf{Step 2 --- CHOICE.} Increasing \(t\) reduces both probabilities. In fact the fundamental theorem of calculus gives
+\[
+\frac{d}{dt}\left(Q((t-s)/\sigma)\right)
+=-\frac1{\sigma}\phi((t-s)/\sigma)<0.
+\]
+
+The smallest allowed threshold gives the largest detection probability. A quiet scan requires every channel to be quiet. For \(m\) independent noise channels,
+\[
+P_{\rm FA,scan}=1-(1-p)^m .
+\]
+
+\end{ChoiceStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 3 --- ALGEBRA.} Set that expression equal to \(0.01\) and solve for the allowable tail probability and threshold.
+\[
+p_m=1-0.99^{1/m},\qquad z_m=Q^{-1}(p_m),\qquad t_m=\sigma z_m .
+\]
+
+For a numerical evaluation, bisect \([0,5]\) for each \(z_m\). At a midpoint \(u\), increase the lower endpoint if \(Q(u)>p_m\) and decrease the upper endpoint otherwise. Use \(Q(u)=\tfrac12\operatorname{erfc}(u/\sqrt2)\). After 24 steps the bracket is narrower than \(3\times10^{-7}\).
+
+\endgroup
+\par\Needspace{21\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 4 --- ALGEBRA.} With voltages in millivolts the results are
+\[
+\begin{array}{c|cccc}
+m&p_m&z_m&t_m&Q(z_m-5)\\ \hline
+1&0.0100000&2.32635&1.16317&0.99625\\
+100&0.000100498&3.71776&1.85888&0.90012
+\end{array}
+\]
+
+These last probabilities refer to the active channel. A false indication elsewhere in the scan does not count as finding the signal.
+
+\endgroup
+\par\Needspace{4\baselineskip}
+\begin{DomainStep}
+\textbf{Step 5 --- DOMAIN.} Shared interference can invalidate the product for a quiet scan. The union bound still gives \(P_{\rm FA,scan}\le100p\). Taking \(p=0.0001\) therefore suffices, with \(t=0.50\,Q^{-1}(0.0001)\simeq1.85951\,\mathrm{mV}\) for the stated marginal noise distribution.
+
+\end{DomainStep}
+\par\Needspace{4\baselineskip}
+\textbf{Step 6 --- CHECK.} Reusing the single-channel threshold gives \(1-0.99^{100}\simeq0.634\) under independence. The light would come on in most empty scans. The scale \(\sigma\) was known here. In \hyperref[problem:E2-012]{E2-012} the reference itself fluctuates.
+\clearpage
+\section{E2-012 --- A threshold set by nearby bins}
+\label{problem:E2-012}
+\markright{E2-012}
+{\small Hints: page~\pageref{hints:E2-012}.}\par\medskip
+
+The receiver now measures power. Its noise level changes between records, so a fixed voltage scale is unreliable. A designer substitutes the average of 16 empty frequency bins for the true mean noise power in a threshold formula. Does the one percent false-alarm claim survive?
+
+\textbf{Objects and dependencies.} Let \(Y=I^2+Q^2\) be a squared voltage, called power in normalized units. The real in-phase and quadrature components are independent centered Gaussians, each of variance \(P/2\) under noise alone. The unknown real \(P>0\) is constant within a record. In the signal case the total components remain independent centered Gaussians, each with variance \(10P/2\), modeling a fluctuating signal.
+
+The \(M=16\) reference powers \(Y_1,\ldots,Y_M\) follow the noise-only model independently of one another and of \(Y\) in both cases. Set \(T=M^{-1}\sum_{j=1}^M Y_j\). For one test, choose \(k>0\) in \(Y>kT\) so the false-alarm probability is \(0.01\) for every \(P\). Find the detection probability and compare with the threshold multiplier for known \(P\).
+\par\Needspace{6\baselineskip}\medskip{\large\bfseries Worked solution\par}
+
+\par\Needspace{4\baselineskip}
+\textbf{Step 1 --- SETUP.} Let \(B\) denote the mean power in the test bin, either \(P\) or \(10P\). Multiplying the two Gaussian densities gives the joint density \((\pi B)^{-1}\exp(-(i^2+q^2)/B)\) at voltage coordinates \((i,q)\). A threshold \(y\ge0\) selects the exterior of a circle.
+
+\par\Needspace{4\baselineskip}
+\begin{ChoiceStep}
+\textbf{Step 2 --- CHOICE.} Integrate around the circle first. Every angle has the same density at a fixed radius. The area element is \(r\,dr\,d\theta\), so
+\[
+\Pr(Y>y)=\frac{2}{B}\int_{\sqrt y}^\infty r e^{-r^2/B}\,dr
+=\int_{y/B}^\infty e^{-u}\,du=e^{-y/B},
+\qquad u=r^2/B .
+\]
+
+For known \(P\), the noise probability above \(kP\) is \(e^{-k}\), giving \(k_0=\ln 100\simeq4.60517\).
+
+\end{ChoiceStep}
+\par\Needspace{4\baselineskip}
+\begingroup\color{TrickPurple}
+\textbf{Step 3 --- TRICK.} For a measured reference, fix \(T\) first. Independence makes the conditional tail \(e^{-kT/B}\). Its average is
+\[
+\Pr(Y>kT)=\mathbb E \prod_{j=1}^M e^{-kY_j/(MB)}
+=\left(\mathbb E e^{-kY_1/(MB)}\right)^M.
+\]
+
+The noise density is the negative derivative of its tail. The single factor is
+\[
+\int_0^\infty \frac1P e^{-[1/P+k/(MB)]y}\,dy
+=\frac{1/P}{1/P+k/(MB)}=\frac{1}{1+kP/(MB)}.
+\]
+
+\endgroup
+\par\Needspace{21\baselineskip}
+\begingroup\color{AlgebraBlue}
+\textbf{Step 4 --- ALGEBRA.} For noise alone \(B=P\), so the scale cancels. With \(M=16\) the naive choice gives \((1+k_0/16)^{-16}\simeq0.01747\). Solve instead
+\[
+(1+k/M)^{-M}=0.01,\qquad
+k=M(100^{1/M}-1)\simeq5.33634.
+\]
+
+At \(B=10P\) the resulting detection probability is \((1+k/160)^{-16}\simeq0.59160\). A low reference occasionally lowers the threshold enough to admit noise. The convexity of \(e^{-kT/P}\) makes those excursions outweigh equally large upward fluctuations.
+
+\endgroup
+\par\Needspace{4\baselineskip}
+\begin{DomainStep}
+\textbf{Step 5 --- DOMAIN.} This is a one-bin guarantee. Correlation between tapered frequency bins can invalidate the product, and a strong neighbor can contaminate the reference. A deterministic tone changes the Gaussian mean and would require a different signal calculation.
+
+\end{DomainStep}
+\par\Needspace{4\baselineskip}
+\textbf{Step 6 --- CHECK.} As \(M\) increases, set \(h=1/M\). Then \(k=(e^{h\ln 100}-1)/h\to\ln 100\) by the derivative at zero. An increasingly stable reference recovers the known-power threshold.
 \endgroup
 
 \section{Application references}
@@ -1921,6 +2306,7 @@ which reproduces the field and its sign. For a triangular panel, I4-006 asks whe
 \begin{itemize}
 \item For the RF reflection convention, see Michael Steer, \href{https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/02%3A_Chapter_2/2.3%3A_Scattering_Parameters}{Scattering Parameters}. Here the reference impedance is real.
 \item For the axial disk field, see Oregon State University, \href{https://books.physics.oregonstate.edu/GSF/disk2.html}{The electric field of a uniform disk}. The disk here represents a prescribed numerical source panel.
+\item For the complementary error function used in the Gaussian tail calculation, see \href{https://dlmf.nist.gov/7.2}{NIST Digital Library of Mathematical Functions, Section 7.2}.
 \end{itemize}
 
 \chapter{Engineering decisions on a test stand}
@@ -11093,6 +11479,78 @@ Problem and worked solution: page~\pageref{problem:E2-006}.
 \item For each fixed nonzero sample radius, what happens to its contribution as the height tends to zero? Which radii are moving out of reach of the mesh?
 \item Integrate only to radius \(s=b\) first. The accumulated fraction reveals how the contributing region shrinks with \(u\).
 \item Try \(q=1-u/\sqrt{s^2+u^2}\). What does a step of equal size in \(q\) mean for the field? Invert this map at 90 percent of its final value.
+\end{enumerate}
+\end{minipage}\par
+\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\phantomsection
+{\large\bfseries E2-007 --- A quieter trace and a weaker tone\par}
+\label{hints:E2-007}
+Problem and worked solution: page~\pageref{problem:E2-007}.
+
+\begin{enumerate}
+\item Draw arrows for the first, middle and last samples. What stays aligned if the frequency error vanishes?
+\item Measure the drift in cycles over \(N\) sample intervals. Sum a geometric progression, then rotate the sum to the midpoint of the record.
+\item Pair samples equidistant from the midpoint. Over the specified range each pair loses forward projection as the drift grows. Compare this loss with the variance of the average.
+\end{enumerate}
+\end{minipage}\par
+\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\phantomsection
+{\large\bfseries E2-008 --- A strong neighbor in the spectrum\par}
+\label{hints:E2-008}
+Problem and worked solution: page~\pageref{problem:E2-008}.
+
+\begin{enumerate}
+\item Apply each set of weights to a constant. Does a change in the output come from changing the gain of the desired tone?
+\item Multiplication by a cosine produces two frequency shifts. Add the three complex responses before taking the magnitude.
+\item At one bin of separation, one of the shifted tones is constant. For the noise calculation, square the individual weights before adding.
+\end{enumerate}
+\end{minipage}\par
+\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\phantomsection
+{\large\bfseries E2-009 --- A noisy channel worth keeping\par}
+\label{hints:E2-009}
+Problem and worked solution: page~\pageref{problem:E2-009}.
+
+\begin{enumerate}
+\item What must the two coefficients add to if a constant input is to pass unchanged?
+\item Follow the shared supply term through the combiner. Combine its two amplitudes before computing its variance.
+\item After imposing unit signal gain, there is only one free weight. Compare its optimum with the weight that nulls the shared pickup.
+\end{enumerate}
+\end{minipage}\par
+\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\phantomsection
+{\large\bfseries E2-010 --- A calibration that drifts\par}
+\label{hints:E2-010}
+Problem and worked solution: page~\pageref{problem:E2-010}.
+
+\begin{enumerate}
+\item Subtracting the means removes a constant offset. How does the variance of each mean depend on the number of observations that went into it?
+\item Give the next slot to the path where it buys the larger reduction in variance. Where are the two marginal reductions equal in a continuous model?
+\item A ramp evaluated at the mean slot equals the mean of the ramp samples. Which slot pairs have their midpoint at the center of the record?
+\end{enumerate}
+\end{minipage}\par
+\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\phantomsection
+{\large\bfseries E2-011 --- One alarm in a hundred channels\par}
+\label{hints:E2-011}
+Problem and worked solution: page~\pageref{problem:E2-011}.
+
+\begin{enumerate}
+\item Count a scan with no false alarms. What has to happen in every channel?
+\item If the noise tail above threshold is \(p\), the chance of a quiet scan is \((1-p)^{100}\) under independence.
+\item Express the threshold in noise standard deviations. Under the signal model the standardized mean moves five units to the right. For dependent channels, bound the probability of a union by a sum.
+\end{enumerate}
+\end{minipage}\par
+\par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}
+\phantomsection
+{\large\bfseries E2-012 --- A threshold set by nearby bins\par}
+\label{hints:E2-012}
+Problem and worked solution: page~\pageref{problem:E2-012}.
+
+\begin{enumerate}
+\item Draw the region \(I^2+Q^2>y\) in the voltage plane. A change to polar coordinates leaves only the radius in the exponential.
+\item Hold the reference value fixed until you know the conditional probability of crossing the threshold. Then average over the reference readings.
+\item The exponential of a sum factors into a product. For one noise power integrate \(\exp(-k y/(MP))\) against its density, then use independence.
 \end{enumerate}
 \end{minipage}\par
 \par\addvspace{12pt}\noindent\begin{minipage}{\linewidth}

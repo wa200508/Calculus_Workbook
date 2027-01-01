@@ -5,6 +5,13 @@ shows a perfect center match. Will every manufactured input pass across
 the band? Each pair asks how a familiar calculation changes when the
 equipment or the measurement changes.
 
+Follow six pairs from RF matching, analog circuit design and computational
+electromagnetics through digital signal processing, statistical estimation
+and detection. For a short route through the measurements, try
+[selecting a record length](ELECTRICAL_ENGINEERING.md#e2-007--a-quieter-trace-and-a-weaker-tone),
+[calibrating a drifting readout](ELECTRICAL_ENGINEERING.md#e2-010--a-calibration-that-drifts)
+and [setting a threshold for a scan](ELECTRICAL_ENGINEERING.md#e2-011--one-alarm-in-a-hundred-channels).
+
 The [test stand](ENGINEERING.md) adds thermal, force and motion examples.
 The [earlier review packet](docs/review-copies/5962098/engineering-review.pdf)
 covers those six problems. Run the local

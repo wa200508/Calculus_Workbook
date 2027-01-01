@@ -34,8 +34,8 @@ class ContentTests(unittest.TestCase):
     def test_all_chapters_have_complete_problem_sets(self):
         manuscripts = {name: (ROOT / name).read_text() for name in content.PROBLEM_SOURCES}
         groups = content.collect_problems(manuscripts)
-        self.assertEqual(len(groups['Problems']), 104)
-        counts = {'E2': 6, 'E1': 6, 'D4': 16, 'D3': 17, 'I4': 16, 'I3': 19,
+        self.assertEqual(len(groups['Problems']), 110)
+        counts = {'E2': 12, 'E1': 6, 'D4': 16, 'D3': 17, 'I4': 16, 'I3': 19,
                   'D1': 6, 'D2': 7, 'I1': 6, 'I2': 5}
         expected_ids = {f'{code}-{number:03d}'
                         for code, count in counts.items()
@@ -60,7 +60,7 @@ class ContentTests(unittest.TestCase):
                     reference_count += count
                 else:
                     main_count += count
-        self.assertEqual((main_count, reference_count), (80, 24))
+        self.assertEqual((main_count, reference_count), (86, 24))
         filenames = list(content.SOURCES)
         self.assertLess(filenames.index('METHODS_REFERENCE.md'), filenames.index(content.MAIN_SETS[0][0]))
         self.assertLess(filenames.index(content.MAIN_SETS[-1][0]), filenames.index('TRICKS_APPENDIX.md'))
@@ -107,6 +107,11 @@ class ContentTests(unittest.TestCase):
                 self.assertIn(link, page)
                 self.assertIn(link, intro)
                 self.assertIn(r'\hyperref[problem:' + target + ']', tex)
+        for i in range(1, 13, 2):
+            src, target = f'e2-{i:03d}', f'e2-{i+1:03d}'
+            page = (ROOT / 'site/problems' / f'{src}.md').read_text()
+            self.assertIn(f'](/problems/{target})', page)
+            self.assertIn(r'\hyperref[problem:' + target.upper() + ']', tex)
         # Keep links useful to readers opening the Markdown on GitHub too.
         for name in ('ENGINEERING.md', 'ELECTRICAL_ENGINEERING.md', 'INTRODUCTION.md', 'README.md'):
             for link in content.PROBLEM_LINK.finditer((ROOT / name).read_text()):

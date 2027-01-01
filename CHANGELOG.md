@@ -5,6 +5,9 @@
 - Open the workbook with receiver problems on impedance matching, tolerance
   limits, ADC input filtering, buffer loading and near-field CEM quadrature.
   Preserve all six earlier test stand problems for additional practice.
+- Follow the digitized signal through coherent averaging, leakage from
+  nearby tones, combining two noisy channels, calibration drift, scan
+  thresholds and detection with a measured noise reference.
 
 ## Unreleased engineering draft · December 31, 2026
 

@@ -12,7 +12,7 @@ hero:
       text: Read the full book
       link: /generated/book
 features:
-  - title: 80 mixed problems
+  - title: 86 mixed problems
     details: Predict a result, work through the calculation and decide whether the design meets its target. Each problem has three hints and a full solution.
     link: /practice
   - title: 24 reference exercises
@@ -27,7 +27,9 @@ features:
 
 Start with [the receiver](/problems/e2-001). Test your reasoning on
 [the full band](/problems/e2-002), [loaded filters](/problems/e2-004)
-and [a field solver](/problems/e2-006).
+and [a field solver](/problems/e2-006). Then [isolate a tone](/problems/e2-008),
+[calibrate a drifting readout](/problems/e2-010) and [control false alarms](/problems/e2-011)
+when [the noise level is unknown](/problems/e2-012).
 
 ## Additional test stand problems
 
@@ -38,6 +40,6 @@ and [a field solver](/problems/e2-006).
 - **Mechanics.** [Check what a gauge can see](/problems/e1-005) and
   [choose where to add springs](/problems/e1-006).
 
-The [engineering draft](/generated/book) includes 104 worked problems.
+The [engineering draft](/generated/book) includes 110 worked problems.
 [Download draft sources or the original beta PDFs](/downloads).
 [Read the accuracy and sharing notice](/about).

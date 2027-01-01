@@ -1,5 +1,7 @@
 """Numerical cross-checks for the receiver chapter, using the underlying models."""
 
+import cmath
+import itertools
 import math
 import unittest
 from math import pi
@@ -80,3 +82,86 @@ class FrontEndTests(unittest.TestCase):
             h = 1e-6
             slope = (panel(height+h, 50000, False)-panel(height-h, 50000, False))/(2*h)
             self.assertAlmostEqual(-slope, 1-height/math.hypot(height, 1), delta=2e-7)
+
+
+def response(weights, offset_hz):
+    # Mix and sum the actual time samples, retaining phase.
+    return sum(w * cmath.exp(2j*pi*offset_hz*n/64000)
+               for n, w in enumerate(weights))/len(weights)
+
+
+class MeasurementTests(unittest.TestCase):
+    def test_record_length(self):
+        feasible = []
+        for n, target in [(16, .99361), (32, .97452), (64, .90034), (128, .63664)]:
+            gains = [response([1]*n, hz) for hz in range(-250, 251)]
+            minimum = min(map(abs, gains))
+            self.assertAlmostEqual(minimum, target, delta=5e-6)
+            self.assertAlmostEqual(cmath.phase(gains[-1]), pi*250*(n-1)/64000)
+            if minimum >= .95:
+                feasible.append(n)
+        self.assertEqual(max(feasible), 32)
+        self.assertAlmostEqual(abs(response([1]*256, 250)), 0)
+
+    def test_leakage_and_noise(self):
+        taper = [1-math.cos(2*pi*n/32) for n in range(32)]
+        for weights, off_bin, one_bin, noise in [
+                ([1]*32, 1.00853, 0, 1), (taper, .24621, 5, 1.5)]:
+            self.assertAlmostEqual(response(weights, 0), 1)
+            self.assertAlmostEqual(10*abs(response(weights, 4500)), off_bin, delta=5e-6)
+            self.assertAlmostEqual(10*abs(response(weights, 2000)), one_bin)
+            self.assertAlmostEqual(sum(w*w for w in weights)/32, noise)
+
+    def test_shared_pickup(self):
+        # Enumerate independent symmetric inputs with the specified variances.
+        errors = [(z+a, 2*z+b) for z, a, b in itertools.product((-2, 2), (-1, 1), (-1, 1))]
+
+        def variance(w):
+            return sum((w*x+(1-w)*y)**2 for x, y in errors)/len(errors)
+
+        self.assertEqual([variance(w) for w in [0, 1, 1.5, 2]], [17, 5, 3.5, 5])
+        self.assertEqual(min(range(-200, 301), key=lambda i: variance(i/100)), 150)
+        self.assertEqual(min(range(101), key=lambda i: variance(i/100)), 100)
+
+    def test_calibration_schedule(self):
+        def variance(n):
+            return sum((3/n if j < n else 1/(64-n))**2 for j in range(64))
+
+        self.assertEqual(min(range(1, 64), key=variance), 48)
+        self.assertAlmostEqual(variance(48), .25)
+        self.assertAlmostEqual(variance(32), .3125)
+        reference = {j for k in range(8) for j in (4*k+1, 62-4*k)}
+        self.assertEqual(len(reference), 16)
+        self.assertEqual({j//4 for j in reference}, set(range(16)))
+
+        def read(ref, slope):
+            return sum(-(5+j*slope)/16 if j in ref else (7+j*slope)/48 for j in range(64))
+
+        self.assertAlmostEqual(read(range(48, 64), .01)-2, -.32)
+        for slope in [-1, .01, 2]:
+            self.assertAlmostEqual(read(reference, slope), 2)
+
+    def test_scan_thresholds(self):
+        # Integrate the voltage densities directly, with no inverse-tail routine.
+        def probability(threshold, mean):
+            dx = .0002
+            return dx*math.sqrt(2/pi)*math.fsum(
+                math.exp(-2*(threshold+(j+.5)*dx-mean)**2) for j in range(35000))
+
+        for count, t, pd in [(1, 1.16317394, .99625), (100, 1.85888029, .90012)]:
+            self.assertAlmostEqual(1-(1-probability(t, 0))**count, .01)
+            self.assertAlmostEqual(probability(t, 2.5), pd, delta=5e-6)
+        self.assertAlmostEqual(1-(1-probability(1.16317394, 0))**100, .633968, delta=1e-6)
+        self.assertAlmostEqual(100*probability(1.85951, 0), .01, delta=2e-7)
+
+    def test_estimated_noise_reference(self):
+        # Integrate over the gamma density of the sum of 16 unit exponential powers.
+        def crossing(multiplier, power_ratio):
+            dx = .005
+            return dx * math.fsum(x**15 * math.exp(-x) *
+                                 math.exp(-multiplier*x/(16*power_ratio))
+                                 for x in (j*dx for j in range(16000))) / math.factorial(15)
+
+        self.assertAlmostEqual(crossing(math.log(100), 1), .0174703)
+        self.assertAlmostEqual(crossing(5.33634291, 1), .01)
+        self.assertAlmostEqual(crossing(5.33634291, 10), .5915977)

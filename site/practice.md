@@ -1,6 +1,6 @@
 # Mixed problem sets
 
-Choose any of the 80 problems below. Each opens with its statement and three
+Choose any of the 86 problems below. Each opens with its statement and three
 hints you can reveal one at a time. The worked solution explains the choice of
 method, shows the algebra, and checks the result against the original question.
 
@@ -16,6 +16,12 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
   Can you [remove a buffer](/problems/e2-004) without changing the design?
 - **Computational electromagnetics.** [Approximate a panel](/problems/e2-005)
   and [locate the field missing from a mesh](/problems/e2-006).
+- **Signal processing.** [Choose a record length](/problems/e2-007) and
+  [keep a strong neighbor out of a frequency bin](/problems/e2-008).
+- **Statistical estimation.** [Use a noisy channel](/problems/e2-009) or
+  [change the calibration schedule](/problems/e2-010) to improve a reading.
+- **Detection.** [Set a threshold for a scan](/problems/e2-011) and
+  [estimate the noise from nearby bins](/problems/e2-012).
 
 ## Other applications
 
@@ -41,9 +47,9 @@ Try the [interactive test stand](/test-stand) for the next three pairs.
   [one that has quadratic phase](/problems/i3-019). What changes when the
   phase stops increasing?
 
-## All 80 mixed problems
+## All 86 mixed problems
 
 <!--@include: ./generated/practice-table.inc-->
 
 The [24 reference exercises](/reference-exercises) focus on individual rules.
-The [complete manuscript](/generated/book) includes all 104 problems and solutions.
+The [complete manuscript](/generated/book) includes all 110 problems and solutions.
