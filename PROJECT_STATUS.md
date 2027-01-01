@@ -10,6 +10,13 @@ exercises. The [review ledger](docs/BETA_REVIEW.md#receiver-problems)
 separates these new derivations from the earlier reviews. The engineering
 branch preserves the original beta tag and the four-page quick reference.
 
+[PDFs of revision `3f38917`](docs/review-copies/3f38917/) include a 29-page
+receiver review with a linked contents page and the 275-page full draft.
+The workbook and excerpt share six diagrams. The 44 Python and three
+JavaScript tests passed along with the numerical suites and production
+site check of 135 pages. Independent analytical and reader reviews of
+this chapter are pending. These files are for feedback on the branch.
+
 ## Earlier test stand draft · revision `5962098`
 
 The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 through

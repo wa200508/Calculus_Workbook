@@ -1,5 +1,8 @@
 # Calculus for electrical engineers
 
+**PDF downloads** · [Receiver review, 29 pages](docs/review-copies/3f38917/electrical-review.pdf)
+· [Full draft, 275 pages](docs/review-copies/3f38917/electrical-workbook.pdf)
+
 Begin with [the receiver](ELECTRICAL_ENGINEERING.md). A network analyzer
 shows a perfect center match. Will every manufactured input pass across
 the band? Each pair asks how a familiar calculation changes when the
