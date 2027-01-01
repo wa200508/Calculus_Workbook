@@ -8,7 +8,8 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 INTRO_SOURCES = (("NOTATION_STANDARD.md", "notation", "Notational conventions"),
                  ("METHODS_REFERENCE.md", "methods", "Calculus methods reference"))
-MAIN_SETS = (("ENGINEERING.md", "engineering", "E1", "Engineering decisions on a test stand"),
+MAIN_SETS = (("ELECTRICAL_ENGINEERING.md", "receiver", "E2", "Electrical engineering decisions in a receiver"),
+             ("ENGINEERING.md", "engineering", "E1", "Engineering decisions on a test stand"),
              ("DIFFERENTIATION_MIXED.md", "nonlinear-scalars", "D4", "Nonlinear scalar and parameter problems"),
              ("DIFFERENTIATION_FIELDS.md", "fields-and-geometry", "D3", "Fields and geometric constraints"),
              ("INTEGRATION_MIXED.md", "parameter-integrals", "I4", "Parameter integrals and geometric accumulation"),
@@ -380,6 +381,7 @@ def quick_reference_for_book(sheet):
 # check or isolated discussion on a fresh page. Reserve space, allowing a
 # natural break if the preceding material later becomes shorter.
 CLOSING_STEPS = {
+    'E2-002': 4, 'E2-003': 4, 'E2-004': 5,
     'D4-004': 5, 'D4-006': 5, 'D4-007': 5, 'D4-014': 6,
     'D3-001': 5, 'D3-002': 4, 'D3-003': 5, 'D3-004': 4,
     'D3-007': 5, 'D3-011': 5, 'D3-014': 6, 'D3-017': 8,
@@ -505,11 +507,11 @@ def build():
     manuscript += "\n\\chapter{Literature review and notation decisions}\\label{notation:sources}\n\\markright{}\n" + markdown_to_tex(content["NOTATION_REVIEW.md"]) + "\n\\end{document}\n"
     (ROOT / "calculus_workbook.tex").write_text(manuscript)
     shutil.copyfile(ROOT / "calculus_workbook.tex", ROOT / "site/public/downloads/calculus_workbook.tex")
-    combined = f'# Calculus for engineering graduates\n\nEngineering draft based on v{version} · CC BY-SA 4.0 · Errors may remain.\n\n'
+    combined = f'# Calculus for electrical engineers\n\nEngineering draft based on v{version} · CC BY-SA 4.0 · Errors may remain.\n\n'
     combined += "\n\n---\n\n".join(content.values())
     (ROOT / "site/public/downloads/calculus-workbook.md").write_text(combined)
-    book = '---\noutline: 2\n---\n\n# Calculus for engineering graduates\n\n'
-    book += '[Start the test stand problems](/problems/e1-001) · [Download the engineering draft sources](/downloads)\n\n'
+    book = '---\noutline: 2\n---\n\n# Calculus for electrical engineers\n\n'
+    book += '[Start the receiver problems](/problems/e2-001) · [Download the engineering draft sources](/downloads)\n\n'
     for filename, slug in SOURCES.items():
         source = style_quick_reference(content[filename]) if slug == 'quick-reference' else content[filename]
         chapter = re.sub(r'^(#{1,5}) ', r'\1# ', source, flags=re.M)

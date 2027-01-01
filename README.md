@@ -1,17 +1,13 @@
-# Calculus for engineering graduates
+# Calculus for electrical engineers
 
-[Review the six new problems · 16-page PDF](docs/review-copies/5962098/engineering-review.pdf) ·
-[Read the full engineering draft · 247-page PDF](docs/review-copies/5962098/engineering-workbook.pdf)
+Begin with [the receiver](ELECTRICAL_ENGINEERING.md). A network analyzer
+shows a perfect center match. Will every manufactured input pass across
+the band? Each pair asks how a familiar calculation changes when the
+equipment or the measurement changes.
 
-Both PDFs use revision `5962098`. The short copy includes a reading guide,
-worked solutions, hints and a page of plots for offline review.
-
-On the `for-engineers` branch, begin with [the test stand](ENGINEERING.md).
-A cold fixture passes its first heating test. Can the line repeat that test
-every ten seconds? If the line cannot slow down, how else could the operator
-change the temperature peak?
-
-The engineering draft adds six problems to the original 92. Run the local
+The [test stand](ENGINEERING.md) adds thermal, force and motion examples.
+The [earlier review packet](docs/review-copies/5962098/engineering-review.pdf)
+covers those six problems. Run the local
 preview below to try them with three hints and each solution hidden. The
 [introduction](INTRODUCTION.md) connects the physical questions to the
 other chapters. Open **Interactive test stand** in the practice sidebar
@@ -24,6 +20,9 @@ To build the draft PDF, run `pnpm content` followed by
 
 | Start with an observation | Change the constraint | Carry the idea further |
 |---|---|---|
+| [Match the RF input](ELECTRICAL_ENGINEERING.md#e2-001--a-perfect-match-on-the-bench) | [Allow for capacitor spread](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band) | Compare phase and power near a zero in D4-013. |
+| [Find the alias](ELECTRICAL_ENGINEERING.md#e2-003--a-tone-that-lands-in-the-passband) | [Remove the buffer](ELECTRICAL_ENGINEERING.md#e2-004--the-missing-buffer) | Identify the extra current that changes the passband. |
+| [Approximate a source panel](ELECTRICAL_ENGINEERING.md#e2-005--a-source-panel-under-the-probe) | [Move the probe closer](ELECTRICAL_ENGINEERING.md#e2-006--a-mesh-that-loses-the-electric-field) | Compare the triangular panel in I4-006. |
 | [The first pulse passes](ENGINEERING.md#e1-001--the-first-pulse-passes) | [Keep the production rate](ENGINEERING.md#e1-002--keeping-the-production-rate) | [A changing interval and weight](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints) |
 | [The force reading lags](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) | [Compare filters at equal delay](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) | [Cancellation across an aperture](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching) |
 | [The gap closes but the tool moves](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) | [Allocate a fixed stock of springs](ENGINEERING.md#e1-006--where-should-the-extra-springs-go) | [A coupled field response](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response) |
@@ -76,6 +75,7 @@ pnpm preview   # serve the production output
 - [Notation standard](NOTATION_STANDARD.md)
 - [Four-page quick reference](CHEAT_SHEET.md)
 - [Introductory calculus methods reference](METHODS_REFERENCE.md)
+- [Electrical engineering decisions in a receiver](ELECTRICAL_ENGINEERING.md)
 - [Engineering decisions on a test stand](ENGINEERING.md)
 - [Nonlinear scalar and parameter problems](DIFFERENTIATION_MIXED.md)
 - [Fields and geometric constraints](DIFFERENTIATION_FIELDS.md)

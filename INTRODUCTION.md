@@ -1,44 +1,38 @@
 # About this workbook
 
-A cold fixture passes a heating test. Each new pulse delivers exactly the
-same energy. Would you sign off on a full shift after watching that first
-cycle? What would you measure just before the next pulse begins?
+A network analyzer shows a deep dip in reflected power at the center of
+the band. Will the receiver pass? Before doing any algebra, sketch the
+two edges of the dip. Which one will move farther when the capacitor
+comes in at the low end of its tolerance?
 
-This workbook is for engineering graduates who have studied calculus. Start
-with the test stand in E1. Each problem gives enough information to work
-independently. The paired problems let you reuse a model while changing
-what the equipment must do. Four further sets explore functions, fields,
-geometry and integrals. The 24 shorter exercises revisit individual rules.
+This workbook is for electrical engineering graduates who have studied
+calculus. The receiver problems use idealized subsystems with their own
+test conditions. Each pair changes one assumption. Try to predict which
+measurement will change, then find the calculation that can settle the question.
 
-## Following a calculation from the bench
+## Following a signal
 
-- **Heat.** In [E1-001](ENGINEERING.md#e1-001--the-first-pulse-passes), sketch two cycles. Imagine a much longer wait.
-  What must the peak approach? In [E1-002](ENGINEERING.md#e1-002--keeping-the-production-rate), the line cannot slow down.
-  Which quantities must change together? Try the moving interval in [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints).
-- **Measurement.** In [E1-003](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) and [E1-004](ENGINEERING.md#e1-004--two-readings-with-the-same-delay), draw the samples that contribute
-  to one reading. Which samples count most? In [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching), the same cancellation
-  takes place across an aperture in space.
-- **Motion.** In [E1-005](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) and [E1-006](ENGINEERING.md#e1-006--where-should-the-extra-springs-go), imagine pushing both carriages
-  together and then pushing them apart. In [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response), which of those two
-  motions would a particular load excite?
+- **RF.** Compare a [center match](ELECTRICAL_ENGINEERING.md#e2-001--a-perfect-match-on-the-bench)
+  and a [production tolerance](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band). What does the power reading hide?
+- **Circuit design.** In E2-003 and E2-004, trace the path of the current
+  that charges the second capacitor. What changes if the buffer goes away?
+- **Fields.** In E2-005 and E2-006, draw the rings under a probe and mark
+  the ones a field solver samples. Which rings dominate as the probe moves closer?
+
+## Other experiments
+
+- Check heat accumulation in [E1-001](ENGINEERING.md#e1-001--the-first-pulse-passes) and [E1-002](ENGINEERING.md#e1-002--keeping-the-production-rate). Compare the changing interval in [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints).
+- Compare the force readings in [E1-003](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) and [E1-004](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) with spatial averaging in [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching).
+- Vary the load on two carriages in [E1-005](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) and [E1-006](ENGINEERING.md#e1-006--where-should-the-extra-springs-go). Try the coupled system in [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response).
 
 ## Working through a problem
 
-On a first attempt, write down the domain, what varies, and what stays fixed.
-Predict a sign, a symmetry, or a limiting value before doing the algebra. If
-the calculation stalls, try one hint and return to your work. In print, the
-statement leads directly into the worked solution, with a page reference to
-the hints appendix. On the website, individual practice pages keep each hint
-and the solution closed until you open them.
+Predict a sign, a symmetry or a limiting value. Name the quantity you can
+control and what stays fixed. In print each solution follows its statement.
+The separate hints appendix gives three ways back into the problem.
+On the practice pages you can reveal one hint at a time.
 
-When comparing solutions, look for the first line where your reasoning
-differs. A **CHOICE** step explains why a method fits. A **DOMAIN** step
-examines where it applies. **ALGEBRA** steps show the intermediate work in
-blue, and **TRICK** steps use supporting identities or expansions in purple.
-Domain passages have an amber margin. Each label also works in grayscale.
-
-The notation chapter explains the symbols. The methods reference gives
-formulas with their hypotheses, and the four-page quick reference collects
-the most frequently used ones. For a final **CHECK**, return to the original
-problem. Does your result have the sign or symmetry you predicted? If two
-expressions agree away from a missing point, what can you say at that point?
+A **CHOICE** explains why the calculation fits. **DOMAIN** marks where
+it applies. **ALGEBRA** is blue and a supporting **TRICK** is purple.
+Use the four-page quick reference for formulas. Finish with a **CHECK**
+against the original measurement, its units and your prediction.

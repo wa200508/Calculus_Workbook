@@ -15,6 +15,7 @@ The following files are generated from the manuscript used for this site.
 
 - <a :href="withBase('/downloads/calculus-workbook.md')" download>Complete Markdown manuscript</a>
 - <a :href="withBase('/downloads/calculus_workbook.tex')" download>Standalone LaTeX source</a>
+- <a :href="withBase('/downloads/ELECTRICAL_ENGINEERING.md')" download>Electrical engineering decisions in a receiver</a>
 - <a :href="withBase('/downloads/ENGINEERING.md')" download>Engineering decisions on a test stand</a>
 - <a :href="withBase('/downloads/NOTATION_STANDARD.md')" download>Notation standard</a>
 - <a :href="withBase('/downloads/METHODS_REFERENCE.md')" download>Calculus methods reference</a>

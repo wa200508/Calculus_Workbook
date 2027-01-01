@@ -2,8 +2,8 @@
 
 ## Engineering draft
 
-This adaptation of the first beta opens with a test stand for engineering
-graduates. Each calculation starts with a question about the equipment and
+This adaptation of the first beta opens with receiver problems for electrical
+engineering graduates. Each calculation starts with a question about the equipment and
 ends with a decision under stated assumptions. Prior study of calculus is assumed.
 
 ## Sharing

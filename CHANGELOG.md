@@ -1,5 +1,11 @@
 # Development log
 
+## Electrical engineering draft · January 1, 2027
+
+- Open the workbook with receiver problems on impedance matching, tolerance
+  limits, ADC input filtering, buffer loading and near-field CEM quadrature.
+  Preserve all six earlier test stand problems for additional practice.
+
 ## Unreleased engineering draft · December 31, 2026
 
 - Open the mixed sets with two problems on a heated fixture. Compare peak

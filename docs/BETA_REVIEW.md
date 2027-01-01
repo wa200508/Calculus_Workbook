@@ -1,7 +1,23 @@
 # Beta review ledger
 
-Started October 18, 2026. Updated December 31, 2026.
+Started October 18, 2026. Updated January 1, 2027.
 See [the beta plan](BETA_PLAN.md) for the review criteria.
+
+## Receiver problems
+
+Codex authored this chapter on `for-engineers` from `828a5ad`. The
+[numerical checks](../tests/test_receiver.py) supplement the derivations.
+All data are illustrative. Independent analytical review, bench measurements
+and trials with electrical engineering readers are pending.
+
+| ID | Decision | Author derivation and numerical check |
+|---|---|---|
+| E2-001 | RF match | Expand complex voltage before taking power. A complex impedance calculation checks the slope and the detuned tone. |
+| E2-002 | Component tolerance | Monotonicity locates both corners for positive capacitance. A frequency and tolerance grid checks the optimum and two neighboring values. |
+| E2-003 | ADC input | Sample identity and stage monotonicity give two opposing time bounds. Direct voltage ratios check the limiting products. |
+| E2-004 | Interstage loading | Two node balances give the loaded gain. Input admittance including the second branch checks both gains and brackets the crossings. |
+| E2-005 | CEM potential | Integrate the radial kernel through its integrable surface limit. Midpoint rings check two point-model errors and the surface value. |
+| E2-006 | CEM field | Integrating the inner rings exposes noncommuting limits. Coarse and refined midpoint sums, partial radii and potential differences check the field. |
 
 ## Engineering draft
 
