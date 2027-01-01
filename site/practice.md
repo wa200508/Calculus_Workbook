@@ -12,18 +12,18 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
 
 ## Problems to try together
 
-- **RF electronics.** Compare [a perfect center match](/problems/e2-001)
-  with [the worst unit at a band edge](/problems/e2-002).
-- **Circuit design.** [Keep an interfering tone out of the ADC](/problems/e2-003).
-  Can you [remove a buffer](/problems/e2-004) without changing the design?
-- **Computational electromagnetics.** [Approximate a panel](/problems/e2-005)
-  and [locate the field missing from a mesh](/problems/e2-006).
-- **Signal processing.** [Choose a record length](/problems/e2-007) and
-  [keep a strong neighbor out of a frequency bin](/problems/e2-008).
-- **Statistical estimation.** [Use a noisy channel](/problems/e2-009) or
-  [change the calibration schedule](/problems/e2-010) to improve a reading.
-- **Detection.** [Set a threshold for a scan](/problems/e2-011) and
-  [estimate the noise from nearby bins](/problems/e2-012).
+- [E2-001](/problems/e2-001) and [E2-002](/problems/e2-002) · Move a zero and
+  compare the values at opposite ends of an interval.
+- [E2-003](/problems/e2-003) and [E2-004](/problems/e2-004) · Find the point
+  where two bounds become incompatible.
+- [E2-005](/problems/e2-005) and [E2-006](/problems/e2-006) · Find the area
+  missed by a pointwise limit.
+- [E2-007](/problems/e2-007) and [E2-008](/problems/e2-008) · Compare sums
+  of unit vectors with equal and unequal weights.
+- [E2-009](/problems/e2-009) and [E2-010](/problems/e2-010) · Change the
+  coefficients or the points in an average.
+- [E2-011](/problems/e2-011) and [E2-012](/problems/e2-012) · Trace the
+  effect of a large exponent on a small tail integral.
 
 ## Further work in electrical engineering
 

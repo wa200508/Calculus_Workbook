@@ -1,761 +1,757 @@
-# E2 · Electrical engineering decisions in a receiver
+# E2 · Zeros, bounds and oscillatory integrals
 
 ## Problems
 
-### E2-001 — A perfect match on the bench
+### E2-001 — Behavior near a common zero
 
-A radio-frequency (RF) receiver reflects no power at $100\,\mathrm{MHz}$. During a frequency sweep the reflected power barely moves at first. Does that mean the input impedance is insensitive to frequency?
-
-**Objects and dependencies.** A lossless line of real impedance $R=50\,\Omega$ sees a series combination of the same resistance, $L=250\,\mathrm{nH}$ and a tunable $C>0$. Use phasors with time factor $\exp(\mathrm{i}\omega t)$, where $\omega=2\pi f>0$. At the load plane the complex voltage reflection coefficient and real reflected fraction of incident power are
+For real $x>0$, let
 
 $$
-\begin{aligned}
-Z(\omega)&=R+\mathrm{i}X(\omega),\qquad X(\omega)=\omega L-\frac{1}{\omega C},\\
-\Gamma(\omega)&=\frac{Z(\omega)-R}{Z(\omega)+R},\qquad
-p(\omega)=|\Gamma(\omega)|^2.
-\end{aligned}
+f(x)=\frac{\pi}{2}\left(x-\frac1x\right),\qquad
+g(x)=\frac{f(x)^2}{1+f(x)^2}.
 $$
 
-Tune $C$ for the stated match, then hold all components fixed. For fractional detuning $u=(f-f_0)/f_0$ with $f_0=100\,\mathrm{MHz}$, find the first nonzero terms of the reflected voltage ratio and power fraction. Would a $101\,\mathrm{MHz}$ tone return more than one part in a thousand of its power? Check the approximation against the exact circuit.
+Find both derivatives at $x=1$ and the first nonzero term of each function at $x=1+h$ as $h\to0$. Which value, $f(x)$ or $g(x)$, determines the sign of $x-1$?
 
-### E2-002 — One capacitor for the entire band
+Estimate $g(1.01)$ from its leading term. Does the exact value exceed $10^{-3}$?
 
-The receiver must now reflect at most 10 percent of the incident power from $90$ to $110\,\mathrm{MHz}$. A technician proposes tuning at $100\,\mathrm{MHz}$ and ordering capacitors with a one percent tolerance. Can a different nominal value rescue a failing design?
+### E2-002 — A movable zero on a fixed interval
 
-**Objects and dependencies.** A real $50\,\Omega$ line drives a series $RLC$ input with fixed $R=50\,\Omega$ and $L=250\,\mathrm{nH}$. The nominal capacitance $C_0>0$ is the design variable. Each unit has constant actual capacitance $C=C_0(1+e)$ with unknown real $|e|\le\eta<1$. For angular frequency $\omega\in[a,b]$, where $a=2\pi(90\,\mathrm{MHz})$ and $b=2\pi(110\,\mathrm{MHz})$, the reactance and reflected power fraction are
-
-$$
-X(\omega,C)=\omega L-\frac{1}{\omega C},\qquad
-p(\omega,C)=\frac{X(\omega,C)^2}{4R^2+X(\omega,C)^2}.
-$$
-
-Find the nominal capacitance minimizing the largest reflected fraction over the band and tolerance range. Compare with the proposed center match for $\eta=0.01$. Decide whether any nominal value works at $\eta=0.02$.
-
-### E2-003 — A tone that lands in the passband
-
-A real analog-to-digital converter (ADC) samples a receiver output at $25\,\mathrm{kHz}$. A $24\,\mathrm{kHz}$ tone leaks into the analog input. Can the team wait until after sampling to remove it without disturbing an arbitrary $1\,\mathrm{kHz}$ signal?
-
-**Objects and dependencies.** Each candidate filter section has a series resistor $R>0$, a shunt capacitor $C>0$ and an unloaded output across the capacitor. With sinusoidal voltage phasors at frequency $f>0$, the capacitor current is $\mathrm{i}2\pi f C V_{\rm out}$. An ideal source drives either one section or two separated by an ideal unity buffer. The ADC draws no current. Each real time constant $\tau=RC$ may vary independently by up to five percent of its common nominal value $\tau_0$.
-
-Require voltage gain magnitude at least $0.98$ at $1\,\mathrm{kHz}$ and at most $0.10$ at $24\,\mathrm{kHz}$. Find the feasible nominal interval for each design. Would $2.1\,\mathrm{k}\Omega$ and $10\,\mathrm{nF}$ work under the specified product tolerance?
-
-### E2-004 — The missing buffer
-
-Removing a buffer saves current. The two filters have the same resistor and capacitor values as before. Why might a measured passband change, and can the team recover it by scaling both time constants together?
-
-**Objects and dependencies.** An ideal sinusoidal source $V_0$ drives a resistor $R$ to node 1, then a second $R$ leads from node 1 to node 2. Each node has capacitance $C$ to ground. The output at node 2 is unloaded. For complex voltage phasors $V_1,V_2$, capacitor currents to ground are $\mathrm{i}2\pi f C V_j$ for $j=1,2$. The two sections have identical, exact $R,C>0$.
-
-For $\tau=RC=21\,\mu\mathrm{s}$ find the magnitudes of $H(f)=V_2/V_0$ at $1$ and $24\,\mathrm{kHz}$. Determine whether any common $\tau>0$ can achieve at least $0.98$ at the lower frequency and at most $0.10$ at the higher one. Compare the low-frequency loss with that of two isolated sections.
-
-### E2-005 — A source panel under the probe
-
-A computational electromagnetics (CEM) solver replaces a small charged patch by its total charge at the center to speed up potential calculations. How far above the patch must a probe be for this approximation to have at most one percent relative error?
-
-**Objects and dependencies.** Model one electrostatic source panel as a disk of radius $a>0$ with prescribed uniform positive surface charge density $\sigma$ in a homogeneous medium of permittivity $\epsilon>0$. Hold all three fixed. The probe lies on the axis at height $h>0$ above the center. The potential vanishes at infinity. Each area element contributes
+Let $a=0.9$, $b=1.1$ and $0\le\eta<1$. For real $c>0$, define
 
 $$
-dV=\frac{\sigma\,dS}{4\pi\epsilon\sqrt{r^2+h^2}},
+r(x,e,c)=\frac{\pi}{2}\left(x-\frac{1}{xc(1+e)}\right),\qquad
+M(c)=\max_{\substack{a\le x\le b\\ |e|\le\eta}}
+\frac{r(x,e,c)^2}{1+r(x,e,c)^2}.
 $$
 
-where $r$ is radial distance from the center. Determine the exact real potential $V(h)$, its value as $h\downarrow0$ and the distance rule using the exact potential as the error denominator. Give a form suitable for large $h/a$. For $a=2\,\mathrm{mm}$, test $h=8$ and $10\,\mathrm{mm}$.
+Find the unique minimizer of $M$. For $\eta=0.01$, compare the minimum with $M(1)$. For $\eta=0.02$, can any $c$ give $M(c)\le0.10$?
 
-### E2-006 — A mesh that loses the electric field
+### E2-003 — Two bounds on one product
 
-A solver gives a plausible potential at the center of a charged panel but predicts almost no normal electric field just above it. Is a finer uniform mesh enough to make the prediction reliable as the probe approaches the panel?
-
-**Objects and dependencies.** A disk of radius $a>0$ carries prescribed uniform charge density $\sigma>0$ in a medium of permittivity $\epsilon>0$. These real quantities are fixed. At axial height $h>0$ use the dimensionless radius $s=r/a$ and height $u=h/a$. The upward field $E_z(h)$ in units of $\sigma/(2\epsilon)$ is
+For $m\in\{1,2\}$ and real $a>0$, let $t_1,\ldots,t_m$ vary independently in $[0.95a,1.05a]$. Define
 
 $$
-F(u)=\frac{2\epsilon}{\sigma}E_z(au)
-=\int_0^1\frac{us}{(s^2+u^2)^{3/2}}\,ds.
+P(x)=\prod_{j=1}^m(1+x^2t_j^2)^{-1/2}\qquad(x>0).
 $$
 
-The code divides the radius into $N$ equal widths and uses the midpoint in each. Compare the two orders of limits $u\downarrow0$ and $N\to\infty$. At $u=0.001$ test $N=100$ against a one percent relative error target. Find a radius enclosing 90 percent of the field contribution and propose a coordinate that resolves the missing contribution.
+Find all $a$ for which $P(1)\ge0.98$ and $P(24)\le0.10$ for every allowed choice of the $t_j$. Does $a=0.042\pi$ work? For $m=2$, find the largest $\epsilon\in[0,1)$ for which some $a$ still works if the interval is $[(1-\epsilon)a,(1+\epsilon)a]$.
 
-### E2-007 — A quieter trace and a weaker tone
+### E2-004 — A coefficient that changes the feasible interval
 
-A receiver removes the nominal carrier and averages the remaining complex samples. A longer average makes the noise trace quieter. Can it also erase the tone?
-
-**Objects and dependencies.** The in-phase and quadrature (I/Q) voltages form complex samples at $F_s=64\,\mathrm{kHz}$. After mixing, the samples are
+For real $b\ge0$ and $x\ge0$, define
 
 $$
-z_n=A\exp(2\pi\mathrm{i}\,\Delta f\,n/F_s)+e_n,\qquad 0\le n<N.
+H_b(x)=(1+bx^2+x^4)^{-1/2}.
 $$
 
-The initial voltage $A\ne0$ is complex. The residual frequency $\Delta f$ is real and constant over the record, with $|\Delta f|\le250\,\mathrm{Hz}$. The independent complex errors have zero mean and $\mathbb E|e_n|^2=\sigma^2>0$.
+Find all $a>0$ with $H_b(a)\ge0.98$ and $H_b(24a)\le0.10$ for $b=2$ and $b=7$. Find the largest $b$ for which any such $a$ exists. How does the change from $2$ to $7$ affect $1-H_b(x)$ near zero?
 
-Choose $N$ from $16,32,64,128$ to minimize the noise variance in the average. The magnitude of its expected value must retain at least $95$ percent of $|A|$ throughout the frequency range. Which time does its phase represent?
+### E2-005 — A small difference at large arguments
 
-### E2-008 — A strong neighbor in the spectrum
-
-The wanted tone now sits exactly at the center of the measurement bin. A neighboring tone has ten times its voltage amplitude. An engineer suggests giving less weight to the ends of the record. Will that keep the neighbor's contribution below $0.30$ times the wanted amplitude?
-
-**Objects and dependencies.** Take $N=32$ complex samples at $F_s=64\,\mathrm{kHz}$. One bin spans $F_s/N$. Let $A,B$ be fixed complex voltages with $|B|=10|A|>0$. For integer $0\le n<N$ let
+For real $u$, define
 
 $$
-z_n=A+B\exp(2\pi\mathrm{i}xn/N)+e_n,\qquad
-T=\frac1N\sum_{n=0}^{N-1} w_n z_n .
+V(u)=\int_0^1\frac{s}{\sqrt{s^2+u^2}}\,ds.
 $$
 
-The errors are independent with zero mean and $\mathbb E|e_n|^2=\sigma^2$. Compare $w_n=1$ with the periodic taper $w_n=1-\cos(2\pi n/N)$. Test a separation of $4500\,\mathrm{Hz}$, then move the neighbor to exactly one bin away. Compare the noise variances at equal gain for the wanted tone.
+Evaluate $V$, interpreting the integral at $u=0$ by a limit at its lower endpoint. Is $V$ differentiable at zero? Find a form that avoids subtracting nearly equal numbers for large $|u|$.
 
-### E2-009 — A noisy channel worth keeping
+For $u>0$ find the exact range on which $1/(2u)$ approximates $V(u)$ with relative error at most $0.01$, measured against $V(u)$.
 
-Two calibrated receiver channels measure the same voltage. The second has more noise and picks up twice as much interference from a shared supply. Is there any reason to keep it connected?
+### E2-006 — An integral and two orders of limits
 
-**Objects and dependencies.** Use numerical voltages in millivolts and variances in squared millivolts. For a fixed unknown real signal $s$ the simultaneous readings are
+For $u>0$ and $0\le s\le1$, let $K(s,u)=us/(s^2+u^2)^{3/2}$. For positive integers $N$, define
 
 $$
-X_1=s+Z+n_1,\qquad X_2=s+2Z+n_2 .
+F(u)=\int_0^1 K(s,u)\,ds,\qquad
+F_N(u)=\frac1N\sum_{j=0}^{N-1}K\left(\frac{j+1/2}{N},u\right).
 $$
 
-The real random variables $Z,n_1,n_2$ are independent and have zero mean. Their variances are $4,1,1$, respectively. A digital combiner can use any fixed real coefficients.
+Compute both iterated limits of $F_N(u)$ as $N\to\infty$ and $u\downarrow0$. At $u=0.001$ compare $F_{100}(u)$ with $F(u)$. Find $b$ such that $[0,b]$ contributes $90$ percent of the integral. How could one partition $[0,1]$ into $N$ intervals of equal contribution?
 
-Find the linear estimate with minimum variance among estimates unbiased for every $s$. Compare it with the best nonnegative combination and with exact rejection of $Z$. How would the design change if the supply contribution were an unknown constant during the experiment?
+### E2-007 — The length of an average
 
-### E2-010 — A calibration that drifts
+For real $t$ and positive integer $N$, define
 
-A switch connects one readout either to a signal or to a zero reference. The signal path is noisier. How much of a 64-slot record should the reference occupy? The technician proposes taking all reference readings at the end.
+$$
+D_N(t)=\frac1N\sum_{n=0}^{N-1} e^{2\pi\mathrm{i}nt},
+\qquad e^{\mathrm{i}v}=\cos v+\mathrm{i}\sin v.
+$$
 
-**Objects and dependencies.** There is one real reading per equally spaced slot $j=0,\ldots,63$. Values are in millivolts. A signal reading is $s+b_j+e_j$ and a reference reading is $b_j+e_j$, with $s$ constant. Independent zero-mean errors have standard deviation $3$ on signal and $1$ on reference. The switch settles within each slot. Report the difference between the two sample means.
+Find the largest $N\in\{16,32,64,128\}$ such that $|D_N(t)|\ge0.95$ for every $|t|\le1/256$. Where does the minimum occur? Determine the direction of the complex average on this interval and find $D_{256}(1/256)$.
 
-First take $b_j=b_0$ and minimize the variance over the integer number $n$ of signal slots. Then let $b_j=b_0+d j$ for unknown real $b_0,d$. Calculate the bias of the proposed order at $d=0.010$ millivolts per slot. Keep the optimal counts and give an explicit schedule that cancels every linear drift.
+### E2-008 — Unequal weights on a circle
 
-### E2-011 — One alarm in a hundred channels
+For real $x$ and $0\le t\le1$, set $u_n=2\pi n/32$, $w_n(t)=1-t\cos u_n$ and
 
-A single channel passes a false-alarm test at one percent. The receiver scans 100 channels and lights one indicator if any channel crosses threshold. With no signal anywhere, how often will the light come on?
+$$
+W(x,t)=\frac1{32}\sum_{n=0}^{31} w_n(t)e^{\mathrm{i}xu_n},
+\qquad e^{\mathrm{i}v}=\cos v+\mathrm{i}\sin v.
+$$
 
-**Objects and dependencies.** In each channel use a real voltage estimate $Y$ in millivolts. Assume Gaussian errors with known standard deviation $\sigma=0.50\,\mathrm{mV}$. The mean is zero under noise alone and $s=2.50\,\mathrm{mV}$ in a channel with a known positive signal. Declare a detection if $Y>t$. For the scan, assume independent channel errors and a common real threshold $t$.
+Find $W(0,t)$ and $W(1,t)$. Minimize $|W(9/4,t)|$ over $t$. Is there any $t$ for which both $|W(1,t)|$ and $|W(9/4,t)|$ are at most $0.03$? How does the mean of the squared weights vary with $t$?
 
-Find the threshold that maximizes the probability of detecting the signal in its own channel subject to a one percent false-alarm limit, first for a single test and then for an entire noise-only scan. Compare detection probabilities. Give a conservative scan design if independence is uncertain. You may use a normal quantile calculator.
+### E2-009 — Two approximations to a constant
 
-### E2-012 — A threshold set by nearby bins
+For $0\le x\le2\pi$, a fixed real $s$ and $a\ge0$, set
 
-The receiver now measures power. Its noise level changes between records, so a fixed voltage scale is unreliable. A designer substitutes the average of 16 empty frequency bins for the true mean noise power in a threshold formula. Does the one percent false-alarm claim survive?
+$$
+p(x)=s+2a\sin x+\cos x,\qquad
+q(x)=s+4a\sin x+\cos(2x).
+$$
 
-**Objects and dependencies.** Let $Y=I^2+Q^2$ be a squared voltage, called power in normalized units. The real in-phase and quadrature components are independent centered Gaussians, each of variance $P/2$ under noise alone. The unknown real $P>0$ is constant within a record. In the signal case the total components remain independent centered Gaussians, each with variance $10P/2$, modeling a fluctuating signal.
+Minimize the following integral over real $w$,
 
-The $M=16$ reference powers $Y_1,\ldots,Y_M$ follow the noise-only model independently of one another and of $Y$ in both cases. Set $T=M^{-1}\sum_{j=1}^M Y_j$. For one test, choose $k>0$ in $Y>kT$ so the false-alarm probability is $0.01$ for every $P$. Find the detection probability and compare with the threshold multiplier for known $P$.
+$$
+J(w)=\frac1\pi\int_0^{2\pi}\bigl(wp(x)+(1-w)q(x)-s\bigr)^2\,dx.
+$$
+
+When is the coefficient of $q$ negative? Repeat with $0\le w\le1$. At $a=1$, compare both minima with the value obtained by canceling the sine term exactly.
+
+### E2-010 — The same points in a different order
+
+Partition the integers $0,\ldots,63$ into nonempty sets $S,R$ of sizes $n$ and $64-n$. Define
+
+$$
+V(n)=\frac9n+\frac1{64-n},\qquad
+L(f)=\frac1n\sum_{j\in S}f(j)-\frac1{64-n}\sum_{j\in R}f(j).
+$$
+
+Minimize $V$. With the minimizing sizes, evaluate $L(f)$ for $S=\{0,\ldots,n-1\}$ and $f(x)=b+dx$. Then choose a partition making $L(f)=0$ for every real $b,d$, with exactly one element of $R$ in each block $\{4k,\ldots,4k+3\}$. Does this cancellation extend to $f(x)=x^2$ for your partition?
+
+### E2-011 — One bound and a changing exponent
+
+For real $z$ and positive integer $m$, let
+
+$$
+Q(z)=\frac1{\sqrt{2\pi}}\int_z^\infty e^{-u^2/2}\,du,
+\qquad A_m(z)=1-(1-Q(z))^m .
+$$
+
+Maximize $Q(z-5)$ subject to $A_m(z)\le0.01$. Find the maximizing $z$ and maximum to four decimal places for $m=1$ and $100$. If $z$ is kept at the first optimum, find the smallest $m$ for which $A_m(z)>1/2$.
+
+You may use $\int_{-\infty}^{\infty}e^{-u^2/2}\,du=\sqrt{2\pi}$ and numerical integration.
+
+### E2-012 — A moving lower limit in a repeated integral
+
+For $B>0$ and $y\ge0$, let
+
+$$
+R_B(y)=\int_{\sqrt y}^{\infty}\frac{2r}{B}e^{-r^2/B}\,dr.
+$$
+
+For an integer $m\ge1$ and real $P,k>0$, define
+
+$$
+I_m(k;B,P)=
+\int_{[0,\infty)^m}
+R_B\left(\frac{k}{m}\sum_{j=1}^m x_j\right)
+\prod_{j=1}^{m}\frac{e^{-x_j/P}}{P}\,dx_1\cdots dx_m .
+$$
+
+Find $k_m$ so that $I_m(k_m;P,P)=0.01$ for every $P>0$. Determine whether $k_m$ increases or decreases with $m$ and find its limit. Evaluate $I_{16}(k_{16};10P,P)$ and compare it with the limit of $I_m(k_m;10P,P)$.
 
 ## Hint ladders
 
 ### E2-001
 
-1. What does a power meter discard when it squares the magnitude of the reflected voltage? Sketch the signs of the net reactance on either side of the match.
-2. At resonance the two reactances cancel. Express each in units of $\omega_0 L$ using $\omega=\omega_0(1+u)$.
-3. The numerator of $\Gamma$ vanishes at $u=0$ while the denominator tends to $2R$. Compute the complex slope before squaring the magnitude.
+1. What happens to each function when $x$ is replaced by $1/x$?
+2. Write $x-1/x$ as a single fraction. How many factors of $x-1$ survive in each function?
+3. Compute $f(1+h)/h$ and $g(1+h)/h^2$ before taking limits. What does the denominator of $g$ approach?
 
 ### E2-002
 
-1. A smaller capacitor has more negative reactance. Which combination of frequency and component error gives the lowest net reactance?
-2. Bound $X$ between two corner values. As you increase the nominal capacitance, which corner improves and which deteriorates near the optimum?
-3. Equalize the negative of the lowest reactance and the highest reactance. For a power check, solve $X^2/(4R^2+X^2)\le0.10$ for $|X|$.
+1. Is a negative value of $r$ with large magnitude harmless?
+2. Hold two inputs fixed and vary the third. Which corners give the smallest and largest signed values?
+3. As $c$ increases, the lower endpoint moves up and so does the upper endpoint. When does changing $c$ cease to help?
 
 ### E2-003
 
-1. Write the phases of the two tones at sample number $n$. Can a change of phase make the two sample sequences identical?
-2. Current through the resistor charges the capacitor. Solve the current balance for the voltage ratio. What does an ideal buffer let you multiply?
-3. The largest time constant hurts the passband. The smallest lets more interference through. Solve the two constraints at those opposite extremes.
+1. Which inequality becomes harder when one factor increases?
+2. The factors are positive. Find the two opposite corners that must pass, even if they never occur together.
+3. First bound the common value $t$ at a corner. How much can the interval around $a$ widen before its two ends touch the bounds?
 
 ### E2-004
 
-1. Imagine charging the second capacitor. Through how many resistors must its current flow?
-2. Write the current balance at node 2 first. Then use it to express the source voltage entirely in terms of the output.
-3. With $x=2\pi f\tau$, the squared magnitude of the denominator is $(1-x^2)^2+9x^2$. Solve the two gain constraints as inequalities in $x^2$.
+1. First locate the positive crossing of a fixed level. Are there ever two such crossings?
+2. Set $y=a^2$. The two conditions impose opposite bounds on $by+y^2$ and $576by+576^2y^2$.
+3. At a fixed $y$, maximize $b$ subject to the first inequality. Substitute that value into the second to bound $y$ from below.
 
 ### E2-005
 
-1. The center is the nearest point to the probe. Which way should the error go if all the charge is moved there?
-2. Count the charge on a ring of radius $r$ and thickness $dr$. Its circumference supplies the factor needed to integrate the kernel.
-3. Multiply the difference of the two square roots by the corresponding sum. Form the ratio of the point potential to the exact result before solving for distance.
+1. At the lower endpoint the square root is $\sqrt{u^2}$. Which sign does it have when $u<0$?
+2. Multiply the difference of the two square roots by their sum. What is left in the numerator?
+3. Use the reciprocal form to divide the approximation by the exact value. Determine the sign of the error before squaring.
 
 ### E2-006
 
-1. For each fixed nonzero sample radius, what happens to its contribution as the height tends to zero? Which radii are moving out of reach of the mesh?
-2. Integrate only to radius $s=b$ first. The accumulated fraction reveals how the contributing region shrinks with $u$.
-3. Try $q=1-u/\sqrt{s^2+u^2}$. What does a step of equal size in $q$ mean for the field? Invert this map at 90 percent of its final value.
+1. Does any midpoint of a fixed partition move toward zero as $u$ decreases?
+2. Evaluate the integral from $0$ to a variable endpoint $b$. Which ratio of $b$ and $u$ determines its value?
+3. Invert the accumulated integral as a function of $b$. Which accumulated values should the new endpoints have?
 
 ### E2-007
 
-1. Draw arrows for the first, middle and last samples. What stays aligned if the frequency error vanishes?
-2. Measure the drift in cycles over $N$ sample intervals. Sum a geometric progression, then rotate the sum to the midpoint of the record.
-3. Pair samples equidistant from the midpoint. Over the specified range each pair loses forward projection as the drift grows. Compare this loss with the variance of the average.
+1. Each term lies on the unit circle. Which line pairs the first and last terms by reflection?
+2. Rotate the sum through the negative of the middle angle. The imaginary parts cancel. How large can any remaining angle be?
+3. Differentiate each cosine in the rotated sum to locate the minimum. A finite geometric sum then gives the four values.
 
 ### E2-008
 
-1. Apply each set of weights to a constant. Does a change in the output come from changing the gain of the desired tone?
-2. Multiplication by a cosine produces two frequency shifts. Add the three complex responses before taking the magnitude.
-3. At one bin of separation, one of the shifted tones is constant. For the noise calculation, square the individual weights before adding.
+1. Multiplying by $\cos u_n$ introduces two sums with arguments one unit apart from $x$.
+2. At fixed $x$ the complex value has the form $A-tB$. Which point on this line segment lies closest to the origin?
+3. Differentiate the squared distance. To test the two bounds together, use the bound at $1$ to restrict $t$ first.
 
 ### E2-009
 
-1. What must the two coefficients add to if a constant input is to pass unchanged?
-2. Follow the shared supply term through the combiner. Combine its two amplitudes before computing its variance.
-3. After imposing unit signal gain, there is only one free weight. Compare its optimum with the weight that nulls the shared pickup.
+1. The two coefficients add to one. What happens to the constant and to the sine term?
+2. Integrate the products of distinct trigonometric terms over a full period. Which terms survive?
+3. Locate the minimum of the resulting quadratic before imposing the interval restriction. At what $a$ does it pass an endpoint?
 
 ### E2-010
 
-1. Subtracting the means removes a constant offset. How does the variance of each mean depend on the number of observations that went into it?
-2. Give the next slot to the path where it buys the larger reduction in variance. Where are the two marginal reductions equal in a continuous model?
-3. A ramp evaluated at the mean slot equals the mean of the ramp samples. Which slot pairs have their midpoint at the center of the record?
+1. Vary the sizes first. How much does each reciprocal change when $n$ increases?
+2. For affine $f$ the average of the values is the value at the average index. Where is the center of all 64 indices?
+3. Pair $j$ with $63-j$. Try $4k+1$ in each of the first eight blocks and reflect those choices.
 
 ### E2-011
 
-1. Count a scan with no false alarms. What has to happen in every channel?
-2. If the noise tail above threshold is $p$, the chance of a quiet scan is $(1-p)^{100}$ under independence.
-3. Express the threshold in noise standard deviations. Under the signal model the standardized mean moves five units to the right. For dependent channels, bound the probability of a union by a sum.
+1. How does moving the lower limit change the area under a positive curve?
+2. For which $z$ does the constraint first become feasible? Solve the equality for $Q(z)$ before trying to find $z$.
+3. Use symmetry to integrate from zero. When comparing powers of $0.99$ with $1/2$, check the sign of the logarithm you divide by.
 
 ### E2-012
 
-1. Draw the region $I^2+Q^2>y$ in the voltage plane. A change to polar coordinates leaves only the radius in the exponential.
-2. Hold the reference value fixed until you know the conditional probability of crossing the threshold. Then average over the reference readings.
-3. The exponential of a sum factors into a product. For one noise power integrate $\exp(-k y/(MP))$ against its density, then use independence.
+1. Use $r^2/B$ as a variable. What happens to the square root at the lower limit?
+2. An exponential of a sum is a product. How many different one-dimensional integrals must you evaluate?
+3. Write $k_m$ as a difference quotient for an exponential at zero. How does the slope of a secant change along a strictly convex graph?
 
 ## Complete solutions
 
 ### E2-001
 
-**Step 1 — SETUP.** Above the match the inductor contributes more positive reactance and the capacitor contributes less negative reactance. Both changes move the impedance in the same direction. A power meter discards the sign of that motion.
-
-**Step 2 — ALGEBRA.** With $\omega_0=2\pi f_0$ the denominator of $\Gamma$ has real part $2R>0$. A zero therefore requires
+**Step 1 — SETUP.** Both values vanish at $1$. For $x>0$ the factorization
 
 $$
-\omega_0 L=\frac{1}{\omega_0 C},\qquad
-C=\frac{1}{\omega_0^2 L}\approx10.1321\,\mathrm{pF}.
+f(x)=\frac{\pi}{2}(x-1)\frac{x+1}{x}
 $$
 
-Let $B=\omega_0 L\approx157.080\,\Omega$. The reactance as a function of tuning error is
+shows that $f(x)$ has the sign of $x-1$. By contrast, $f(1/x)=-f(x)$ and $g(1/x)=g(x)$. Every $x>1$ has a partner on the other side of $1$ with exactly the same value of $g$.
 
-$$
-x(u)=X(\omega_0(1+u))=B\left(1+u-\frac{1}{1+u}\right)
-=B\frac{2u+u^2}{1+u}.
-$$
+**Step 2 — CHOICE.** A square turns a linear change into a quadratic one unless division cancels a factor. Here the denominator tends to one. Tracking the factor $x-1$ should therefore give both orders without a second differentiation.
 
-**Step 3 — CHOICE.** A voltage measurement retains direction in the complex plane. We can predict what a network analyzer sees and then ask what survives in a power reading. Write $g(u)=\mathrm{i}x(u)/(2R+\mathrm{i}x(u))$. The quotient rule gives
+**Step 3 — ALGEBRA.** The chain and quotient rules give
 
 $$
 \begin{aligned}
-\frac{d}{du}\left(x(u)\right)&=B\left(1+\frac{1}{(1+u)^2}\right),\\
-\frac{d}{du}\left(g(u)\right)&=\frac{2R\mathrm{i}}{(2R+\mathrm{i}x(u))^2}
-\frac{d}{du}\left(x(u)\right).
+\frac{d}{dx}\left(f(x)\right)&=\frac{\pi}{2}(1+x^{-2}),\\
+\frac{d}{dx}\left(g(x)\right)
+&=\frac{2f(x)(1+f(x)^2)-2f(x)^3}{(1+f(x)^2)^2}
+\frac{d}{dx}\left(f(x)\right)\\
+&=\frac{2f(x)}{(1+f(x)^2)^2}\frac{d}{dx}\left(f(x)\right).
 \end{aligned}
 $$
 
-At $u=0$ these slopes are $2B$ and $\mathrm{i}B/R$ respectively. The impedance moves even at the bottom of the power dip.
+The slopes at $1$ are $\pi$ and $0$, respectively.
 
-**Step 4 — TRICK.** Since $g(0)=0$, the linear voltage term supplies the entire quadratic power term. As $u\to0$,
-
-$$
-g(u)=\mathrm{i}\frac{B}{R}u+O(u^2),\qquad
-|g(u)|^2=\frac{B^2}{R^2}u^2+O(u^3).
-$$
-
-The sign reversal across the match disappears when the leading voltage term is multiplied by its conjugate. The power slope is zero.
-
-**Step 5 — DOMAIN.** The physical range is $u>-1$. The expansion is local to the match. At the match the complex slope exists but the reflected wave has zero amplitude and no defined phase. A phase reading there cannot determine the side of resonance.
-
-**Step 6 — CHECK.** At $101\,\mathrm{MHz}$, $u=0.01$ and $B/R=\pi$. The quadratic estimate is $0.00098696$. Direct substitution instead gives
+**Step 4 — TRICK.** Substituting $1+h$ in the factorization isolates the error in the tangent approximation,
 
 $$
-x(0.01)=B\frac{0.0201}{1.01}\approx3.12604\,\Omega,\qquad
-\frac{x(0.01)^2}{4R^2+x(0.01)^2}\approx0.00097626.
+f(1+h)=\pi h\frac{2+h}{2(1+h)}
+=\pi h-\frac{\pi h^2}{2(1+h)}.
 $$
 
-The tone passes. A tuner seeking the direction of correction could use the imaginary part of the reflection coefficient near the match. [E2-002](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band) asks where to place the dip when the edges matter.
+For $|h|<1/2$ the last denominator stays away from zero. Thus $f(1+h)=\pi h+O(h^2)$. Writing $y=f(1+h)^2$ gives
+
+$$
+y=\pi^2 h^2+O(h^3),\qquad
+g(1+h)=y-\frac{y^2}{1+y}=\pi^2h^2+O(h^3).
+$$
+
+**Step 5 — DOMAIN.** Equal leading terms at $h$ and $-h$ alone would not prove a loss of sign information. The exact symmetry pairs $1+h$ with $1/(1+h)$, which generally differs from $1-h$.
+
+**Step 6 — CHECK.** At $h=0.01$ the leading estimate is $\pi^2/10^4\approx0.00098696$. The gap to the proposed bound is small, so use the exact expression. With $v=201\pi/20200$,
+
+$$
+g(1.01)=\frac{v^2}{1+v^2}\approx0.00097626<10^{-3}.
+$$
+
+In fact $0<v<\pi/100$, so $g(1.01)<v^2<\pi^2/10^4<10^{-3}$ even without rounding. In [E2-002](ELECTRICAL_ENGINEERING.md#e2-002--a-movable-zero-on-a-fixed-interval) the zero can move. Where should it go to keep both ends of an interval small?
 
 ### E2-002
 
-**Step 1 — SETUP.** Tuning the center to zero uses the only adjustable component. The design question is whether moving the dip can trade excess margin at one edge for a reduction at the other.
-
-**Step 2 — CHOICE.** Reflected power grows strictly with $|X|$ because $z/(4R^2+z)$ has positive derivative $4R^2/(4R^2+z)^2$ for $z=X^2\ge0$. It suffices to track the two extreme reactances. Holding the other input fixed gives
+**Step 1 — SETUP.** For fixed $c$ the domain of $(x,e)$ is compact and every denominator is positive. A maximum exists. Since
 
 $$
-\frac{\partial}{\partial\omega}\left(X(\omega,C)\right)=L+\frac{1}{\omega^2 C}>0,\qquad
-\frac{\partial}{\partial C}\left(X(\omega,C)\right)=\frac{1}{\omega C^2}>0.
+\frac{d}{dz}\left(\frac{z}{1+z}\right)=\frac{1}{(1+z)^2}>0\qquad(z\ge0),
 $$
 
-The lowest frequency and smallest capacitor give the most negative candidate. The highest frequency and largest capacitor give the opposite extreme.
+minimizing the largest fraction is equivalent to minimizing the largest $|r|$.
 
-**Step 3 — ALGEBRA.** Denote those values by
-
-$$
-X_-(C_0)=aL-\frac{1}{a C_0(1-\eta)},\qquad
-X_+(C_0)=bL-\frac{1}{b C_0(1+\eta)}.
-$$
-
-The worst magnitude is $\max(-X_-(C_0),X_+(C_0))$. Its first argument strictly decreases with $C_0$ and its second strictly increases. Their crossing solves
+**Step 2 — CHOICE.** Work with the signed function first. Squaring hides the order of the values on opposite sides of the zero. Write $q=2r/\pi$. With the other variables fixed,
 
 $$
 \begin{aligned}
-X_-(C_0)+X_+(C_0)&=0,\\
-L(a+b)C_0&=\frac{1}{a(1-\eta)}+\frac{1}{b(1+\eta)},\\
-C_*&=\frac{b(1+\eta)+a(1-\eta)}{Lab(a+b)(1-\eta^2)}.
+\frac{\partial}{\partial x}\left(q(x,e,c)\right)&=1+\frac{1}{x^2c(1+e)},\\
+\frac{\partial}{\partial e}\left(q(x,e,c)\right)&=\frac{1}{xc(1+e)^2},\qquad
+\frac{\partial}{\partial c}\left(q(x,e,c)\right)=\frac{1}{xc^2(1+e)}.
 \end{aligned}
 $$
 
-**Step 4 — DOMAIN.** Both corner values tend to negative infinity as $C_0$ decreases to zero and to positive limits as $C_0$ increases without bound. There is exactly one crossing, with the larger error decreasing before it and increasing afterward. This proves global optimality. The condition $\eta<1$ keeps every actual capacitor positive.
+All three are positive. The range of $q$ runs from $L(c)=a-1/[ac(1-\eta)]$ to $U(c)=b-1/[bc(1+\eta)]$.
 
-**Step 5 — ALGEBRA.** The acceptance inequality reduces to $0.90X^2\le0.40R^2$, or $|X|\le2R/3=33.333\ldots\,\Omega$. Using unrounded capacitances gives
+**Step 3 — DOMAIN.** The largest absolute value is $\max(-L(c),U(c))$, even if both endpoints have the same sign. As $c$ increases from zero to infinity, $-L$ decreases from $+\infty$ to $-a$ and $U$ increases from $-\infty$ to $b$. Before their unique crossing the maximum decreases. After it the maximum increases.
 
-| Choice | Nominal pF | Worst magnitude in ohms | Reflected fraction |
-|---|---|---|---|
-| Center match, 1 percent | $10.13212$ | $34.9242$ | $0.10871$ |
-| Balanced, 1 percent | $10.24572$ | $32.9695$ | $0.09804$ |
-| Balanced, 2 percent | $10.25904$ | $34.5199$ | $0.10647$ |
+**Step 4 — ALGEBRA.** At the crossing $L(c)+U(c)=0$. Hence
 
-The one percent parts work with the balanced nominal value. Even the optimum fails at two percent. These conclusions assume a continuously selectable nominal capacitance and exact $R,L$.
+$$
+\begin{aligned}
+(a+b)c&=\frac{1}{a(1-\eta)}+\frac{1}{b(1+\eta)},\\
+c_*&=\frac{b(1+\eta)+a(1-\eta)}{ab(a+b)(1-\eta^2)}.
+\end{aligned}
+$$
 
-**Step 6 — CHECK.** At zero tolerance $C_*=1/(Lab)$, so the matched angular frequency is $\sqrt{ab}$. The two errors then reduce to $L(a-b)$ and $L(b-a)$. The geometric center appears because the capacitive reactance varies inversely with frequency.
+Put $m=(\pi/2)\max(-L,U)$. Evaluating $M=m^2/(1+m^2)$ before rounding gives
+
+$$
+\begin{array}{c|ccc}
+\eta & c & m & M(c)\\ \hline
+0.01 & 1 & 0.34924 & 0.10871\\
+0.01 & 1.011212 & 0.32969 & 0.09804\\
+0.02 & 1.012526 & 0.34520 & 0.10647
+\end{array}
+$$
+
+The bound requires $9m^2\le1$. It is attainable at the smaller $\eta$ and impossible at the larger one.
+
+**Step 5 — CHECK.** At $\eta=0$, $c_*=1/(ab)$. The signed endpoint values of $q$ reduce to $a-b$ and $b-a$. Its zero is at $\sqrt{ab}$, which explains why putting the zero at the arithmetic midpoint need not minimize the maximum.
 
 ### E2-003
 
-**Step 1 — SETUP.** The ADC retains only the values at $t_n=n/(25\,\mathrm{kHz})$ for integer $n$. A cosine of phase $\phi$ at the interfering frequency gives
+**Step 1 — SETUP.** For fixed $x>0$ write $p(t)=(1+x^2t^2)^{-1/2}$. The derivative
 
 $$
-\cos(2\pi n\,24/25+\phi)
-=\cos(2\pi n-2\pi n/25+\phi)
-=\cos(2\pi n/25-\phi).
+\frac{d}{dt}\left(p(t)\right)=-\frac{x^2t}{(1+x^2t^2)^{3/2}}
 $$
 
-Those samples could come from the wanted tone alone. No digital rule on these samples can separate two arbitrary contributions. The interference must be reduced before the ambiguity arises.
+is negative for $t>0$. Every other factor stays positive when one $t_j$ varies, so the product decreases in each coordinate.
 
-**Step 2 — CHOICE.** The capacitor current grows with frequency for fixed output voltage. Supplying that current requires a larger resistor drop. With $\omega=2\pi f$, balance of the two currents gives
+**Step 2 — CHOICE.** The lower bound at $1$ is hardest at the largest $t_j$. The upper bound at $24$ is hardest at the smallest. Checking both corners is necessary because each is allowed, and sufficient because they bound all intermediate choices.
 
-$$
-\frac{V_{\rm in}-V_{\rm out}}{R}=\mathrm{i}\omega C V_{\rm out},
-\qquad
-H_1(f;\tau)=\frac{V_{\rm out}}{V_{\rm in}}=\frac{1}{1+\mathrm{i}\omega\tau}.
-$$
-
-A buffer supplies the following section's current without drawing any from the preceding node. The individual voltage ratios then multiply.
-
-**Step 3 — CALCULUS.** For one stage the magnitude is $g(f,\tau)=(1+\omega^2\tau^2)^{-1/2}$ and
+**Step 3 — ALGEBRA.** With all coordinates equal to $t$, solve the level equation for $0<G<1$,
 
 $$
-\frac{\partial}{\partial\tau}\left(g(f,\tau)\right)
-=-\frac{\omega^2\tau}{(1+\omega^2\tau^2)^{3/2}}<0.
+(1+x^2t^2)^{-m/2}=G
+\quad\Longleftrightarrow\quad
+t=\frac{\sqrt{G^{-2/m}-1}}{x}.
 $$
 
-A product of positive gains therefore reaches its smallest value with every time constant at $1.05\tau_0$, and its largest with every one at $0.95\tau_0$.
-
-**Step 4 — ALGEBRA.** For $m$ equal stages at a tolerance extreme, gain $G$ means
+Thus the lower and upper limits on the coordinates are
 
 $$
-G=(1+\omega^2\tau^2)^{-m/2}
-\quad\Longrightarrow\quad
-\tau=\frac{\sqrt{G^{-2/m}-1}}{\omega}.
+L_m=\frac{\sqrt{0.10^{-2/m}-1}}{24},\qquad
+U_m=\sqrt{0.98^{-2/m}-1}.
 $$
 
-Let $\omega_p=2\pi(1\,\mathrm{kHz})$ and $\omega_s=2\pi(24\,\mathrm{kHz})$. The allowable interval must satisfy both
+We need $0.95a\ge L_m$ and $1.05a\le U_m$. The resulting endpoints are
 
 $$
-\frac{\sqrt{0.10^{-2/m}-1}}{0.95\omega_s}
-\le\tau_0\le
-\frac{\sqrt{0.98^{-2/m}-1}}{1.05\omega_p}.
+\begin{array}{c|cc}
+m & L_m/0.95 & U_m/1.05\\ \hline
+1&0.436398&0.193389\\
+2&0.131579&0.136054
+\end{array}
 $$
 
-| Sections | Lower bound in microseconds | Upper bound in microseconds |
-|---|---|---|
-| One | $65.9822/0.95\approx69.455$ | $32.3178/1.05\approx30.779$ |
-| Two buffered | $19.8944/0.95\approx20.942$ | $22.7364/1.05\approx21.654$ |
+The first interval is empty. For $m=2$, $L_2=1/8$ and $U_2=1/7$. The exact interval is $[5/38,20/147]$ and contains $0.042\pi\approx0.131947$.
 
-**Step 5 — DOMAIN.** One stage has no feasible interval. Two buffered stages admit the proposed $2100(10^{-8})\,\mathrm{s}=21\,\mu\mathrm{s}$. The tolerance applies to each product $RC$. Separate five percent component tolerances could give a wider product range.
+**Step 4 — DOMAIN.** For $0\le\epsilon<1$ both scale factors are positive. The two bounds on $a$ meet when
 
-**Step 6 — CHECK.** With both time constants at $22.05\,\mu\mathrm{s}$ the passband gain is $1/(1+(2\pi\,1000\cdot22.05\cdot10^{-6})^2)\approx0.98117$. At $19.95\,\mu\mathrm{s}$ the high-frequency gain is approximately $0.09950$. The stopband has little margin. [E2-004](ELECTRICAL_ENGINEERING.md#e2-004--the-missing-buffer) tests the assumption that allows the gains to multiply.
+$$
+\frac{L_2}{1-\epsilon}=\frac{U_2}{1+\epsilon},
+\qquad \epsilon=\frac{U_2-L_2}{U_2+L_2}=\frac1{15}.
+$$
+
+Any larger $\epsilon$ raises the lower endpoint and lowers the upper one, leaving no solution.
+
+**Step 5 — CHECK.** At equality $a=(L_2+U_2)/2=15/112$. The extreme coordinates are exactly $1/8$ and $1/7$. Substitution gives $1/(1+3^2)=0.10$ and $1/(1+1/49)=0.98$. [E2-004](ELECTRICAL_ENGINEERING.md#e2-004--a-coefficient-that-changes-the-feasible-interval) changes a single coefficient in the squared denominator.
 
 ### E2-004
 
-**Step 1 — SETUP.** Removing the buffer forces the first resistor to carry both capacitor currents. At zero frequency the capacitors draw no current, so both circuits still have unit direct-current gain. A continuity test alone would miss the difference.
-
-**Step 2 — CHOICE.** Work backward from a specified output. With $x=2\pi f\tau$, the second node needs current $(V_1-V_2)/R=\mathrm{i}x V_2/R$. Hence $V_1=(1+\mathrm{i}x)V_2$. The first node must supply that current in addition to its local shunt current.
-
-**Step 3 — ALGEBRA.** Multiplying the first balance by $R$ gives
+**Step 1 — SETUP.** All the curves start at one with slope zero. For $x>0$,
 
 $$
-\begin{aligned}
-V_0-V_1&=\mathrm{i}x V_1+(V_1-V_2),\\
-V_0&=(1+\mathrm{i}x)V_1+\mathrm{i}x V_2\\
-&=((1+\mathrm{i}x)^2+\mathrm{i}x)V_2=(1-x^2+3\mathrm{i}x)V_2.
-\end{aligned}
+\frac{d}{dx}\left(H_b(x)\right)
+=-\frac{bx+2x^3}{(1+bx^2+x^4)^{3/2}}<0.
 $$
 
-Thus the squared inverse gain is
+Each curve decreases to zero, so it takes each value $G\in(0,1)$ once.
+
+**Step 2 — ALGEBRA.** Setting $v=x^2$ gives $v^2+bv=G^{-2}-1$. The positive solution and the admissible interval are
 
 $$
-|H(f)|^{-2}=(1-x^2)^2+9x^2=1+7x^2+x^4.
+v_b(G)=\frac{\sqrt{b^2+4(G^{-2}-1)}-b}{2},
+\qquad
+\frac{\sqrt{v_b(0.10)}}{24}\le a\le\sqrt{v_b(0.98)}.
 $$
 
-At $21\,\mu\mathrm{s}$, the two $x$ values are approximately $0.13195$ and $3.16673$. Substitution gives voltage magnitudes $0.94400$ and $0.07630$. Only the high-frequency requirement passes.
+For $b=2$, $H_2(x)=1/(1+x^2)$ gives $1/8\le a\le1/7$. For $b=7$ the lower endpoint is about $0.11061$ and the upper is $0.07672$. No $a$ qualifies.
 
-**Step 4 — TRICK.** For small $z$, $(1+z)^{-1/2}=1-z/2+O(z^2)$. At $x\to0$, the loaded gain is $1-7x^2/2+O(x^4)$, while the buffered gain is $1/(1+x^2)=1-x^2+O(x^4)$. Loading multiplies the leading loss by $3.5$. Both gains have zero slope at the origin, so measuring just that slope misses the effect.
+**Step 3 — CHOICE.** Increasing $b$ makes the first inequality harder and the second easier. To see how far $b$ can increase, fix $y=a^2$ and spend the entire allowance from the first inequality. If even this value fails the second, no smaller $b$ can help at that $y$.
 
-**Step 5 — DOMAIN.** Let $y=x^2\ge0$. The polynomial $1+7y+y^2$ has derivative $7+2y>0$. For a target $0<G<1$ the single admissible crossing is
+**Step 4 — ALGEBRA.** Put $A=0.98^{-2}-1$ and $k=24^2$. The two inequalities become
 
 $$
-\begin{aligned}
-y^2+7y+1-G^{-2}&=0,\\
-y(G)&=\frac{-7+\sqrt{49+4(G^{-2}-1)}}{2},\\
-\tau(G,f)&=\frac{\sqrt{y(G)}}{2\pi f}.
-\end{aligned}
+by+y^2\le A,\qquad kby+k^2y^2\ge99.
 $$
 
-The passband demands $\tau\le12.210\,\mu\mathrm{s}$. The stopband demands $\tau\ge17.605\,\mu\mathrm{s}$. No common scaling works, even before component spread.
+The largest permitted coefficient at $y$ is $B(y)=A/y-y$. Substitution gives
 
-**Step 6 — CHECK.** The buffered squared inverse gain is $(1+x^2)^2$. Subtracting it from the loaded value gives $5x^2$, positive at every nonzero frequency. This agrees with the extra current demanded from the first resistor. Restoring isolation is one tested remedy. A design with unequal sections would need a fresh calculation.
+$$
+kA+k(k-1)y^2\ge99,\qquad
+y\ge y_*=\sqrt{\frac{99-kA}{k(k-1)}}.
+$$
+
+**Step 5 — DOMAIN.** Here $99>kA$ and $0<y_*<\sqrt A$. On $0<y\le\sqrt A$ the derivative of $B$ is $-A/y^2-1<0$. Larger $y$ would force $b<0$. Thus $b_{\max}=B(y_*)\approx2.72042$, attained at $a=\sqrt{y_*}\approx0.12277$ where both constraints are equalities.
+
+**Step 6 — CHECK.** The expansion $(1+z)^{-1/2}=1-z/2+O(z^2)$ gives $1-H_b(x)=bx^2/2+O(x^4)$ for fixed $b$. Changing $2$ to $7$ multiplies the leading loss by $3.5$ despite the identical slopes. At $b=0$ the first nonzero term is $x^4/2$.
 
 ### E2-005
 
-**Step 1 — SETUP.** The point model places every charge element at distance $h$. Every element away from the center actually lies farther away. The approximation must overestimate the potential. Far above the disk, the distances become nearly equal.
-
-**Step 2 — CHOICE.** Points around one ring all contribute through the same distance. Summing their area first replaces a two-dimensional panel by a radial integral. The ring carries charge $2\pi\sigma r\,dr$, so
+**Step 1 — SETUP.** At $u=0$ the integrand equals one for $s>0$. The integral from $\delta$ to $1$ is $1-\delta$, so $V(0)=1$. For fixed $u\ne0$,
 
 $$
-V(h)=\frac{\sigma}{2\epsilon}\int_0^a\frac{r}{\sqrt{r^2+h^2}}\,dr.
+\frac{\partial}{\partial s}\left(\sqrt{s^2+u^2}\right)=\frac{s}{\sqrt{s^2+u^2}}.
 $$
 
-With $w=r^2+h^2$, $dw=2r\,dr$. The integral is
+Evaluation at both endpoints gives $V(u)=\sqrt{1+u^2}-|u|$. This also gives the value just found at zero.
+
+**Step 2 — DOMAIN.** The integrand is even in $u$, but symmetry at a point does not guarantee a horizontal tangent. For $h\ne0$,
 
 $$
-\frac12\int_{h^2}^{a^2+h^2} w^{-1/2}\,dw
-=\sqrt{a^2+h^2}-h.
+\frac{V(h)-V(0)}{h}
+=\frac{\sqrt{1+h^2}-1}{h}-\frac{|h|}{h}
+=\frac{h}{\sqrt{1+h^2}+1}-\frac{|h|}{h}.
 $$
 
-**Step 3 — DOMAIN.** For $h>0$ the kernel is smooth. At $h=0$ the area factor cancels the radial singularity for $r>0$. The integral from a small radius $\delta$ to $a$ is $a-\delta$, so the potential at the surface is finite and equals the limit $\sigma a/(2\epsilon)$. This is a prescribed panel density. A conducting disk with specified voltage would require solving for its charge distribution.
+The limits from the left and right are $1$ and $-1$. The function is continuous with a corner at zero.
 
-**Step 4 — TRICK.** Far from the panel, subtracting two nearly equal lengths loses precision. Multiplication by the conjugate sum gives
+**Step 3 — CHOICE.** For large $|u|$, both terms in the difference are close to $|u|$, while the answer is small. Their sum is easy to evaluate accurately. Their product as conjugate factors is exactly one.
 
-$$
-V(h)=\frac{\sigma}{2\epsilon}
-\frac{(\sqrt{a^2+h^2}-h)(\sqrt{a^2+h^2}+h)}{\sqrt{a^2+h^2}+h}
-=\frac{\sigma a^2}{2\epsilon(\sqrt{a^2+h^2}+h)}.
-$$
-
-**Step 5 — ALGEBRA.** The point potential is $V_p(h)=\sigma\pi a^2/(4\pi\epsilon h)$. The common factors cancel. Since the error is positive,
+**Step 4 — TRICK.** Rationalizing and then dividing by $|u|$ gives
 
 $$
-\begin{aligned}
-\frac{V_p(h)-V(h)}{V(h)}
-&=\frac{\sqrt{1+(a/h)^2}-1}{2},\\
-\sqrt{1+(a/h)^2}\le1.02
-&\iff (a/h)^2\le0.0404\\
-&\iff h\ge a/\sqrt{0.0404}\approx4.97519a.
-\end{aligned}
+V(u)=\frac{1}{\sqrt{1+u^2}+|u|}
+=\frac{1/|u|}{\sqrt{1+1/u^2}+1}\qquad(u\ne0).
 $$
 
-The solver can use the point model from about $9.9504\,\mathrm{mm}$ upward. At $8\,\mathrm{mm}$ the error is about $1.539$ percent. At $10\,\mathrm{mm}$ it falls to $0.9902$ percent.
+The first reciprocal also holds at zero. The last form shows why $1/(2u)$ is plausible for large positive $u$.
 
-**Step 6 — CHECK.** The prefactor $\sigma/(2\epsilon)$ has units of volts per meter. Multiplying it by a length gives volts. As $h/a$ grows, the denominator in Step 4 approaches $4\epsilon h$ in ratio, giving the expected potential of the total charge. The distance rule applies to potential. [E2-006](ELECTRICAL_ENGINEERING.md#e2-006--a-mesh-that-loses-the-electric-field) tests what happens when the output is its normal derivative.
+**Step 5 — ALGEBRA.** For $u>0$ the approximation is always high. Its relative error is
+
+$$
+E(u)=\frac{1}{2uV(u)}-1=\frac{\sqrt{1+u^{-2}}-1}{2}.
+$$
+
+Both sides of $\sqrt{1+u^{-2}}\le1.02$ are positive. Squaring gives $u^{-2}\le0.0404$, hence $u\ge50/\sqrt{101}\approx4.97519$.
+
+**Step 6 — CHECK.** At $u=4$ the error is about $0.01539$, while at $u=5$ it is $0.009902$. At the other end, differentiating the integrand at $u=0$ for each $s>0$ would give zero. [E2-006](ELECTRICAL_ENGINEERING.md#e2-006--an-integral-and-two-orders-of-limits) locates the contribution that this procedure misses.
 
 ### E2-006
 
-**Step 1 — SETUP.** For fixed $s>0$ the field integrand tends to zero with height. But at $s=u$ it equals $1/(2^{3/2}u)$. A region shrinking in width like $u$ can still carry a finite contribution. A probe close to the panel tests the mesh near the axis.
+**Step 1 — SETUP.** At each fixed $s>0$ the numerator tends to zero and the denominator tends to $s^3$. Also $K(0,u)=0$. Yet $K(u,u)=1/(2^{3/2}u)$ for $0<u\le1$. A narrowing region near zero can retain area even though every fixed point loses height.
 
-**Step 2 — CHOICE.** To locate the important rings we need the accumulated field up to an arbitrary radius $b$, where $0\le b\le1$. At fixed $u>0$,
+**Step 2 — CHOICE.** Keep the upper endpoint variable. This gives the full integral and also measures how much lies in that shrinking region. At fixed $u>0$,
 
 $$
 \begin{aligned}
-\frac{d}{ds}\left(\frac{-u}{\sqrt{s^2+u^2}}\right)
+\frac{\partial}{\partial s}\left(\frac{-u}{\sqrt{s^2+u^2}}\right)
 &=\frac{us}{(s^2+u^2)^{3/2}},\\
-J(b,u)&=\int_0^b\frac{us}{(s^2+u^2)^{3/2}}\,ds
-=1-\frac{u}{\sqrt{b^2+u^2}},\\
-F(u)&=J(1,u)=1-\frac{u}{\sqrt{1+u^2}}.
+J(b,u)=\int_0^b K(s,u)\,ds
+&=1-\frac{u}{\sqrt{b^2+u^2}},\\
+F(u)=J(1,u)&=1-\frac{u}{\sqrt{1+u^2}}.
 \end{aligned}
 $$
 
-The one-sided limit is one. In physical units the field approaches $\sigma/(2\epsilon)$ from above the panel.
-
-**Step 3 — DOMAIN.** For every fixed positive integer $N$, all midpoints $s_j=(j+1/2)/N$ are positive. Each summand therefore tends to zero. Conversely, at fixed $u>0$ the continuous integrand admits convergent midpoint sums. Consequently
+**Step 3 — DOMAIN.** With $N$ fixed, every midpoint is positive and the sum is finite. With $u>0$ fixed, the integrand is continuous on $[0,1]$ and the midpoint sums converge. These facts give different answers,
 
 $$
-\begin{aligned}
-F_N(u)&=\frac1N\sum_{j=0}^{N-1}\frac{us_j}{(s_j^2+u^2)^{3/2}},\\
-\lim_{N\to\infty}\lim_{u\downarrow0}F_N(u)&=0,\qquad
-\lim_{u\downarrow0}\lim_{N\to\infty}F_N(u)=1.
-\end{aligned}
+\lim_{N\to\infty}\lim_{u\downarrow0}F_N(u)=0,\qquad
+\lim_{u\downarrow0}\lim_{N\to\infty}F_N(u)=\lim_{u\downarrow0}F(u)=1.
 $$
 
-The calculation says nothing about assigning a single normal field on the charged sheet itself.
-
-**Step 4 — ALGEBRA.** At $u=0.001$, $N=100$, the first sample lies at $0.005$, five heights away in radial distance. Writing $z=Nu=0.1$ cancels the powers of $N$ and gives
+**Step 4 — ALGEBRA.** In the midpoint formula multiply numerator and denominator inside the sum by $N^3$ and absorb the outside $1/N$. At $Nu=0.1$,
 
 $$
 F_{100}(0.001)=\sum_{j=0}^{99}
 \frac{0.1(j+1/2)}{((j+1/2)^2+0.01)^{3/2}}\approx0.469276.
 $$
 
-The exact value is $0.999000$ to six decimals. The relative error is about $53.0$ percent. The first ring alone contributes $J(0.01,0.001)=1-1/\sqrt{101}\approx0.90050$ in the exact integral.
+The exact integral is about $0.999000$. The first interval alone contains $J(0.01,0.001)=1-1/\sqrt{101}\approx0.90050$. Its midpoint lies five times as far from zero as $u$.
 
-**Step 5 — ALGEBRA.** Set $q=J(s,u)$. Then $dq$ is exactly the field integrand times $ds$. Solving for the radius gives
-
-$$
-1-q=\frac{u}{\sqrt{s^2+u^2}},\qquad
-s=u\sqrt{(1-q)^{-2}-1}.
-$$
-
-At $q=0.9F(u)$ this gives $s\approx0.00986$ for the test height. Thus 90 percent comes from within a physical radius of about $9.86h$. Equal steps in $q$ divide the field contribution equally. The transformed integral is $\int_0^{F(u)}1\,dq$, exact even with one midpoint for this uniform disk. A varying density would still have to be sampled.
-
-**Step 6 — CHECK.** The axial potential is $V(h)=\sigma(\sqrt{a^2+h^2}-h)/(2\epsilon)$. Differentiating at positive height gives
+**Step 5 — ALGEBRA.** For $0\le q\le F(u)<1$ solve $J(b,u)=q$. Both sides of $u/\sqrt{b^2+u^2}=1-q$ are positive, giving
 
 $$
--\frac{d}{dh}\left(V(h)\right)
-=\frac{\sigma}{2\epsilon}\left(1-\frac{h}{\sqrt{a^2+h^2}}\right),
+b(q)=u\sqrt{(1-q)^{-2}-1}.
 $$
 
-which reproduces the field and its sign. For a triangular panel, I4-006 asks where the same concentration invalidates a pointwise limit.
+At $q=0.9F(u)$ this is about $0.00986$. Choose $b_j=b(jF(u)/N)$ for $j=0,\ldots,N$.
+
+**Step 6 — CHECK.** The endpoints are $b_0=0$ and $b_N=1$. The integral between neighbors equals $J(b_j,u)-J(b_{j-1},u)=F(u)/N$. As $u$ decreases the interior endpoints move toward zero with the area they track.
 
 ### E2-007
 
-**Step 1 — SETUP.** Let $x=N\Delta f/F_s$ be the drift in cycles over $N$ sample intervals. For the average $\bar z$,
+**Step 1 — SETUP.** At $t=0$ the terms all equal one. As $t$ increases they spread around the unit circle. Their individual lengths stay fixed, so the loss of length in the average comes entirely from their differing directions.
+
+**Step 2 — CHOICE.** Pair indices $n$ and $N-1-n$. Their angles average to $\alpha=\pi(N-1)t$, independent of the pair. Rotating by $-\alpha$ gives
 
 $$
-\mathbb E\bar z=A D_N(x),\qquad
-D_N(x)=\frac1N\sum_{n=0}^{N-1}\exp(2\pi\mathrm{i}xn/N).
+e^{-\mathrm{i}\alpha}D_N(t)=\frac1N\sum_{n=0}^{N-1}\cos(a_nt),
+\qquad a_n=2\pi\left(n-\frac{N-1}{2}\right).
 $$
 
-The desired arrows turn by a fixed angle per sample. Independent errors have no preferred direction in the mean. Their cross terms vanish, giving
+The two sines in each pair cancel because their arguments have opposite signs.
+
+**Step 3 — DOMAIN.** For the four candidates $|a_nt|\le127\pi/256<\pi/2$. Every cosine is positive. The real sum therefore equals $|D_N(t)|$, and the direction of $D_N(t)$ is $\alpha$ modulo $2\pi$. This argument for taking the magnitude requires the sign check.
+
+**Step 4 — CALCULUS.** The sum is even. For $0<t\le1/256$,
 
 $$
-\mathbb E|\bar z-\mathbb E\bar z|^2
-=\frac{1}{N^2}\sum_{n=0}^{N-1}\mathbb E|e_n|^2=\frac{\sigma^2}{N}.
+\frac{d}{dt}\left(|D_N(t)|\right)
+=-\frac1N\sum_{n=0}^{N-1} a_n\sin(a_nt)<0.
 $$
 
-**Step 2 — CHOICE.** The longest feasible record will win on noise. To check the signal, rotate the arrows together until the first and last make opposite angles with the real axis. The sideways components then cancel in pairs.
+The sine has the sign of its argument, and some $a_n$ are nonzero. The two endpoints are the only minima.
 
-**Step 3 — TRICK.** Put $r=\exp(2\pi\mathrm{i}x/N)$. Multiplying the sum by $1-r$ cancels all interior terms. Using $1-e^{2\mathrm{i}u}=-2\mathrm{i}e^{\mathrm{i}u}\sin u$ gives
-
-$$
-D_N(x)=\frac{1-r^N}{N(1-r)}
-=\exp\!\left(\mathrm{i}\pi x\frac{N-1}{N}\right)
-\frac{\sin(\pi x)}{N\sin(\pi x/N)}.
-$$
-
-**Step 4 — DOMAIN.** For $x$ an integer multiple of $N$, the original average gives $D_N=1$. Other integer drifts give zero. Here $|x|\le1/2$, so no null occurs. The sine ratio is positive by continuity at zero. The phase of the mean is the signal phase at $(N-1)/(2F_s)$, midway between the first and last samples.
-
-**Step 5 — ALGEBRA.** For $a_n=2\pi(n-(N-1)/2)/N$ the rotated mean response is the real average of $\cos(a_n x)$. On $0\le x\le1/2$ each term has slope
+**Step 5 — TRICK.** For $r=e^{2\pi\mathrm{i}t}\ne1$, multiplying the sum by $1-r$ cancels all interior terms. Using $1-e^{2\mathrm{i}v}=-2\mathrm{i}e^{\mathrm{i}v}\sin v$ gives
 
 $$
-\frac{d}{dx}\left(\cos(a_n x)\right)=-a_n\sin(a_n x)\le0
+D_N(t)=\frac{1-r^N}{N(1-r)}
+=e^{\mathrm{i}\alpha}\frac{\sin(\pi Nt)}{N\sin(\pi t)}.
 $$
 
-since $|a_n x|<\pi/2$. The response is even. Thus the edge $|x|=N/256$ gives the minimum for each record. In increasing order of $N$ the retained fractions are
-
-$$
-0.99361,\qquad 0.97452,\qquad 0.90034,\qquad 0.63664.
-$$
-
-Choose $N=32$. The variance is $\sigma^2/32$ and the midpoint is $242.1875\,\mu\mathrm{s}$ after the first sample.
-
-**Step 6 — CHECK.** At zero drift all four records retain the full tone. At $250\,\mathrm{Hz}$ a record of $256$ samples would trace a full circle and cancel it exactly. In [E2-008](ELECTRICAL_ENGINEERING.md#e2-008--a-strong-neighbor-in-the-spectrum) that cancellation becomes useful when the turning arrows belong to another tone.
-
-### E2-008
-
-**Step 1 — SETUP.** A bin is $2000\,\mathrm{Hz}$ wide, so the first separation is $x=2.25$. Write $D(x)=N^{-1}\sum_{n=0}^{N-1}\exp(2\pi\mathrm{i}xn/N)$. Equal weights give $\mathbb E T=A+B D(x)$. Measure the unwanted contribution by $|B D(x)|$, independently of its phase relative to $A$.
-
-**Step 2 — CHOICE.** The taper is a constant minus a cosine. Resolve the cosine into two rotating waves. Each moves the neighbor by one bin, so we can use three copies of the same response.
-
-**Step 3 — TRICK.** With $u=2\pi n/N$, multiplication gives
-
-$$
-(1-\cos u)e^{\mathrm{i}xu}
-=e^{\mathrm{i}xu}-\tfrac12 e^{\mathrm{i}(x-1)u}-\tfrac12 e^{\mathrm{i}(x+1)u}.
-$$
-
-The tapered response is $W(x)=D(x)-[D(x-1)+D(x+1)]/2$. A full turn sums to zero, so $D(\pm1)=0$ and $W(0)=D(0)=1$. Both estimates preserve the wanted voltage.
-
-**Step 4 — ALGEBRA.** For these noninteger arguments sum the geometric series using $D(x)=(1-e^{2\pi\mathrm{i}x})/[32(1-e^{2\pi\mathrm{i}x/32})]$. This gives
-
-$$
-\begin{aligned}
-D(1.25)&\simeq0.14231+0.11106\mathrm{i},\\
-D(2.25)&\simeq0.08521+0.05396\mathrm{i},\\
-D(3.25)&\simeq0.06292+0.03167\mathrm{i},\\
-W(2.25)&\simeq-0.01741-0.01741\mathrm{i}.
-\end{aligned}
-$$
-
-The respective contributions in units of $|A|$ are $10|D|\simeq1.009$ and $10|W|\simeq0.246$. Only the taper meets the requirement at this separation.
-
-**Step 5 — DOMAIN.** At one bin, $D(1)=D(2)=0$ but $D(0)=1$. The taper moves half the unwanted amplitude directly into the measurement, giving $W(1)=-1/2$. The contributions are now zero and $5|A|$. An exact null is valuable only to the extent that the frequency separation stays there.
-
-**Step 6 — CHECK.** Independence gives $\mathbb E|T-\mathbb E T|^2=\sigma^2\sum_n w_n^2/N^2$. For the taper,
-
-$$
-\sum_{n=0}^{N-1}(1-\cos u_n)^2
-=\sum_{n=0}^{N-1}\left(\tfrac32-2\cos u_n+\tfrac12\cos(2u_n)\right)
-=\tfrac32 N,\qquad u_n=2\pi n/N .
-$$
-
-The cosines complete one and two turns. The noise variance rises from $\sigma^2/N$ to $3\sigma^2/(2N)$. Reducing leakage at $2.25$ bins costs half again as much noise power. The force loggers in E1-004 also give different rejection at the same delay by changing the weights.
-
-### E2-009
-
-**Step 1 — SETUP.** For real weights $w,v$, $\mathbb E(wX_1+vX_2)=(w+v)s$. Unit signal gain requires $v=1-w$. Thus
-
-$$
-\widehat s=wX_1+(1-w)X_2
-=s+(2-w)Z+w n_1+(1-w)n_2.
-$$
-
-**Step 2 — CHOICE.** The second channel also measures the disturbance. Subtracting some of that reading can remove pickup while increasing the contribution from its private noise. Track the three independent sources separately. Counting the two copies of $Z$ as independent would lose the cancellation.
-
-**Step 3 — ALGEBRA.** The variance at fixed $s$ is
-
-$$
-\begin{aligned}
-V(w)&=4(2-w)^2+w^2+(1-w)^2\\
-&=6w^2-18w+17=6(w-3/2)^2+7/2,\\
-\frac{d}{dw}\left(V(w)\right)&=12w-18.
-\end{aligned}
-$$
-
-The positive square gives the unique minimum at $w=3/2$. The estimate $1.5X_1-0.5X_2$ has variance $3.5\,\mathrm{mV}^2$. It keeps half the original supply amplitude and pays $2.5\,\mathrm{mV}^2$ in private noise.
-
-**Step 4 — DOMAIN.** Nonnegative weights restrict $w$ to $[0,1]$. The variance decreases up to the right endpoint. Use channel 1 alone for variance $5\,\mathrm{mV}^2$, compared with $17\,\mathrm{mV}^2$ for channel 2 alone. Exact rejection requires $w=2$. The supply disappears, but $2n_1-n_2$ also has variance $5\,\mathrm{mV}^2$.
-
-If $Z=z$ is fixed and unknown, the bias at a given $z$ is $(2-w)z$. Unbiasedness for all $s,z$ forces exact rejection. The statistical optimum depended on being able to average over supply fluctuations.
-
-**Step 5 — CHECK.** The difference $X_1-X_2$ contains no signal. Any further weight change adds a multiple of this difference. At the optimum the covariance of the error with that direction is
-
-$$
-\operatorname{Cov}\left(\tfrac12 Z+\tfrac32 n_1-\tfrac12 n_2,
--Z+n_1-n_2\right)=-2+\tfrac32+\tfrac12=0.
-$$
-
-An adjustment by $h(X_1-X_2)$ can therefore only add $6h^2$ to the variance. In [E2-010](ELECTRICAL_ENGINEERING.md#e2-010--a-calibration-that-drifts) a single channel must measure its own disturbance at other times.
-
-### E2-010
-
-**Step 1 — SETUP.** Let $S$ and $R$ be the signal and reference slot sets, of sizes $n$ and $64-n$. Write the estimate and its expectation as
-
-$$
-\widehat s=\frac1n\sum_{j\in S}Y_j-\frac1{64-n}\sum_{j\in R}Y_j,
-\qquad
-\mathbb E\widehat s=s+\bar b_S-\bar b_R ,
-$$
-
-where $Y_j$ denotes the reading. A constant offset cancels. Independent errors contribute variance
-
-$$
-V(n)=n\frac{9}{n^2}+(64-n)\frac{1}{(64-n)^2}
-=\frac9n+\frac1{64-n}.
-$$
-
-**Step 2 — CHOICE.** Moving one slot to the signal side improves that mean and worsens the reference mean. Balance the two rates of change before checking the integer counts. Equal time would make sense for equal noise levels.
-
-**Step 3 — ALGEBRA.** Continue the expression to a real allocation $0<x<64$. At a stationary point,
-
-$$
-\begin{aligned}
-\frac{d}{dx}\left(V(x)\right)&=-\frac9{x^2}+\frac1{(64-x)^2}=0,\\
-\frac3x&=\frac1{64-x},\qquad 3(64-x)=x .
-\end{aligned}
-$$
-
-Both denominators are positive. The second derivative $18/x^3+2/(64-x)^3$ is positive everywhere on this interval. The continuous minimum $48$ is feasible. Use $48$ signal readings and $16$ references. The variance is $9/48+1/16=0.25\,\mathrm{mV}^2$, down from $10/32=0.3125\,\mathrm{mV}^2$ at equal allocation.
-
-**Step 4 — DOMAIN.** With a ramp the bias becomes $d(\bar j_S-\bar j_R)$. In the proposed order the mean slots are $47/2=23.5$ and $(48+63)/2=55.5$. The bias is $-32d=-0.320\,\mathrm{mV}$ for the stated drift. A later, higher reference makes the reported signal too low.
-
-**Step 5 — ALGEBRA.** Pair each slot $j$ in the first half with $63-j$. Every pair has mean slot $31.5$. Assign eight pairs to the reference using
-
-$$
-\{4k+1,\ 62-4k\},\qquad k=0,1,\ldots,7.
-$$
-
-Use the other 24 pairs for the signal. Each mean now samples the same average offset $b_0+31.5d$. The error variances and counts are unchanged.
-
-**Step 6 — CHECK.** The first reference pair is $(1,62)$ and the last is $(29,34)$. The schedule has one reference in each block of four. It removes every affine drift and keeps the $0.50\,\mathrm{mV}$ standard deviation. Quadratic drift depends on mean squared times, which this symmetry alone does not equalize.
-
-### E2-011
-
-**Step 1 — SETUP.** Write the upper tail of a standard normal variable as
-
-$$
-Q(z)=\int_z^\infty\phi(u)\,du,\qquad
-\phi(u)=\frac{1}{\sqrt{2\pi}}e^{-u^2/2}.
-$$
-
-With $z=t/\sigma$, a noise-only channel crosses with probability $p=Q(z)$. In an active channel the probability is $P_D=Q(z-s/\sigma)=Q(z-5)$.
-
-**Step 2 — CHOICE.** Increasing $t$ reduces both probabilities. In fact the fundamental theorem of calculus gives
-
-$$
-\frac{d}{dt}\left(Q((t-s)/\sigma)\right)
-=-\frac1{\sigma}\phi((t-s)/\sigma)<0.
-$$
-
-The smallest allowed threshold gives the largest detection probability. A quiet scan requires every channel to be quiet. For $m$ independent noise channels,
-
-$$
-P_{\rm FA,scan}=1-(1-p)^m .
-$$
-
-**Step 3 — ALGEBRA.** Set that expression equal to $0.01$ and solve for the allowable tail probability and threshold.
-
-$$
-p_m=1-0.99^{1/m},\qquad z_m=Q^{-1}(p_m),\qquad t_m=\sigma z_m .
-$$
-
-For a numerical evaluation, bisect $[0,5]$ for each $z_m$. At a midpoint $u$, increase the lower endpoint if $Q(u)>p_m$ and decrease the upper endpoint otherwise. Use $Q(u)=\tfrac12\operatorname{erfc}(u/\sqrt2)$. After 24 steps the bracket is narrower than $3\times10^{-7}$.
-
-**Step 4 — ALGEBRA.** With voltages in millivolts the results are
+At integer $t$ use the original sum, which is one. Substituting $t=1/256$ gives
 
 $$
 \begin{array}{c|cccc}
-m&p_m&z_m&t_m&Q(z_m-5)\\ \hline
-1&0.0100000&2.32635&1.16317&0.99625\\
-100&0.000100498&3.71776&1.85888&0.90012
+N&16&32&64&128\\ \hline
+|D_N(1/256)|&0.99361&0.97452&0.90034&0.63664
 \end{array}
 $$
 
-These last probabilities refer to the active channel. A false indication elsewhere in the scan does not count as finding the signal.
+The largest allowed choice is $32$.
 
-**Step 5 — DOMAIN.** Shared interference can invalidate the product for a quiet scan. The union bound still gives $P_{\rm FA,scan}\le100p$. Taking $p=0.0001$ therefore suffices, with $t=0.50\,Q^{-1}(0.0001)\simeq1.85951\,\mathrm{mV}$ for the stated marginal noise distribution.
+**Step 6 — CHECK.** With $N=256$ at the same endpoint, the terms form a full regular polygon. Terms $128$ indices apart cancel exactly. This gives zero, as does the sine numerator. In [E2-008](ELECTRICAL_ENGINEERING.md#e2-008--unequal-weights-on-a-circle) unequal weights change which sums vanish.
 
-**Step 6 — CHECK.** Reusing the single-channel threshold gives $1-0.99^{100}\simeq0.634$ under independence. The light would come on in most empty scans. The scale $\sigma$ was known here. In [E2-012](ELECTRICAL_ENGINEERING.md#e2-012--a-threshold-set-by-nearby-bins) the reference itself fluctuates.
+### E2-008
+
+**Step 1 — SETUP.** Write $D(x)=W(x,0)$. For $x$ not a multiple of $32$, a finite geometric sum gives
+
+$$
+D(x)=\frac{1-e^{2\pi\mathrm{i}x}}{32(1-e^{2\pi\mathrm{i}x/32})}.
+$$
+
+For integer multiples of $32$ every term is one. At all other integers the numerator vanishes and $D$ is zero.
+
+**Step 2 — TRICK.** Use $2\cos u=e^{\mathrm{i}u}+e^{-\mathrm{i}u}$ before summing. Then
+
+$$
+W(x,t)=D(x)-\frac{t}{2}(D(x-1)+D(x+1)).
+$$
+
+This gives $W(0,t)=1$ and $W(1,t)=-t/2$. One shifted term at $x=1$ has become constant.
+
+**Step 3 — CHOICE.** At $x=9/4$ write $W=A-tB$ with $A=D(9/4)$ and $B=(D(5/4)+D(13/4))/2$. A real change in $t$ moves the point along a straight line in the complex plane. Squaring the distance to zero preserves its ordering and makes it a quadratic.
+
+**Step 4 — ALGEBRA.** Multiplying by the complex conjugate gives
+
+$$
+\begin{aligned}
+S(t)&=|A|^2-2t\operatorname{Re}(A\overline B)+t^2|B|^2,\\
+\frac{d}{dt}\left(S(t)\right)&=2t|B|^2-2\operatorname{Re}(A\overline B).
+\end{aligned}
+$$
+
+The geometric formula gives $A\approx0.085206+0.053956\mathrm{i}$ and $B\approx0.102616+0.071366\mathrm{i}$. Since $|B|^2>0$, the unique unconstrained minimum occurs at
+
+$$
+t_*=\frac{\operatorname{Re}(A\overline B)}{|B|^2}\approx0.80612.
+$$
+
+It lies in $[0,1]$. Substitution gives a minimum length of about $0.004353$, compared with $0.10085$ at $0$ and $0.02462$ at $1$.
+
+**Step 5 — DOMAIN.** Requiring $|W(1,t)|\le0.03$ forces $t\le0.06$. The reverse triangle inequality now gives $|A-tB|\ge |A|-0.06|B|>0.093$. The two bounds cannot hold together.
+
+**Step 6 — CHECK.** Since $\cos^2 u=(1+\cos(2u))/2$ and the averages of $\cos u_n$ and $\cos(2u_n)$ vanish,
+
+$$
+\frac1{32}\sum_{n=0}^{31}w_n(t)^2
+=1+\frac{t^2}{2}.
+$$
+
+The mean weight stays at one. Its mean square increases to $3/2$, reaching about $1.325$ at the minimizing $t_*$.
+
+### E2-009
+
+**Step 1 — SETUP.** The constant cancels for all $w$. The remaining error is
+
+$$
+E(x,w)=2a(2-w)\sin x+w\cos x+(1-w)\cos(2x).
+$$
+
+Taking $w>1$ reduces the shared sine term until $w=2$, but increases the magnitudes of both cosine coefficients. The best choice depends on the size of the shared term.
+
+**Step 2 — CHOICE.** To compare the terms, integrate their products before optimizing. Products of distinct terms have zero integral here. For instance,
+
+$$
+2\cos x\cos(2x)=\cos x+\cos(3x),
+\qquad
+2\sin x\cos(2x)=\sin(3x)-\sin x .
+$$
+
+Also $2\sin x\cos x=\sin(2x)$. Each right side integrates to zero on $[0,2\pi]$. The squares each integrate to $\pi$ by the double-angle identities.
+
+**Step 3 — ALGEBRA.** It follows that
+
+$$
+\begin{aligned}
+J(w)&=4a^2(2-w)^2+w^2+(1-w)^2,\\
+\frac{d}{dw}\left(J(w)\right)&=(8a^2+4)w-(16a^2+2),\\
+w_*&=\frac{8a^2+1}{4a^2+2}.
+\end{aligned}
+$$
+
+The slope of the derivative is positive. Completing the square gives $J(w)=J(w_*)+(4a^2+2)(w-w_*)^2$, where
+
+$$
+J(w_*)=16a^2+1-\frac{(8a^2+1)^2}{4a^2+2}
+=\frac{20a^2+1}{4a^2+2}.
+$$
+
+**Step 4 — DOMAIN.** Since $w_*>0$, the only possible violation is at the upper endpoint. The coefficient $1-w_*$ is negative exactly when $4a^2>1$, or $a>1/2$. The restricted minimizer is $w_*$ for $a\le1/2$ and $1$ otherwise, with value $J(1)=4a^2+1$ in the latter case.
+
+**Step 5 — CHECK.** At $a=1$ the unrestricted choice $w_*=3/2$ gives $J=3.5$. Using only $p$ gives $5$. Exact sine cancellation at $w=2$ also gives $5$, entirely from the cosines. At $a=0$ the two cosines have equal weight at the minimum, as symmetry predicts. [E2-010](ELECTRICAL_ENGINEERING.md#e2-010--the-same-points-in-a-different-order) asks what an average can cancel when the evaluation points are free to move.
+
+### E2-010
+
+**Step 1 — SETUP.** The cost $V$ depends only on the two sizes. Reordering indices leaves it unchanged. By contrast, $L$ compares values on the two sets, so a permutation may change it even at the same cost.
+
+**Step 2 — CHOICE.** Extend the formula for $V$ to real $0<x<64$. Giving another point to $S$ lowers the first term and raises the second. Balance these rates,
+
+$$
+\begin{aligned}
+\frac{d}{dx}\left(V(x)\right)&=-\frac9{x^2}+\frac1{(64-x)^2},\\
+\frac{d^2}{dx^2}\left(V(x)\right)&=\frac{18}{x^3}+\frac2{(64-x)^3}>0.
+\end{aligned}
+$$
+
+Both denominators of $3/x=1/(64-x)$ are positive. Solving gives $x=48$, already an allowed integer. The unique minimum is $9/48+1/16=1/4$.
+
+**Step 3 — ALGEBRA.** Let $\mu_S,\mu_R$ denote the two mean indices. Linearity gives $L(f)=d(\mu_S-\mu_R)$ for the affine function. For consecutive groups,
+
+$$
+\mu_S=\frac{0+47}{2}=23.5,\qquad
+\mu_R=\frac{48+63}{2}=55.5,
+\qquad L(f)=-32d .
+$$
+
+To cancel every slope, both means must equal the overall mean $31.5$.
+
+**Step 4 — TRICK.** Every reflected pair $\{j,63-j\}$ has that mean. Take
+
+$$
+R=\bigcup_{k=0}^{7}\{4k+1,62-4k\}
+$$
+
+and put the remaining pairs in $S$. The first eight blocks contribute their second element and the last eight their third. The sizes are $16$ and $48$, and both means are $31.5$.
+
+**Step 5 — DOMAIN.** Reflection cancels the odd part around the midpoint. A square also contains an even part. For $f(x)=x^2$, the mean square in $R$ is
+
+$$
+\frac1{16}\sum_{k=0}^{7}\bigl((4k+1)^2+(62-4k)^2\bigr)
+=\frac{32(140)-488(28)+3845(8)}{16}=1348.5 .
+$$
+
+**Step 6 — CHECK.** The overall mean square is $63\cdot127/6=1333.5$. Since $R$ contains one quarter of the points, the mean square in $S$ is $(4(1333.5)-1348.5)/3=1328.5$. Thus $L(f)=-20$. Matching the first moments left the second moments free.
+
+### E2-011
+
+**Step 1 — SETUP.** Write $\phi(u)=e^{-u^2/2}/\sqrt{2\pi}$. The integrand is strictly positive with total integral one. Thus $0<Q(z)<1$, with limits one at $-\infty$ and zero at $+\infty$. Symmetry gives $Q(0)=1/2$.
+
+**Step 2 — CHOICE.** Moving the lower limit to the right removes area from both tails. By the fundamental theorem of calculus,
+
+$$
+\begin{aligned}
+\frac{d}{dz}\left(Q(z-5)\right)&=-\phi(z-5)<0,\\
+\frac{d}{dz}\left(A_m(z)\right)&=-m(1-Q(z))^{m-1}\phi(z)<0 .
+\end{aligned}
+$$
+
+The constraint becomes easier while the quantity to maximize decreases. Choose the smallest feasible $z$.
+
+**Step 3 — DOMAIN.** The continuous function $A_m$ decreases from one to zero. The feasible interval is therefore $[z_m,\infty)$, where $z_m$ is the unique solution of
+
+$$
+(1-Q(z_m))^m=0.99,\qquad Q(z_m)=p_m=1-0.99^{1/m}.
+$$
+
+The positive root is forced by $0<1-Q<1$. The maximum is $Q(z_m-5)$.
+
+**Step 4 — ALGEBRA.** Evaluate $Q(v)=1/2-\int_0^v\phi(u)\,du$ using a signed integral. For both cases $Q(0)>p_m$ and $Q(5)\approx2.87\times10^{-7}<p_m$. Bisect $[0,5]$. If the midpoint value of $Q$ exceeds $p_m$, retain the right half. Otherwise retain the left half. After 24 halvings the width is below $3\times10^{-7}$. Numerical integration gives
+
+$$
+\begin{array}{c|ccc}
+m & p_m & z_m & Q(z_m-5)\\ \hline
+1 & 0.01 & 2.326348 & 0.99624849\\
+100 & 0.000100498 & 3.717761 & 0.90012066
+\end{array}
+$$
+
+Using unrounded arguments, the requested pairs are $(2.3263,0.9962)$ and $(3.7178,0.9001)$.
+
+**Step 5 — CHECK.** At the first optimum $A_m(z_1)=1-0.99^m$. Exceeding $1/2$ requires $m>\ln(1/2)/\ln(0.99)\approx68.968$ because the denominator is negative. The first integer is $69$. At $100$ the value is about $0.6340$. In [E2-012](ELECTRICAL_ENGINEERING.md#e2-012--a-moving-lower-limit-in-a-repeated-integral) the exponent also changes the base.
 
 ### E2-012
 
-**Step 1 — SETUP.** Let $B$ denote the mean power in the test bin, either $P$ or $10P$. Multiplying the two Gaussian densities gives the joint density $(\pi B)^{-1}\exp(-(i^2+q^2)/B)$ at voltage coordinates $(i,q)$. A threshold $y\ge0$ selects the exterior of a circle.
-
-**Step 2 — CHOICE.** Integrate around the circle first. Every angle has the same density at a fixed radius. The area element is $r\,dr\,d\theta$, so
+**Step 1 — SETUP.** The factor $2r/B$ is the derivative of $r^2/B$. With $v=r^2/B$,
 
 $$
-\Pr(Y>y)=\frac{2}{B}\int_{\sqrt y}^\infty r e^{-r^2/B}\,dr
-=\int_{y/B}^\infty e^{-u}\,du=e^{-y/B},
-\qquad u=r^2/B .
+R_B(y)=\int_{y/B}^\infty e^{-v}\,dv=e^{-y/B}.
 $$
 
-For known $P$, the noise probability above $kP$ is $e^{-k}$, giving $k_0=\ln 100\simeq4.60517$.
+At $y=0$ the value is one. For $y>0$ it decreases as the lower limit moves to the right.
 
-**Step 3 — TRICK.** For a measured reference, fix $T$ first. Independence makes the conditional tail $e^{-kT/B}$. Its average is
-
-$$
-\Pr(Y>kT)=\mathbb E \prod_{j=1}^M e^{-kY_j/(MB)}
-=\left(\mathbb E e^{-kY_1/(MB)}\right)^M.
-$$
-
-The noise density is the negative derivative of its tail. The single factor is
+**Step 2 — CHOICE.** After substitution, the only coupling between the $x_j$ occurs through an exponential of their sum. Factor that exponential before choosing any integration order,
 
 $$
-\int_0^\infty \frac1P e^{-[1/P+k/(MB)]y}\,dy
-=\frac{1/P}{1/P+k/(MB)}=\frac{1}{1+kP/(MB)}.
+\exp\left(-\frac{k}{mB}\sum_{j=1}^m x_j\right)
+=\prod_{j=1}^m\exp\left(-\frac{kx_j}{mB}\right).
 $$
 
-**Step 4 — ALGEBRA.** For noise alone $B=P$, so the scale cancels. With $M=16$ the naive choice gives $(1+k_0/16)^{-16}\simeq0.01747$. Solve instead
+**Step 3 — DOMAIN.** On a finite cube $[0,L]^m$ the integrand is continuous and separates into identical factors. Integrate one variable at a time, then let $L$ increase to infinity. Nonnegativity makes the cube integrals increase to the integral over the whole region. Each factor has a positive decay rate $\lambda=1/P+k/(mB)$.
+
+**Step 4 — ALGEBRA.** The finite factor is $(1-e^{-\lambda L})/(P\lambda)$. Consequently
 
 $$
-(1+k/M)^{-M}=0.01,\qquad
-k=M(100^{1/M}-1)\simeq5.33634.
+I_m(k;B,P)=\left(\frac{1}{P\lambda}\right)^m
+=\left(1+\frac{kP}{mB}\right)^{-m}.
 $$
 
-At $B=10P$ the resulting detection probability is $(1+k/160)^{-16}\simeq0.59160$. With known noise power this probability would be $e^{-k_0/10}\simeq0.63096$ at the same false-alarm rate. A low reference occasionally lowers the threshold enough to admit noise. The convexity of $e^{-kT/P}$ makes those excursions outweigh equally large upward fluctuations.
+At $B=P$ the scale cancels. The expression decreases strictly with $k$, and the unique solution is $k_m=m(100^{1/m}-1)$. In particular $k_{16}\approx5.33634$.
 
-**Step 5 — DOMAIN.** This is a one-bin guarantee. Correlation between tapered frequency bins can invalidate the product, and a strong neighbor can contaminate the reference. A deterministic tone changes the Gaussian mean and would require a different signal calculation.
+**Step 5 — TRICK.** Put $c=\ln100$ and $h=1/m$. The fundamental theorem of calculus gives
 
-**Step 6 — CHECK.** As $M$ increases, set $h=1/M$. Then $k=(e^{h\ln 100}-1)/h\to\ln 100$ by the derivative at zero. An increasingly stable reference recovers the known-power threshold.
+$$
+k_m=\frac{e^{ch}-1}{h}=\int_0^c e^{ht}\,dt.
+$$
 
-## Application references
+As $m$ increases the integrand strictly decreases for $t>0$. Thus $k_m$ decreases. Its limit is $c$, either from the derivative at zero or by bounding the integral between $c$ and $ce^{hc}$.
 
-- For the RF reflection convention, see Michael Steer, [Scattering Parameters](https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_III_-_Networks_%28Steer%29/02%3A_Chapter_2/2.3%3A_Scattering_Parameters). Here the reference impedance is real.
-- For the axial disk field, see Oregon State University, [The electric field of a uniform disk](https://books.physics.oregonstate.edu/GSF/disk2.html). The disk here represents a prescribed numerical source panel.
-- For the complementary error function used in the Gaussian tail calculation, see [NIST Digital Library of Mathematical Functions, Section 7.2](https://dlmf.nist.gov/7.2).
+**Step 6 — CHECK.** At $B=10P$ the answer for $m=16$ is $(1+k_{16}/160)^{-16}\approx0.59160$. To take the limit, set $v_m=k_m/(10m)$. Then
+
+$$
+\ln I_m(k_m;10P,P)
+=-\frac{k_m}{10}\frac{\ln(1+v_m)}{v_m}\longrightarrow-\frac{\ln100}{10}.
+$$
+
+The limiting value is $100^{-1/10}\approx0.63096$. Substituting the limiting $k$ prematurely at $m=16$ and $B=P$ gives $(1+\ln(100)/16)^{-16}\approx0.01747$, well above $0.01$.

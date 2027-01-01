@@ -1,65 +1,41 @@
 # Calculus for electrical engineers
 
-**PDF downloads** · [Receiver review, 29 pages](docs/review-copies/3f38917/electrical-review.pdf)
-· [All 110 worksheets, questions only](docs/review-copies/a97ac88/electrical-worksheets.pdf)
-· [Full draft, 275 pages](docs/review-copies/3f38917/electrical-workbook.pdf)
+A graduate calculus workbook with 86 mixed problems and 24 reference
+exercises. The opening problems use functions and integrals that occur
+in electrical engineering. No specialized engineering training is required.
 
-[Open the published practice index](https://wa200508.github.io/Calculus_Workbook/practice.html) ·
-[24 reference exercises](https://wa200508.github.io/Calculus_Workbook/reference-exercises.html) ·
-[Print the published set](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
+## Practice on this branch
 
-The published site tracks `main` and covers the original 92 problems.
-The [local preview](#preview-locally) on this branch includes 86 mixed
-problems and 24 reference exercises, including the receiver and test stand.
+Start with [a common zero](ELECTRICAL_ENGINEERING.md#e2-001--behavior-near-a-common-zero)
+or choose a pair from the [introduction](INTRODUCTION.md). Each problem
+has three hints and a worked solution. The [local preview](#preview-locally)
+keeps the hints and solutions closed until you choose to reveal them.
 
-Choose **Worksheet PDF** on any practice page to print the question with
-space for your work. **Book PDF with solution** gives the corresponding
-pages from the same edition. The engineering downloads page includes all
-110 worksheets in one PDF and a ZIP of 113 numbered files. Sort those
-files by name to assemble the full draft in print order.
+Choose **Worksheet PDF** to print the question with space for your work.
+**Book PDF with solution** gives the corresponding pages from the same
+edition. The downloads page includes all 110 worksheets in one PDF and
+a ZIP of 113 numbered files. Sort those files by name to assemble the book.
 
-## About the workbook
+Run `pnpm content` with the [print tools](docs/DEVELOPMENT.md#printable-problems)
+installed to build the book and print set in `site/public/downloads/print/`.
+Run `python3 scripts/build_receiver_review.py` for the twelve-problem excerpt.
 
-Begin with [the receiver](ELECTRICAL_ENGINEERING.md). A network analyzer
-shows a perfect center match. Will every manufactured input pass across
-the band? Each pair asks how a familiar calculation changes when the
-equipment or the measurement changes.
+## How the problems connect
 
-Follow six pairs from RF matching, analog circuit design and computational
-electromagnetics through digital signal processing, statistical estimation
-and detection. For a short route through the measurements, try
-[selecting a record length](ELECTRICAL_ENGINEERING.md#e2-007--a-quieter-trace-and-a-weaker-tone),
-[calibrating a drifting readout](ELECTRICAL_ENGINEERING.md#e2-010--a-calibration-that-drifts)
-and [setting a threshold for a scan](ELECTRICAL_ENGINEERING.md#e2-011--one-alarm-in-a-hundred-channels).
-
-The [test stand](ENGINEERING.md) adds thermal, force and motion examples.
-The [earlier review packet](docs/review-copies/5962098/engineering-review.pdf)
-covers those six problems. Run the local
-preview below to try them with three hints and each solution hidden. The
-[introduction](INTRODUCTION.md) connects the physical questions to the
-other chapters. Open **Interactive test stand** in the practice sidebar
-to change the heating schedule, ripple frequency or spring arrangement.
-The interactive controls run in the reading site. Each problem is also
-self-contained on paper.
-
-With the [print tools](docs/DEVELOPMENT.md#printable-problems) installed,
-run `pnpm content` to build the book and the print set in
-`site/public/downloads/print/`.
-Run `python3 scripts/build_receiver_review.py` for the receiver excerpt.
-
-| Start with an observation | Change the constraint | Carry the idea further |
+| First problem | Change one assumption | Question to carry forward |
 |---|---|---|
-| [Match the RF input](ELECTRICAL_ENGINEERING.md#e2-001--a-perfect-match-on-the-bench) | [Allow for capacitor spread](ELECTRICAL_ENGINEERING.md#e2-002--one-capacitor-for-the-entire-band) | Compare [RF phase at a branch cut](DIFFERENTIATION_FIELDS.md#d3-003--rf-phase-and-the-branch-cut) and [phase at a zero](DIFFERENTIATION_MIXED.md#d4-013--a-phase-zero-in-a-complex-response). |
-| [Find the alias](ELECTRICAL_ENGINEERING.md#e2-003--a-tone-that-lands-in-the-passband) | [Remove the buffer](ELECTRICAL_ENGINEERING.md#e2-004--the-missing-buffer) | Identify the extra current that changes the passband. |
-| [Approximate a source panel](ELECTRICAL_ENGINEERING.md#e2-005--a-source-panel-under-the-probe) | [Move the probe closer](ELECTRICAL_ENGINEERING.md#e2-006--a-mesh-that-loses-the-electric-field) | Compare [a triangular panel](INTEGRATION_MIXED.md#i4-006--a-panel-kernel-at-positive-observation-distance). |
-| [Choose a record length](ELECTRICAL_ENGINEERING.md#e2-007--a-quieter-trace-and-a-weaker-tone) | [Reject a neighbor](ELECTRICAL_ENGINEERING.md#e2-008--a-strong-neighbor-in-the-spectrum) | Look for cancellation in [a circular aperture](INTEGRATION_MIXED.md#i4-011--a-circular-aperture-transform). |
-| [Combine noisy channels](ELECTRICAL_ENGINEERING.md#e2-009--a-noisy-channel-worth-keeping) | [Calibrate against drift](ELECTRICAL_ENGINEERING.md#e2-010--a-calibration-that-drifts) | Compare how the two designs reject an unknown constant. |
-| [Limit scan alarms](ELECTRICAL_ENGINEERING.md#e2-011--one-alarm-in-a-hundred-channels) | [Measure the noise level](ELECTRICAL_ENGINEERING.md#e2-012--a-threshold-set-by-nearby-bins) | Which independence assumptions survive windowing? |
-| [The first pulse passes](ENGINEERING.md#e1-001--the-first-pulse-passes) | [Keep the production rate](ENGINEERING.md#e1-002--keeping-the-production-rate) | [A changing interval and weight](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints) |
-| [The force reading lags](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) | [Compare filters at equal delay](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) | [Cancellation across an aperture](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching) |
-| [The gap closes but the tool moves](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) | [Allocate a fixed stock of springs](ENGINEERING.md#e1-006--where-should-the-extra-springs-go) | [A coupled field response](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response) |
+| [E2-001](ELECTRICAL_ENGINEERING.md#e2-001--behavior-near-a-common-zero) | [E2-002](ELECTRICAL_ENGINEERING.md#e2-002--a-movable-zero-on-a-fixed-interval) | Does a good local approximation settle a question about a whole interval? |
+| [E2-003](ELECTRICAL_ENGINEERING.md#e2-003--two-bounds-on-one-product) | [E2-004](ELECTRICAL_ENGINEERING.md#e2-004--a-coefficient-that-changes-the-feasible-interval) | When do two bounds stop overlapping? |
+| [E2-005](ELECTRICAL_ENGINEERING.md#e2-005--a-small-difference-at-large-arguments) | [E2-006](ELECTRICAL_ENGINEERING.md#e2-006--an-integral-and-two-orders-of-limits) | Can a function vanish pointwise while its integral stays large? |
+| [E2-007](ELECTRICAL_ENGINEERING.md#e2-007--the-length-of-an-average) | [E2-008](ELECTRICAL_ENGINEERING.md#e2-008--unequal-weights-on-a-circle) | Which sums of rotating vectors vanish? |
+| [E2-009](ELECTRICAL_ENGINEERING.md#e2-009--two-approximations-to-a-constant) | [E2-010](ELECTRICAL_ENGINEERING.md#e2-010--the-same-points-in-a-different-order) | When can a difference of averages remove a shared term? |
+| [E2-011](ELECTRICAL_ENGINEERING.md#e2-011--one-bound-and-a-changing-exponent) | [E2-012](ELECTRICAL_ENGINEERING.md#e2-012--a-moving-lower-limit-in-a-repeated-integral) | Which limits survive a growing exponent? |
 
 ## Original release · v0.4.0-beta.1
+
+[Published practice index](https://wa200508.github.io/Calculus_Workbook/practice.html) ·
+[Reference exercises](https://wa200508.github.io/Calculus_Workbook/reference-exercises.html) ·
+[Print the published set](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
 
 These published links cover the original 92 problems. The engineering
 chapters are available on this branch.
@@ -108,7 +84,7 @@ pnpm preview   # serve the production output
 - [Notation standard](NOTATION_STANDARD.md)
 - [Four-page quick reference](CHEAT_SHEET.md)
 - [Introductory calculus methods reference](METHODS_REFERENCE.md)
-- [Electrical engineering decisions in a receiver](ELECTRICAL_ENGINEERING.md)
+- [Zeros, bounds and oscillatory integrals](ELECTRICAL_ENGINEERING.md)
 - [Engineering decisions on a test stand](ENGINEERING.md)
 - [Nonlinear scalar and parameter problems](DIFFERENTIATION_MIXED.md)
 - [Fields and geometric constraints](DIFFERENTIATION_FIELDS.md)

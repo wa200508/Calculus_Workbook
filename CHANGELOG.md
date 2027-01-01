@@ -1,5 +1,11 @@
 # Development log
 
+## Calculus revision · January 1, 2027
+
+- Rewrite E2-001 through E2-012 as mathematical problems, with three
+  hints, full solutions and six diagrams. Preserve the engineering
+  sources of the examples in the numerical regression tests.
+
 ## Unreleased · January 1, 2027
 
 - Link the practice index at the top of the README and provide two PDF downloads for every problem. The worksheet leaves space to work by hand. The original pages include the worked solution.

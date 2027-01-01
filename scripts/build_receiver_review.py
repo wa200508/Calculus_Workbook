@@ -13,26 +13,26 @@ else:
     from scripts.check_pdf_layout import check_problems
 
 TOPICS = (
-    'RF matching and tolerance',
-    'Analog circuit design',
-    'Computational electromagnetics',
-    'Digital signal processing',
-    'Statistical estimation and calibration',
-    'Detection and false alarms',
+    'Local behavior and interval bounds',
+    'Competing inequalities',
+    'Integrals near a singular point',
+    'Finite trigonometric sums',
+    'Weighted averages',
+    'Tails of improper integrals',
 )
 
 COVER = r"""
-\hypersetup{pdftitle={From RF matching to signal detection}}
+\hypersetup{pdftitle={Calculus for electrical engineers — Twelve mixed problems}}
 \begin{document}
 \thispagestyle{empty}
 \begingroup\color{Ink}
 {\sffamily\bfseries\large ELECTRICAL ENGINEERING\quad / \quad REVIEW COPY\par}
 \medskip
 {\sffamily\bfseries\fontsize{28}{31}\selectfont
-From RF matching\\to signal detection\par}
+Twelve mixed problems\\in calculus\par}
 \medskip
-Each pair changes one assumption. Predict the effect on a reading before
-you calculate it. Tap a title to start, or use the page number beside a
+Each pair changes one assumption. Predict how the answer will change
+before you calculate it. Tap a title to start, or use the page number beside a
 problem for three hints. The numbers in the hints take you back.
 \medskip
 \setlength{\parskip}{0pt}
@@ -42,7 +42,7 @@ FOOTER = r"""
 \vfill
 {\small\sffamily
 Engineering draft based on v@VERSION@ \quad / \quad January 1, 2027\par
-Illustrative data and idealized models. Errors may remain.\par
+Practice problems with complete solutions. Errors may remain.\par
 \copyright{} 2026--2027 Calculus Workbook contributors \quad / \quad
 \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}\par}
 \endgroup

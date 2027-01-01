@@ -21,6 +21,15 @@ class PrintTests(unittest.TestCase):
     def test_reciprocal_folios_with_continuation(self):
         check_problems(self.pages, 85, self.groups)
 
+    def test_statement_that_introduces_variables_directly(self):
+        groups = {'Problems': {'E2-001': ('A variable power', 'For real $x$, find the slope.')},
+                  'Complete solutions': {'E2-001': self.groups['Complete solutions']['D4-001']}}
+        pages = [p.replace('D4-001', 'E2-001').replace('Objects and dependencies.', 'For real x,')
+                 for p in self.pages]
+        check_problems(pages, 85, groups)
+        with self.assertRaisesRegex(ValueError, 'statement and solution separated'):
+            check_problems([pages[0].replace('For real x,', ''), *pages[1:]], 85, groups)
+
     def test_rendered_reading_path_regressions(self):
         for index, before, after in [
             (0, 'page 87.', 'page 86.'),

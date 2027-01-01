@@ -48,8 +48,12 @@ def check_problems(text_pages, first_folio, groups):
                 active = identifier
                 statements[identifier] = (folio, int(destination))
                 steps[identifier] = []
-                if not re.search(r'Objects and dependencies\..+?\nWorked solution\nStep 1 — SETUP',
-                                 page[entry.end():], re.S):
+                # The engineering sets introduce their variables in the first sentence.
+                opening_words = 'Objects and dependencies.'
+                if identifier.startswith('E') and opening_words not in source[1]:
+                    opening_words = source[1].partition('$')[0].strip()
+                pattern = re.escape(opening_words) + r'.+?\nWorked solution\nStep 1 — SETUP'
+                if not opening_words or not re.search(pattern, page[entry.end():], re.S):
                     raise ValueError(f'Page {folio}: statement and solution separated for {identifier}')
             else:
                 stop = entries[i+1].start() if i+1 < len(entries) else len(page)

@@ -3,17 +3,17 @@ layout: home
 hero:
   name: Calculus Workbook
   text: For electrical engineers
-  tagline: A receiver is perfectly matched at 100 MHz. Will every unit pass at both ends of the band?
+  tagline: Two functions vanish at the same point. Can you tell which one changes sign before taking a derivative?
   actions:
     - theme: brand
-      text: Start at the RF input
+      text: Try the first problem
       link: /problems/e2-001
     - theme: alt
       text: Read the full book
       link: /generated/book
 features:
   - title: 86 mixed problems
-    details: Predict a result, work through the calculation and decide whether the design meets its target. Each problem has three hints and a full solution.
+    details: Predict a result, work through the calculation and check the answer against the original question. Each problem has three hints and a full solution.
     link: /practice
   - title: 24 reference exercises
     details: Revisit a single calculation, from the difference quotient to a substitution that reverses the bounds of an integral.
@@ -25,11 +25,18 @@ features:
 
 ## Where to begin
 
-Start with [the receiver](/problems/e2-001). Test your reasoning on
-[the full band](/problems/e2-002), [loaded filters](/problems/e2-004)
-and [a field solver](/problems/e2-006). Then [isolate a tone](/problems/e2-008),
-[calibrate a drifting readout](/problems/e2-010) and [control false alarms](/problems/e2-011)
-when [the noise level is unknown](/problems/e2-012).
+- [E2-001](/problems/e2-001) and [E2-002](/problems/e2-002) · Move a zero and
+  compare the values at opposite ends of an interval.
+- [E2-003](/problems/e2-003) and [E2-004](/problems/e2-004) · Find the point
+  where two bounds become incompatible.
+- [E2-005](/problems/e2-005) and [E2-006](/problems/e2-006) · Find the area
+  missed by a pointwise limit.
+- [E2-007](/problems/e2-007) and [E2-008](/problems/e2-008) · Compare sums
+  of unit vectors with equal and unequal weights.
+- [E2-009](/problems/e2-009) and [E2-010](/problems/e2-010) · Change the
+  coefficients or the points in an average.
+- [E2-011](/problems/e2-011) and [E2-012](/problems/e2-012) · Trace the
+  effect of a large exponent on a small tail integral.
 
 ## Additional test stand problems
 

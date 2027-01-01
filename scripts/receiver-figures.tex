@@ -1,53 +1,49 @@
-% Print diagrams for the receiver problems, included in the generated standalone TeX.
+% Print diagrams for the opening problems, included in the generated standalone TeX.
 % Each heading supplies the problem ID and the figure title.
-% E2-002 | Reflected power at opposite tolerance limits
+% E2-002 | The two endpoint values as the zero moves
 \begin{tikzpicture}[x=0.95cm,y=1.05cm]
-  % x = (nominal pF - 10.10) / 0.025, y = reflected percentage - 8.
+  % x = (c - 0.996) / 0.0025, y = 100 r^2/(1+r^2) - 8.
   \foreach \iy/\pct in {0/8,1/9,2/10,3/11}{
     \draw[Ink!16] (0,\iy) -- (12,\iy);
     \node[left] at (0,\iy) {\pct\%};}
   \draw (0,3.4) -- (0,0) -- (12,0);
-  \foreach \ix/\cap in {0/10.10,2/10.15,4/10.20,6/10.25,8/10.30,10/10.35,12/10.40}
+  \foreach \ix/\cap in {0/0.996,2/1.001,4/1.006,6/1.011,8/1.016,10/1.021,12/1.026}
     \draw (\ix,0) -- ++(0,-0.08) node[below]{\cap};
-  \node[below] at (6,-0.53) {Nominal capacitance (pF)};
+  \node[below] at (6,-0.53) {Parameter $c$};
   \draw[DomainAmber,dashed,thick] (0,2) -- (12,2);
   \draw[AlgebraBlue,very thick] plot coordinates {
-    (0,3.1835) (1,2.9399) (2,2.6992) (3,2.4613) (4,2.2264) (5,1.9943)
-    (6,1.7651) (7,1.5389) (8,1.3156) (9,1.0951) (10,0.8776) (11,0.6630) (12,0.4512)};
+    (0,3.2661) (1,3.0183) (2,2.7735) (3,2.5316) (4,2.2927) (5,2.0568) (6,1.8238)
+    (7,1.5938) (8,1.3668) (9,1.1428) (10,0.9218) (11,0.7037) (12,0.4887)};
   \draw[TrickPurple,very thick] plot coordinates {
-    (0,0.7428) (1,0.9240) (2,1.1056) (3,1.2876) (4,1.4699) (5,1.6526)
-    (6,1.8355) (7,2.0187) (8,2.2021) (9,2.3857) (10,2.5694) (11,2.7533) (12,2.9374)};
-  \node[AlgebraBlue,anchor=west] at (1.7,3.23) {90 MHz, $-1\%$};
-  \node[TrickPurple,anchor=east] at (10.4,3.23) {110 MHz, $+1\%$};
-  \draw[Ink,dotted,thick] (5.829,0) -- (5.829,1.804);
-  \fill[Ink] (5.829,1.804) circle (2.4pt);
-  \node[anchor=west,align=left] at (6.02,0.68) {Balanced\\9.804\%};
+    (0,0.6819) (1,0.8654) (2,1.0493) (3,1.2335) (4,1.4182) (5,1.6031) (6,1.7884)
+    (7,1.9740) (8,2.1597) (9,2.3457) (10,2.5319) (11,2.7182) (12,2.9046)};
+  \node[AlgebraBlue,anchor=west] at (1.7,3.23) {$x=0.9$, $e=-0.01$};
+  \node[TrickPurple,anchor=east] at (10.4,3.23) {$x=1.1$, $e=0.01$};
+  \draw[Ink,dotted,thick] (6.085,0) -- (6.085,1.804);
+  \fill[Ink] (6.085,1.804) circle (2.4pt);
+  \node[anchor=west,align=left] at (6.35,0.60) {Balanced\\9.804\%};
 \end{tikzpicture}
 
-% E2-004 | Current paths after the buffer is removed
-\begin{tikzpicture}[x=1cm,y=1cm,line width=0.9pt]
-  \draw (0,0) node[left] {$V_0$} -- (1,0);
-  \foreach \x in {1,6}{
-    \begin{scope}[xshift=\x cm]
-      \draw (0,-.44) rectangle (1.8,.44);
-      \node at (.9,0) {$R$};
-      \draw (1.8,0) -- (4,0) -- (4,-1.25);
-      \draw (3.53,-1.25) -- (4.47,-1.25) (3.53,-1.45) -- (4.47,-1.45);
-      \node[right] at (4.55,-1.35) {$C$};
-      \draw (4,-1.45) -- (4,-2.05);
-      \draw (3.65,-2.05) -- (4.35,-2.05)
-        (3.77,-2.17) -- (4.23,-2.17) (3.9,-2.29) -- (4.1,-2.29);
-      \fill (4,0) circle (2pt);
-    \end{scope}}
-  \draw (5,0) node[above] {$V_1$} -- (6,0) (10,0) node[above] {$V_2$} -- (11,0);
-  \draw[AlgebraBlue,very thick,->] (.5,.91) -- (3.4,.91) node[midway,above] {$I_1+I_2$};
-  \draw[TrickPurple,very thick,->] (5.5,.91) -- (8.4,.91) node[midway,above] {$I_2$};
-  \draw[AlgebraBlue,thick,->] (4.55,-.16) -- (4.55,-1.03) node[midway,left] {$I_1$};
-  \draw[TrickPurple,thick,->] (9.55,-.16) -- (9.55,-1.03) node[midway,left] {$I_2$};
-  \node[anchor=west] at (0,-1.42) {$I_j=\mathrm{i}2\pi f C V_j$};
+% E2-004 | Where the two inequalities overlap
+\begin{tikzpicture}[x=1.27cm,y=1cm]
+  % Horizontal coordinate (a - 0.07) / 0.01.
+  \foreach \x/\v in {0/0.07,2/0.09,4/0.11,6/0.13,8/0.15}{
+    \draw[Ink!15] (\x,0) -- (\x,3);
+    \node[below] at (\x,0) {\v};}
+  \draw (0,0) -- (8,0) node[right] {$a$};
+  \foreach \h/\b/\lo/\hi in {2.35/2/5.5/7.28571,0.75/7/4.06131/0.67167}{
+    \node[left] at (-.25,\h) {$b=\b$};
+    \draw[AlgebraBlue,very thick,<-] (0,\h+.19) -- (\hi,\h+.19);
+    \fill[AlgebraBlue] (\hi,\h+.19) circle (2pt);
+    \draw[TrickPurple,very thick,->] (\lo,\h-.19) -- (8,\h-.19);
+    \fill[TrickPurple] (\lo,\h-.19) circle (2pt);}
+  \draw[Ink,dotted] (5.5,1.85) -- (5.5,2.9) (7.28571,1.85) -- (7.28571,2.9);
+  \node at (6.393,2.93) {Overlap};
+  \node[below] at (4,-.55) {\textcolor{AlgebraBlue}{$H_b(a)\ge0.98$}
+    \qquad \textcolor{TrickPurple}{$H_b(24a)\le0.10$}};
 \end{tikzpicture}
 
-% E2-006 | Fraction of the axial field inside a given radius
+% E2-006 | Accumulated fraction of the integral
 \begin{tikzpicture}[x=.74cm,y=3.1cm]
   \foreach \iy/\pct in {0/0,.5/50,.9/90,1/100}{
     \draw[Ink!18] (0,\iy) -- (15,\iy);
@@ -60,12 +56,12 @@
   \draw[TrickPurple,dashed,thick] (9.86,0) -- (9.86,.9);
   \fill[DomainAmber] (5,.80468) circle (2.3pt);
   \fill[TrickPurple] (9.86,.9) circle (2.3pt);
-  \node[anchor=west,align=left,DomainAmber] at (5.1,.35) {First mesh\\midpoint};
-  \node[anchor=west,align=left,TrickPurple] at (10,.61) {90\% within\\$9.86h$};
-  \node[below] at (7.5,-.16) {Radius in probe heights, $r/h$ \qquad ($h/a=0.001$)};
+  \node[anchor=west,align=left,DomainAmber] at (5.1,.35) {First\\midpoint};
+  \node[anchor=west,align=left,TrickPurple] at (10,.61) {90\% within\\$9.86u$};
+  \node[below] at (7.5,-.16) {Scaled upper limit $b/u$ \qquad ($u=0.001$)};
 \end{tikzpicture}
 
-% E2-007 | Sample directions at a residual frequency of 250 Hz
+% E2-007 | Points on the unit circle at t = 1/256
 \begin{tikzpicture}[x=1cm,y=1cm]
   \foreach \dx/\nsamp/\gain in {0/32/0.975,4.75/128/0.637,9.5/256/0}{
     \begin{scope}[xshift=\dx cm]
@@ -79,12 +75,12 @@
         \fill[TrickPurple] (0,0) circle (2.3pt);
       \fi
       \node at (0,-2.08) {$N=\nsamp$};
-      \node[TrickPurple] at (0,-2.59) {Gain \gain};
+      \node[TrickPurple] at (0,-2.59) {Length \gain};
     \end{scope}}
-  \node at (4.75,-3.35) {Unit samples in blue \quad / \quad Mean voltage in purple};
+  \node at (4.75,-3.35) {Unit vectors in blue \quad / \quad Average in purple};
 \end{tikzpicture}
 
-% E2-010 | Two schedules with the same noise variance
+% E2-010 | Two partitions with the same minimum cost
 \begin{tikzpicture}[x=.165cm,y=1cm]
   \foreach \y/\labeltext in {1.6/Grouped,0/Paired}{
     \node[left] at (-1,\y) {\labeltext};
@@ -96,13 +92,13 @@
     \fill[TrickPurple] (4*\k+1,-.28) rectangle ++(.89,.56);
     \fill[TrickPurple] (62-4*\k,-.28) rectangle ++(.89,.56);}
   \draw[DomainAmber,dashed,thick] (31.94,-.41) -- (31.94,2.04);
-  \node[above,DomainAmber] at (31.94,2.04) {Mean slot 31.5};
+  \node[above,DomainAmber] at (31.94,2.04) {Mean index 31.5};
   \foreach \n in {0,15,31,47,63} \node[below] at (\n+.45,-.38) {\n};
-  \node at (32,-1.43) {\textcolor{AlgebraBlue}{48 signal slots in light blue}
-    \quad / \quad \textcolor{TrickPurple}{16 reference slots in purple}};
+  \node at (32,-1.43) {\textcolor{AlgebraBlue}{48 indices in $S$}
+    \quad / \quad \textcolor{TrickPurple}{16 indices in $R$}};
 \end{tikzpicture}
 
-% E2-011 | Chance of any false alarm with a one percent limit per channel
+% E2-011 | Values of the constraint at the first optimum
 \begin{tikzpicture}[x=.113cm,y=5cm]
   \foreach \iy/\pct in {0/0,.2/20,.4/40,.6/60}{
     \draw[Ink!18] (0,\iy) -- (100,\iy);
@@ -116,8 +112,8 @@
     (90,.59527) (95,.61510) (100,.63397)};
   \draw[TrickPurple,dashed,thick] (69,0) -- (69,.50016);
   \fill[TrickPurple] (69,.50016) circle (2.3pt);
-  \node[right,TrickPurple,align=left] at (70,.29) {Over 50\% at\\69 channels};
+  \node[right,TrickPurple,align=left] at (70,.29) {Over 50\% at\\$m=69$};
   \fill[AlgebraBlue] (100,.63397) circle (2.3pt);
   \node[above left,AlgebraBlue] at (100,.63397) {63.4\%};
-  \node[below] at (50,-.104) {Independent noise-only channels};
+  \node[below] at (50,-.104) {Exponent $m$ at fixed $Q(z)=0.01$};
 \end{tikzpicture}

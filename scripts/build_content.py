@@ -8,7 +8,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 INTRO_SOURCES = (("NOTATION_STANDARD.md", "notation", "Notational conventions"),
                  ("METHODS_REFERENCE.md", "methods", "Calculus methods reference"))
-MAIN_SETS = (("ELECTRICAL_ENGINEERING.md", "receiver", "E2", "Electrical engineering decisions in a receiver"),
+MAIN_SETS = (("ELECTRICAL_ENGINEERING.md", "receiver", "E2", "Zeros, bounds and oscillatory integrals"),
              ("ENGINEERING.md", "engineering", "E1", "Engineering decisions on a test stand"),
              ("DIFFERENTIATION_MIXED.md", "nonlinear-scalars", "D4", "Nonlinear scalar and parameter problems"),
              ("DIFFERENTIATION_FIELDS.md", "fields-and-geometry", "D3", "Fields and geometric constraints"),
@@ -381,9 +381,9 @@ def quick_reference_for_book(sheet):
 # check or isolated discussion on a fresh page. Reserve space, allowing a
 # natural break if the preceding material later becomes shorter.
 CLOSING_STEPS = {
-    'E2-001': 3, 'E2-002': 4, 'E2-003': 4, 'E2-004': 5,
-    'E2-007': 5, 'E2-008': 5, 'E2-009': 4, 'E2-010': 4,
-    'E2-011': 4, 'E2-012': 4,
+    'E2-001': 4, 'E2-002': 4, 'E2-003': 4, 'E2-004': 4,
+    'E2-005': 5, 'E2-006': 4, 'E2-007': 5, 'E2-008': 4,
+    'E2-009': 4, 'E2-010': 4, 'E2-011': 4, 'E2-012': 5,
     'D4-004': 5, 'D4-006': 5, 'D4-007': 5, 'D4-014': 6,
     'D3-001': 5, 'D3-002': 4, 'D3-003': 5, 'D3-004': 4,
     'D3-007': 5, 'D3-011': 5, 'D3-014': 6, 'D3-017': 8,
@@ -532,7 +532,7 @@ def build():
     combined += "\n\n---\n\n".join(content.values())
     (ROOT / "site/public/downloads/calculus-workbook.md").write_text(combined)
     book = '---\noutline: 2\n---\n\n# Calculus for electrical engineers\n\n'
-    book += '[Start the receiver problems](/problems/e2-001) · [Download the engineering draft sources](/downloads)\n\n'
+    book += '[Start the mixed problems](/problems/e2-001) · [Download the engineering draft sources](/downloads)\n\n'
     for filename, slug in SOURCES.items():
         source = style_quick_reference(content[filename]) if slug == 'quick-reference' else content[filename]
         chapter = re.sub(r'^(#{1,5}) ', r'\1# ', source, flags=re.M)

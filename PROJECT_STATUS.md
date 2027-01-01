@@ -1,5 +1,14 @@
 # Project status
 
+## Calculus revision on `for-engineers` · January 1, 2027
+
+The twelve [opening problems](ELECTRICAL_ENGINEERING.md) start from
+functions, constraints and integrals. Their hints and solutions use
+calculus directly. The [new ledger](docs/BETA_REVIEW.md#calculus-revision)
+distinguishes this work from the archived application-based problems below.
+The first checkpoint has a 28-page excerpt with six mathematical figures.
+Independent mathematical review and reader trials remain open.
+
 ## Electrical engineering draft on `for-engineers` · January 1, 2027
 
 The [receiver](ELECTRICAL_ENGINEERING.md) now opens the mixed sets.

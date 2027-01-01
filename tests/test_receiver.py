@@ -102,7 +102,7 @@ class MeasurementTests(unittest.TestCase):
             self.assertEqual(len(points), 13 if freq else 21)
             for x, y in points:
                 if freq:
-                    cap = (10.1 + .025*int(x))*factor
+                    cap = (.996 + .0025*int(x))*factor*100/(pi*pi)
                     self.assertAlmostEqual(8+float(y), 100*abs(reflected(freq, cap))**2, delta=5e-5)
                 else:
                     self.assertAlmostEqual(float(y), 1-.99**int(x), delta=5e-6)
@@ -181,3 +181,105 @@ class MeasurementTests(unittest.TestCase):
         self.assertAlmostEqual(crossing(math.log(100), 1), .0174703)
         self.assertAlmostEqual(crossing(5.33634291, 1), .01)
         self.assertAlmostEqual(crossing(5.33634291, 10), .5915977)
+
+
+class CalculusFormTests(unittest.TestCase):
+    """Check the dimensionless problems directly, independent of the circuit models."""
+
+    def test_common_zero(self):
+        def pair(x):
+            f = pi*(x-1/x)/2
+            return f, f*f/(1+f*f)
+
+        h = 1e-6
+        for i, slope in enumerate((pi, 0)):
+            self.assertAlmostEqual((pair(1+h)[i]-pair(1-h)[i])/(2*h), slope)
+        self.assertAlmostEqual(pair(1+h)[1]/h**2, pi*pi, delta=2e-5)
+        self.assertAlmostEqual(pair(1.01)[1], .00097626)
+        self.assertAlmostEqual(pair(.9)[1], pair(1/.9)[1])
+
+    def test_two_corners(self):
+        for eta, c, answer in [(.01, 1, .10871), (.01, 1.011212232, .09804),
+                               (.02, 1.012526223, .10647)]:
+            def worst(scale):
+                values = []
+                for x in (.9, 1.1):
+                    for err in (-eta, eta):
+                        r = pi/2*(x-1/(x*scale*(1+err)))
+                        values.append(r*r/(1+r*r))
+                return max(values)
+
+            self.assertAlmostEqual(worst(c), answer, delta=5e-6)
+            if c > 1:
+                for step in (-.0001, .0001):
+                    self.assertGreater(worst(c+step), worst(c))
+
+    def test_interval_and_coefficient(self):
+        def product(x, *coords):
+            return math.prod(1/math.hypot(1, x*t) for t in coords)
+
+        a = 15/112
+        for x, sign, target in [(1, 1, .98), (24, -1, .10)]:
+            coord = a*(1+sign/15)
+            self.assertAlmostEqual(product(x, coord, coord), target)
+
+        def crossing(b, level):
+            lo, hi = 0, 10
+            for _ in range(50):
+                x = (lo+hi)/2
+                if 1/math.sqrt(1+b*x*x+x**4) > level:
+                    lo = x
+                else:
+                    hi = x
+            return (lo+hi)/2
+
+        self.assertAlmostEqual(crossing(7, .98), .07671672)
+        self.assertAlmostEqual(crossing(7, .10)/24, .11061312)
+        for b, feasible in [(2, True), (2.72041, True), (2.72042, False), (7, False)]:
+            self.assertEqual(crossing(b, .1)/24 <= crossing(b, .98), feasible)
+
+    def test_weighted_sum_minimum(self):
+        def length(t, x):
+            weights = [1-t*math.cos(pi*n/16) for n in range(32)]
+            return abs(response(weights, 2000*x))
+
+        t = .806123847
+        self.assertAlmostEqual(length(t, 2.25), .00435266)
+        for step in (-.0001, .0001):
+            self.assertLess(length(t, 2.25), length(t+step, 2.25))
+        self.assertAlmostEqual(length(.06, 1), .03)
+        self.assertGreater(length(.06, 2.25), .093)
+
+    def test_integrated_square(self):
+        def cost(a, w):
+            def square(x):
+                p = 3+2*a*math.sin(x)+math.cos(x)
+                q = 3+4*a*math.sin(x)+math.cos(2*x)
+                return (w*p+(1-w)*q-3)**2
+            return sum(square(pi*k/256) for k in range(512))/256
+
+        for a, w, value in [(0, .5, .5), (.5, 1, 2), (1, 1.5, 3.5), (2, 11/6, 4.5)]:
+            self.assertAlmostEqual(cost(a, w), value)
+            for step in (-.01, .01):
+                self.assertLess(value, cost(a, w+step))
+        self.assertAlmostEqual(cost(1, 2), 5)
+
+    def test_second_moments(self):
+        r = {j for k in range(8) for j in (4*k+1, 62-4*k)}
+        s = set(range(64))-r
+        for power, difference in enumerate([0, 0, -20]):
+            def mean(group):
+                return sum(j**power for j in group)/len(group)
+            self.assertAlmostEqual(mean(s)-mean(r), difference)
+
+    def test_integral_limits(self):
+        self.assertLess(1-.99**68, .5)
+        self.assertGreater(1-.99**69, .5)
+        # Midpoint integration of the exponential representation of k_m.
+        c = math.log(100)
+        values = [c*math.fsum(math.exp((j+.5)*c/(5000*m)) for j in range(5000))/5000
+                  for m in [1, 16, 100, 1000000]]
+        self.assertTrue(all(a > b for a, b in zip(values, values[1:])))
+        self.assertAlmostEqual(values[1], 5.33634291)
+        self.assertAlmostEqual(values[-1], c, delta=.000011)
+        self.assertAlmostEqual(math.exp(-c/10), .63095734)

@@ -2,9 +2,9 @@
 
 ## Engineering draft
 
-This adaptation of the first beta opens with receiver problems for electrical
-engineering graduates. Each calculation starts with a question about the equipment and
-ends with a decision under stated assumptions. Prior study of calculus is assumed.
+The opening problems use mathematics drawn from electrical engineering.
+Each begins with the mathematical objects, their domains and a question.
+Prior study of calculus is assumed. No engineering background is required.
 
 ## Sharing
 

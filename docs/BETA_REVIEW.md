@@ -3,6 +3,34 @@
 Started October 18, 2026. Updated January 1, 2027.
 See [the beta plan](BETA_PLAN.md) for the review criteria.
 
+## Calculus revision
+
+Starting from `1d88788`, Codex recast the engineering problems as
+calculus questions. The earlier reviews below refer to the earlier text.
+The new statements, hints and derivations are author work. The following
+checks provide numerical evidence, not an independent mathematical review.
+External reviews and reader trials remain open.
+
+| ID | Derivation | Numerical check |
+|---|---|---|
+| E2-001 | Factor at the zero and compare reciprocal points. | Central differences, leading coefficient and the value at 1.01. |
+| E2-002 | Balance signed extrema on a rectangle. | Four corners and nearby choices at two widths. |
+| E2-003 | Order the factors and solve the interval constraints. | Both limiting products at the maximal relative width. |
+| E2-004 | Bound the coefficient at fixed squared argument. | Bisection brackets the critical coefficient. |
+| E2-005 | Rationalize the integral and check both one-sided derivatives. | Midpoint integration at zero and on both sides of the error cutoff. |
+| E2-006 | Locate the missing area with a cumulative integral. | Coarse and fine midpoint sums and the 90 percent interval. |
+| E2-007 | Pair directions and differentiate the projections. | Direct finite sums on a grid and at a full turn. |
+| E2-008 | Minimize squared distance on a line segment. | Direct weighted sums at the minimum, adjacent values and a constraint boundary. |
+| E2-009 | Integrate the products before minimizing. | Periodic quadrature at four parameter values and neighboring weights. |
+| E2-010 | Optimize the sizes, then match first moments. | All 63 sizes and moments through degree two. |
+| E2-011 | Use monotonicity of Gaussian tails. | Direct quadrature in rescaled coordinates and powers at 68 and 69. |
+| E2-012 | Separate the product and compare secant slopes. | One-dimensional quadrature over the sum and a second check of the exponential integral. |
+
+[Opening-set tests](../tests/test_receiver.py) include the earlier
+dimensional models for comparison. The 28-page excerpt passed the printed
+statement, step and hint checks. Visual inspection of its rendered pages
+covered the contents, six diagrams, solutions and hints.
+
 ## Engineering print downloads · January 1, 2027
 
 Codex integrated `main` at `01a2b1b` into `for-engineers` at `38180e5`.
