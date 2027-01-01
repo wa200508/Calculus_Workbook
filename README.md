@@ -4,6 +4,10 @@ A graduate calculus workbook with 86 mixed problems and 24 reference
 exercises. The opening problems use functions and integrals that occur
 in electrical engineering. No specialized engineering training is required.
 
+**PDF downloads** · [18 revised problems, 41 pages](docs/review-copies/626dc30/calculus-review.pdf)
+· [Full workbook, 274 pages](docs/review-copies/626dc30/calculus-workbook.pdf)
+· [110 worksheets without solutions](docs/review-copies/626dc30/calculus-worksheets.pdf)
+
 ## Practice on this branch
 
 Start with [a common zero](ELECTRICAL_ENGINEERING.md#e2-001--behavior-near-a-common-zero)

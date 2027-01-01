@@ -9,7 +9,9 @@ periodic functions, averages and coupled equations. No engineering
 background is required for their statements, hints or solutions.
 The test stand remains an optional illustration on the reading site.
 
-The engineering edition has 86 mixed problems and 24 reference exercises.
+[PDFs of revision `626dc30`](docs/review-copies/626dc30/) include the full book,
+the 18-problem review and all 110 worksheets. The engineering edition
+has 86 mixed problems and 24 reference exercises.
 The 274-page full book, 41-page review of the 18 revisions and 28-page
 review of the first twelve passed the problem and hint checks. The four-page
 reference and the original 92 problem manuscripts still match the beta.
