@@ -1,4 +1,4 @@
-"""Independent numerical checks of the test stand decisions."""
+"""Independent numerical checks of the integral and coupled system problems."""
 
 import math
 import unittest

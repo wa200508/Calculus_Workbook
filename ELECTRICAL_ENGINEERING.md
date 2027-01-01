@@ -79,7 +79,7 @@ D_N(t)=\frac1N\sum_{n=0}^{N-1} e^{2\pi\mathrm{i}nt},
 \qquad e^{\mathrm{i}v}=\cos v+\mathrm{i}\sin v.
 $$
 
-Find the largest $N\in\{16,32,64,128\}$ such that $|D_N(t)|\ge0.95$ for every $|t|\le1/256$. Where does the minimum occur? Determine the direction of the complex average on this interval and find $D_{256}(1/256)$.
+Here $\mathrm{i}^2=-1$ and $|z|$ is the length of the vector representing $z$ in the complex plane. Find the largest $N\in\{16,32,64,128\}$ such that $|D_N(t)|\ge0.95$ for every $|t|\le1/256$. Where does the minimum occur? Determine the direction of the complex average on this interval and find $D_{256}(1/256)$.
 
 ### E2-008 — Unequal weights on a circle
 
@@ -563,11 +563,12 @@ This gives $W(0,t)=1$ and $W(1,t)=-t/2$. One shifted term at $x=1$ has become co
 
 **Step 3 — CHOICE.** At $x=9/4$ write $W=A-tB$ with $A=D(9/4)$ and $B=(D(5/4)+D(13/4))/2$. A real change in $t$ moves the point along a straight line in the complex plane. Squaring the distance to zero preserves its ordering and makes it a quadratic.
 
-**Step 4 — ALGEBRA.** Multiplying by the complex conjugate gives
+**Step 4 — ALGEBRA.** For $z=a+\mathrm{i}b$ with real $a,b$, the conjugate $\overline z=a-\mathrm{i}b$ gives $z\overline z=a^2+b^2$. Apply this to $S(t)=|A-tB|^2$. The two cross terms add to twice a real part,
 
 $$
 \begin{aligned}
-S(t)&=|A|^2-2t\operatorname{Re}(A\overline B)+t^2|B|^2,\\
+S(t)&=(A-tB)(\overline A-t\overline B)\\
+&=|A|^2-2t\operatorname{Re}(A\overline B)+t^2|B|^2,\\
 \frac{d}{dt}\left(S(t)\right)&=2t|B|^2-2\operatorname{Re}(A\overline B).
 \end{aligned}
 $$

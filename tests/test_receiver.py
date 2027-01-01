@@ -1,4 +1,4 @@
-"""Numerical cross-checks for the receiver chapter, using the underlying models."""
+"""Numerical cross-checks for the opening calculus chapter, using the underlying models."""
 
 import cmath
 import itertools

@@ -38,14 +38,17 @@ features:
 - [E2-011](/problems/e2-011) and [E2-012](/problems/e2-012) · Trace the
   effect of a large exponent on a small tail integral.
 
-## Additional test stand problems
+## More pairs to try
 
-- **Heating.** Compare [adding cooling time](/problems/e1-001) with
-  [changing the pulse width](/problems/e1-002).
-- **Measurement.** [Time a force reading](/problems/e1-003) and
-  [compare two ways to suppress ripple](/problems/e1-004).
-- **Mechanics.** [Check what a gauge can see](/problems/e1-005) and
-  [choose where to add springs](/problems/e1-006).
+- [E1-001](/problems/e1-001) and [E1-002](/problems/e1-002) · Compare the
+  maximum and mean of a function defined by an integral.
+- [E1-003](/problems/e1-003) and [E1-004](/problems/e1-004) · Change the
+  weights in a moving average while keeping its midpoint fixed.
+- [E1-005](/problems/e1-005) and [E1-006](/problems/e1-006) · Vary the
+  coefficients of a system and minimize the larger coordinate.
+
+The optional [interactive test stand](/test-stand) illustrates these last
+three pairs with examples of heating, force measurements and motion.
 
 The [engineering draft](/generated/book) includes 110 worked problems.
 [Print worksheets and worked problems](/downloads#print-by-problem) or

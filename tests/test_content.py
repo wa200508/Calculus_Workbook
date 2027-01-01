@@ -134,6 +134,22 @@ class ContentTests(unittest.TestCase):
         for identifier in content.problem_sections(source)['Problems']:
             self.assertIn(r'\hyperref[problem:' + identifier + ']', excerpt.split(r'\chapter{')[0])
 
+    def test_combined_review_has_only_local_problem_links(self):
+        review = load('build_receiver_review')
+        source = (ROOT / 'ELECTRICAL_ENGINEERING.md').read_text()
+        extra = (ROOT / 'ENGINEERING.md').read_text()
+        tex = review.review_tex(source, 'test', extra)
+        cover = tex.split(r'\chapter{')[0]
+        groups = review.review_groups(source, extra)
+        self.assertEqual(len(groups['Problems']), 18)
+        for key in groups['Problems']:
+            self.assertIn(r'\hyperref[problem:' + key + ']', cover)
+            self.assertEqual(tex.count(r'\label{problem:' + key + '}'), 1)
+            self.assertEqual(tex.count(r'\label{hints:' + key + '}'), 1)
+        for target in content.re.findall(r'\\hyperref\[problem:([^]]+)\]', tex):
+            self.assertIn(target, groups['Problems'])
+        self.assertIn('I3-004', tex)
+
     def test_numeric_comparisons_reject_nonfinite_values(self):
         # Load the actual comparison functions without executing each script's
         # top-level numerical suite a second time during the unit-test run.

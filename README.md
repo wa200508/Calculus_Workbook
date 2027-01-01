@@ -18,7 +18,8 @@ a ZIP of 113 numbered files. Sort those files by name to assemble the book.
 
 Run `pnpm content` with the [print tools](docs/DEVELOPMENT.md#printable-problems)
 installed to build the book and print set in `site/public/downloads/print/`.
-Run `python3 scripts/build_receiver_review.py` for the twelve-problem excerpt.
+Run `python3 scripts/build_receiver_review.py --all` for the 18 revised problems.
+Omit `--all` for the opening twelve.
 
 ## How the problems connect
 
@@ -30,6 +31,13 @@ Run `python3 scripts/build_receiver_review.py` for the twelve-problem excerpt.
 | [E2-007](ELECTRICAL_ENGINEERING.md#e2-007--the-length-of-an-average) | [E2-008](ELECTRICAL_ENGINEERING.md#e2-008--unequal-weights-on-a-circle) | Which sums of rotating vectors vanish? |
 | [E2-009](ELECTRICAL_ENGINEERING.md#e2-009--two-approximations-to-a-constant) | [E2-010](ELECTRICAL_ENGINEERING.md#e2-010--the-same-points-in-a-different-order) | When can a difference of averages remove a shared term? |
 | [E2-011](ELECTRICAL_ENGINEERING.md#e2-011--one-bound-and-a-changing-exponent) | [E2-012](ELECTRICAL_ENGINEERING.md#e2-012--a-moving-lower-limit-in-a-repeated-integral) | Which limits survive a growing exponent? |
+| [E1-001](ENGINEERING.md#e1-001--a-first-maximum-and-a-limiting-maximum) | [E1-002](ENGINEERING.md#e1-002--equal-areas-over-unequal-intervals) | How much can a maximum change with the integral held fixed? |
+| [E1-003](ENGINEERING.md#e1-003--where-an-average-belongs) | [E1-004](ENGINEERING.md#e1-004--two-averages-with-the-same-midpoint) | Can two centered averages disagree? |
+| [E1-005](ENGINEERING.md#e1-005--a-difference-that-tends-to-zero) | [E1-006](ENGINEERING.md#e1-006--the-larger-of-two-coordinates) | Which combination of two coordinates is sensitive to a parameter? |
+
+The optional **Interactive test stand** shows applications of the last
+three pairs to heating, force measurements and motion. All the problems
+and solutions can be read independently of the demonstration.
 
 ## Original release · v0.4.0-beta.1
 
@@ -85,7 +93,7 @@ pnpm preview   # serve the production output
 - [Four-page quick reference](CHEAT_SHEET.md)
 - [Introductory calculus methods reference](METHODS_REFERENCE.md)
 - [Zeros, bounds and oscillatory integrals](ELECTRICAL_ENGINEERING.md)
-- [Engineering decisions on a test stand](ENGINEERING.md)
+- [Averages and coupled equations](ENGINEERING.md)
 - [Nonlinear scalar and parameter problems](DIFFERENTIATION_MIXED.md)
 - [Fields and geometric constraints](DIFFERENTIATION_FIELDS.md)
 - [Parameter integrals and geometric accumulation](INTEGRATION_MIXED.md)

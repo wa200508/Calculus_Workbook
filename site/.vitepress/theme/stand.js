@@ -1,4 +1,4 @@
-// Physical units follow E1-002, E1-004 and E1-006. Sliders enforce the input ranges.
+// These models illustrate E1-002, E1-004 and E1-006. Sliders enforce the input ranges.
 export function heater(width, conductance) {
   const rate = conductance / 4
   const equilibrium = 60 / (width * conductance)

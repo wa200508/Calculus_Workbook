@@ -2,16 +2,24 @@
 
 ## Calculus revision on `for-engineers` · January 1, 2027
 
-The twelve [opening problems](ELECTRICAL_ENGINEERING.md) start from
-functions, constraints and integrals. Their hints and solutions use
-calculus directly. The [new ledger](docs/BETA_REVIEW.md#calculus-revision)
-distinguishes this work from the archived application-based problems below.
-The first checkpoint has a 28-page excerpt with six mathematical figures.
-Independent mathematical review and reader trials remain open.
+All 18 added problems now open with their mathematical definitions and
+questions. The [first twelve](ELECTRICAL_ENGINEERING.md) concern zeros,
+bounds, sums and integrals. The [other six](ENGINEERING.md) concern
+periodic functions, averages and coupled equations. No engineering
+background is required for their statements, hints or solutions.
+The test stand remains an optional illustration on the reading site.
 
-## Electrical engineering draft on `for-engineers` · January 1, 2027
+The engineering edition has 86 mixed problems and 24 reference exercises.
+The 274-page full book, 41-page review of the 18 revisions and 28-page
+review of the first twelve passed the problem and hint checks. The four-page
+reference and the original 92 problem manuscripts still match the beta.
+See the [revision ledger](docs/BETA_REVIEW.md#calculus-revision) for the
+scope of the checks. Independent mathematical review and reader trials
+remain open.
 
-The [receiver](ELECTRICAL_ENGINEERING.md) now opens the mixed sets.
+## Earlier application-based draft · revision `1d88788`
+
+The receiver chapter opened the mixed sets.
 E2-001 through E2-012 cover RF design, anti-alias filtering, numerical
 field calculations, digital signal processing, measurement, estimation
 and detection. The draft contains 86 mixed problems and 24 reference
@@ -39,7 +47,7 @@ for the rendering comparisons and keyboard downloads.
 
 ## Earlier test stand draft · revision `5962098`
 
-The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 through
+The test stand chapter opened the mixed sets with E1-001 through
 E1-006. The draft has 74 mixed problems and 24 reference exercises. The
 original 92 problems and the quick reference are unchanged. The
 [branch review](docs/BETA_REVIEW.md#engineering-draft) records the evidence

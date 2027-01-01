@@ -5,6 +5,9 @@
 - Rewrite E2-001 through E2-012 as mathematical problems, with three
   hints, full solutions and six diagrams. Preserve the engineering
   sources of the examples in the numerical regression tests.
+- Recast E1-001 through E1-006 as questions about periodic integrals,
+  averages and coupled equations. Retain the physical examples on the
+  optional test stand page and add a combined review of all 18 revisions.
 
 ## Unreleased · January 1, 2027
 

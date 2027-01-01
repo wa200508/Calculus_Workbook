@@ -1,326 +1,257 @@
-# E1 · Engineering decisions on a test stand
+# E1 · Averages and coupled equations
 
 ## Problems
 
-### E1-001 — The first pulse passes
+### E1-001 — A first maximum and a limiting maximum
 
-A heater on a test stand runs for five seconds out of every ten. A single pulse from room temperature passes the acceptance test. Production wants to repeat the test all afternoon. Will the fixture stay within its specified rise of $18\,\mathrm{K}$ above ambient?
-
-**Objects and dependencies.** The fixture has a uniform temperature. Its rise $\theta(t)$ at time $t\ge 0$ starts at zero and is continuous across power switches. Between switches its energy balance is
+For real $T\ge5$, let $p$ be periodic with period $T$, with $p(s)=3$ for $0\le s<5$ and $p(s)=0$ for $5\le s<T$. For $t\ge0$ define
 
 $$
-C\frac{d}{dt}\left(\theta(t)\right)=P(t)-G\theta(t).
+y(t)=\int_0^t e^{-(t-s)/10}p(s)\,ds.
 $$
 
-The heat capacity $C=4\,\mathrm{J/K}$, conductance to ambient $G=0.40\,\mathrm{W/K}$ and ambient temperature are fixed. In each period $T$, power $P(t)$ is $P_0=12\,\mathrm{W}$ for the first $d=5\,\mathrm{s}$ and zero for the rest. All quantities are real scalars.
+At $T=10$, find the maximum on the first period and the limits of the maxima and mean values on successive periods. Find the least $T$ for which $y(t)\le18$ for all $t\ge0$.
 
-Predict whether the mean and the peak will give the same verdict. Calculate the first peak and the eventual cycle mean and peak at $T=10\,\mathrm{s}$. If only the idle time can change, find the shortest acceptable period $T\ge d$.
+### E1-002 — Equal areas over unequal intervals
 
-### E1-002 — Keeping the production rate
-
-The controller must deliver $60\,\mathrm{J}$ every ten seconds. It can spread the energy over a longer pulse by reducing the power. The operator wants as much idle time as possible. Which pulse width should the operator choose if the fixture must stay within $18\,\mathrm{K}$ of ambient?
-
-**Objects and dependencies.** Let $t\ge 0$ be time and $\theta(t)$ the uniform temperature rise, initially zero and continuous. Between switches,
+Fix $a>0$ and $0<d\le10$. Let $p_d$ have period $10$, with $p_d(s)=15/d$ on $[0,d)$ and zero on $[d,10)$. For $t\ge0$ let
 
 $$
-C\frac{d}{dt}\left(\theta(t)\right)=P(t)-G\theta(t).
+y_d(t)=\int_0^t p_d(s)e^{-a(t-s)}\,ds,\qquad
+M(d,a)=\lim_{n\to\infty}y_d(10n+d).
 $$
 
-All quantities are real scalars. Fix $C=4\,\mathrm{J/K}$, period $T=10\,\mathrm{s}$ and pulse energy $E=60\,\mathrm{J}$. Each cycle begins with power $E/d$ for duration $d$, then zero power. Available widths are whole seconds from $5$ through $10$ inclusive. The conductance $G$ is constant during a run.
+Find the smallest integer $5\le d\le10$ with $M(d,0.10)\le18$. Find the smallest one working for every $a\in[0.09,0.11]$. Why does the dependence of $M$ on $d$ reverse if $15/d$ is replaced by $3$?
 
-Choose the shortest width at $G=0.40\,\mathrm{W/K}$ and then one setting that works for every $G$ from $0.36$ to $0.44\,\mathrm{W/K}$. Explain how width can affect the peak when the energy per cycle is fixed. Would the trend persist at fixed pulse power?
+### E1-003 — Where an average belongs
 
-### E1-003 — What time belongs on the force reading?
-
-A force trace on the stand has a slow ramp and a large electrical ripple. The logger reports the average over the last $W$ seconds. Its display stamps each reading with the end of the interval. Could a perfectly smooth display still give the wrong force?
-
-**Objects and dependencies.** Time $s$ is in seconds. Over the interval ending at a fixed time $t$, the true force $F(s)$ and observed signal $y(s)$ in newtons are
+Let $F(s)=a+bs$ and $y(s)=F(s)+2\cos(2\pi f s+\phi)$, with real $a,b,\phi$, $|b|\le4$ and $49\le f\le51$. Fix real $t$. For $W>0$ define
 
 $$
-F(s)=F(t)+b(s-t),\qquad y(s)=F(s)+A\cos(2\pi f s+\phi).
+B_W(t)=\frac1W\int_{t-W}^t y(s)\,ds .
 $$
 
-The real slope satisfies $|b|\le4\,\mathrm{N/s}$. The amplitude $A=2\,\mathrm{N}$ is fixed. Frequency $f$ and phase $\phi$ are constant but unknown, with $49\le f\le51$ in hertz and $\phi$ in radians. The reported scalar is
+Find all pairs $(W,h)$ with $0\le h\le0.02$ for which $B_W(t)=F(t-h)$ for every $a,b,\phi$ when $f=50$. For each pair, find the largest possible $|B_W(t)-F(t)|$ at $f=50$. Can either pair guarantee $|B_W(t)-F(t-h)|\le0.002$ over the entire range of $f$?
+
+### E1-004 — Two averages with the same midpoint
+
+Fix $W=0.02$ and real $t$. For continuous $z$ and $h>0$, define
 
 $$
-B_W(t)=\frac{1}{W}\int_{t-W}^t y(s)\,ds,\qquad W>0.
+(B_h z)(s)=\frac1h\int_0^h z(s-u)\,du.
 $$
 
-Choose a time stamp that makes the ramp contribution exact for every slope. The reading may be at most $20\,\mathrm{ms}$ old. Find every width that also cancels a $50\,\mathrm{Hz}$ ripple for every phase. For those widths, quantify the possible ramp error with the original stamp. Can any of them keep the correctly stamped error within $2\,\mathrm{mN}$ over the entire frequency range?
+On $[t-2W,t]$ let $y(s)=F(s)+2\cos(2\pi f s+\phi)$, where $49\le f\le51$, $\phi$ is real and $F$ is twice continuously differentiable with $\left|\frac{d^2}{ds^2}\left(F(s)\right)\right|\le30$.
 
-### E1-004 — Two readings with the same delay
+Which of $(B_{2W}y)(t)$ and $(B_W(B_W y))(t)$ must lie within $0.002$ of $F(t-W)$? Derive the weight assigned to each point by the repeated average. Give a counterexample for any failed guarantee.
 
-The stand can report a force from $20\,\mathrm{ms}$ ago. One firmware version averages the last $40\,\mathrm{ms}$. Another runs a $20\,\mathrm{ms}$ average twice in succession. Both use the same span of data. Can the second version meet a $2\,\mathrm{mN}$ error target that the first misses?
+### E1-005 — A difference that tends to zero
 
-**Objects and dependencies.** Fix $W=0.020\,\mathrm{s}$ and reporting time $t$. For a real signal $z$ define its continuous moving average by
-
-$$
-(B_W z)(s)=\frac{1}{W}\int_0^W z(s-u)\,du.
-$$
-
-The input is $y(s)=F(s)+A\cos(2\pi f s+\phi)$ with fixed amplitude $A=2\,\mathrm{N}$, unknown constant $49\le f\le51$ in hertz and arbitrary fixed phase $\phi$. The real force $F$ is twice continuously differentiable on $[t-2W,t]$ with
+For real $k>0$ and $c\ge0$, let $x_1,x_2$ solve
 
 $$
-\left|\frac{d^2}{ds^2}\left(F(s)\right)\right|\le K,
-\qquad K=30\,\mathrm{N/s^2}.
+kx_1+c(x_1-x_2)=100,\qquad kx_2-c(x_1-x_2)=0.
 $$
 
-Compare $(B_{2W}y)(t)$ and $(B_W(B_W y))(t)$ as estimates of $F(t-W)$. Explain which samples each version emphasizes. Give a guarantee for all allowed signals or exhibit an allowed failure. All integrals use time in seconds.
+At one point in parameter space $x_1=0.75$ and $x_1-x_2=0.50$. Recover $k,c$. Holding $k$ fixed, find both derivatives with respect to $c$ and the value of $c$ that halves the original difference. Can $x_1$ ever fall to $0.415$? Find its infimum and decide whether it is attained.
 
-### E1-005 — A smaller gap and a moving tool
+### E1-006 — The larger of two coordinates
 
-Two carriages on the stand move along parallel guides. The tool sits on carriage 1. A gauge between carriages reports relative travel. Tightening the tie between them makes the gauge reading smaller. Does this prove the tool will hold position relative to the bench?
-
-**Objects and dependencies.** In a static test a force $F=100\,\mathrm{N}$ acts on carriage 1 alone. The real displacements $x_1,x_2$ are measured from the unloaded positions along the force direction. Each carriage has a linear spring of stiffness $k>0$ to the rigid bench. The tie is a linear spring of stiffness $c\ge0$ acting on the difference $x_1-x_2$. In equilibrium,
+Let $0\le\lambda\le1$ be real and $n\in\{0,\ldots,10\}$. Set $k=100+10n$ and $c=250-20n$. The real coordinates $x_1,x_2$ satisfy
 
 $$
-k x_1+c(x_1-x_2)=F,\qquad k x_2-c(x_1-x_2)=0.
+(k+c)x_1-cx_2=100\lambda,\qquad
+-cx_1+(k+c)x_2=100(1-\lambda).
 $$
 
-At the original setting the tool travels $0.75\,\mathrm{mm}$ and the relative gauge reads $0.50\,\mathrm{mm}$. Treat these measurements as exact. Recover both stiffnesses. With $F$ and $k$ fixed, find how each displacement changes with $c$. Choose a tie to halve the gauge reading and determine whether any tie alone can bring the tool travel down to $0.415\,\mathrm{mm}$ or less.
-
-### E1-006 — Where should the extra springs go?
-
-The fixture can accept twenty identical spring modules. Each adds $10\,\mathrm{N/mm}$ in parallel at its mounting point. Either carriage can carry the tool. How should the modules be distributed to keep both travels within $0.415\,\mathrm{mm}$ for every load split?
-
-**Objects and dependencies.** Two carriages slide along parallel guides. Each has a spring to the rigid bench, initially $100\,\mathrm{N/mm}$. A tie between them starts at $50\,\mathrm{N/mm}$. The bench springs must remain identical. Install all twenty modules, assigning $n$ to each bench spring and $20-2n$ to the tie, with integer $0\le n\le10$.
-
-Use newtons and millimeters throughout. A fixed total force $F=100$ acts in the positive direction. The real fraction $\lambda\in[0,1]$ carried by carriage 1 is unknown. For final stiffnesses $k$ at each support and $c$ at the tie, the real static travels solve
-
-$$
-\begin{bmatrix}k+c&-c\\-c&k+c\end{bmatrix}
-\begin{bmatrix}x_1\\x_2\end{bmatrix}
-=F\begin{bmatrix}\lambda\\1-\lambda\end{bmatrix}.
-$$
-
-Find the allocation minimizing the largest travel over both carriages and all splits. Explain why it wins, check the target and decide whether the same allocation is best if the load is always shared equally.
+Find $n$ minimizing $\max_{0\le\lambda\le1}\max(x_1,x_2)$. Which integers keep both coordinates at most $0.415$ for every $\lambda$? Does fixing $\lambda=1/2$ change the minimizer?
 
 ## Hint ladders
 
 ### E1-001
 
-1. If the fixture has any heat left when the next pulse starts, which measurement from the first test will be too small? Over a settled cycle, how much energy must leave?
-2. For constant power $p$, the gap from $p/G$ decays exponentially. Track the temperature at the same switch on successive cycles.
-3. Write $M_{n+1}=a+bM_n$ for successive peaks. What remains of a previous peak after a whole period? Set $M_{n+1}=M_n$ for the limiting value.
+1. For a short increment of $t$, what happens to the weight of all the earlier terms?
+2. Factor $e^{-t/10}$ out of the integral and differentiate between jumps. When is $y$ increasing?
+3. Compare $y(5)$ with $y(T+5)$. The old part of the integral is multiplied by the same number on each repetition.
 
 ### E1-002
 
-1. Imagine delivering the same energy in many small packets. At switch-off, which packets have had the most time to cool?
-2. A packet of age $u$ retains the fraction $\exp(-Gu/C)$. Average this fraction over the pulse, then include pulses one or more periods older.
-3. Compare the average of a decreasing function on $[0,d]$ with its value at $d$. For the uncertain conductance, compare the retained fractions packet by packet.
+1. How much of the integral at $10n+d$ comes from $[10n,10n+d]$?
+2. Substitute $u=10n+d-s$. The earlier intervals now have the same length and their left endpoints differ by ten.
+3. Compare $e^{-ad}$ with the mean of $e^{-au}$ on $[0,d]$. Which is larger?
 
 ### E1-003
 
-1. Sketch a rising straight line. At what time does its height equal the mean height of the segment? What happens to a sinusoid integrated over one whole cycle?
-2. Pair samples equally far from the center of the interval. Which parts of the ramp and ripple cancel by symmetry?
-3. Write $x=\pi fW$. The residual ripple amplitude is $A|\sin(x)/x|$. Test a permitted frequency slightly below nominal with a phase that makes the mean largest.
+1. What value does the average of a straight line take on an interval?
+2. Pair points at equal distances from $t-W/2$. Which part of a shifted cosine is odd about that point?
+3. A zero for every $\phi$ requires the factor independent of $\phi$ to vanish. Test the resulting choices at $f=49$.
 
 ### E1-004
 
-1. A sample near the middle can appear in many of the inner averages. How often can a sample at the very start appear? Follow a pure sinusoid through each averaging stage.
-2. For two successive lags $u,v$ in $[0,W]$, the total age is $u+v$. Find its mean and its mean squared distance from $W$.
-3. Bound the curvature error by $K/2$ times that mean squared distance. For the ripple, use $|\sin(\pi+\delta)|\le|\delta|$ and apply the single-stage attenuation twice.
+1. In the double integral, which points of the square $[0,W]^2$ have $u+v=r$?
+2. A single average multiplies a cosine by a constant and shifts its argument. What does the next average do?
+3. Subtract the tangent at the midpoint. Bound the remainder by $15$ times the squared distance and integrate it with the actual weight.
 
 ### E1-005
 
-1. If both carriages move together by the same amount, how much does the tie stretch? Which springs can then transmit force to the bench?
-2. Add the two balances to eliminate the internal force. Subtract them to isolate the relative motion. Use the measured gap to recover the second travel.
-3. The tool moves by the mean travel plus half the relative travel. Which term survives as the tie becomes arbitrarily stiff?
+1. The combination involving $c$ enters with opposite signs. Which expression is independent of $c$?
+2. Add the equations, then subtract them. Which denominator governs the difference?
+3. Express $x_1$ as the mean plus half the difference. What happens to the mean as $c$ grows?
 
 ### E1-006
 
-1. Imagine the load split equally, then move all the force to one carriage. Which motion changes and which part of the support system carries the same total force?
-2. Add and subtract the two balance equations. The larger travel equals the mean plus half the absolute difference. Where is $|2\lambda-1|$ largest?
-3. With $n$ temporarily continuous, compare the decrease of $1/k$ with the increase of $1/(k+2c)$. Check the two integers bracketing the minimum and the end allocations.
+1. Express the larger coordinate in terms of the sum and the absolute difference.
+2. Add and subtract the equations. For fixed $n$, which $\lambda$ maximizes the absolute difference?
+3. Allow $n$ to vary continuously. After locating the turning point, compare its neighboring integers.
 
 ## Complete solutions
 
 ### E1-001
 
-**Step 1 — SETUP.** At the limit the fixture loses heat at $G(18\,\mathrm{K})=7.2\,\mathrm{W}$. The input averages $6\,\mathrm{W}$ but reaches $12\,\mathrm{W}$. Even at the limit the temperature would still be climbing during a pulse. A mean below the limit could hide a peak above it.
-
-**Step 2 — CHOICE.** For a settled cycle the stored energy returns to its starting value. Integrating the balance over that cycle, with $\theta_{\mathrm{per}}(t)$ the periodic rise, gives
+**Step 1 — SETUP.** The integrand is nonnegative and $p\le3$. Thus
 
 $$
-0=P_0d-G\int_0^T\theta_{\mathrm{per}}(t)\,dt,\qquad
-\overline{\theta}(T)=\frac{P_0d}{GT}.
+0\le y(t)\le3\int_0^t e^{-(t-s)/10}\,ds=30(1-e^{-t/10})<30 .
 $$
 
-At ten seconds this predicts $15\,\mathrm{K}$. The integral has lost the timing of the heating. To recover the peak we need just the temperature at switch-off and the heat carried into the next pulse.
+The function $y$ is continuous even where $p$ jumps, since $y(t)=e^{-t/10}\int_0^t e^{s/10}p(s)\,ds$ and the integrand is bounded on every finite interval.
 
-**Step 3 — ALGEBRA.** During a constant input $p$ the equilibrium rise is $p/G$. With $\tau=C/G=10\,\mathrm{s}$ and elapsed time $u$ from a switch at $t_0$, the balance gives
-
-$$
-\begin{aligned}
-\frac{d}{du}\left(\theta(t_0+u)-p/G\right)
-&=-\frac{1}{\tau}\left(\theta(t_0+u)-p/G\right),\\
-\frac{d}{du}\left(\exp(u/\tau)(\theta(t_0+u)-p/G)\right)&=0,\\
-\theta(t_0+u)&=\frac{p}{G}+
-\left(\theta(t_0)-\frac{p}{G}\right)\exp(-u/\tau).
-\end{aligned}
-$$
-
-Each segment moves toward its own equilibrium. Starting from ambient, the rise stays between $0$ and $P_0/G$, increasing under power and decreasing during idle time. Thus the end of each pulse is the place to test.
-
-**Step 4 — ALGEBRA.** Write $M_n$ for the peak of pulse $n$, starting at $n=1$. The first pulse contributes
+**Step 2 — CHOICE.** On any open interval where $p$ is constant the product rule and the fundamental theorem give
 
 $$
-A=\frac{P_0}{G}(1-\exp(-d/\tau))=30(1-\exp(-0.5))\,\mathrm{K}
-\approx 11.804\,\mathrm{K}.
+\frac{d}{dt}\left(y(t)\right)=p(t)-\frac{y(t)}{10}.
 $$
 
-The next pulse starts at $M_n\exp(-(T-d)/\tau)$. Its initial warmth also decays during heating, so
+The bound in Step 1 makes the derivative positive wherever $p=3$ between jumps. Where $p=0$ the function decreases after the first positive interval. Thus the maximum on $[nT,(n+1)T]$ occurs at $nT+5$ for every integer $n\ge0$, including the case $T=5$.
+
+**Step 3 — ALGEBRA.** Let $M_n=y(nT+5)$. The first maximum is
 
 $$
-\begin{aligned}
-M_1&=A,\\
-M_{n+1}&=A+M_n\exp(-(T-d)/\tau)\exp(-d/\tau)\\
-&=A+qM_n,\qquad q=\exp(-T/\tau).
-\end{aligned}
+M_0=3\int_0^5 e^{-(5-s)/10}\,ds=30(1-e^{-1/2})\approx11.80408.
 $$
 
-**Step 5 — DOMAIN.** For $T\ge d>0$, $0<q<1$. Successive peaks increase to the unique repeatable peak. Indeed,
+At the next maximum all earlier contributions have acquired a factor $q=e^{-T/10}$. The intervening nonzero part is a translate of the first interval. Splitting the integral at $nT+5$ therefore gives
 
 $$
-M_n=A\sum_{j=0}^{n-1}q^j=A\frac{1-q^n}{1-q},
-\qquad M(T)=\lim_{n\to\infty}M_n=\frac{A}{1-\exp(-T/\tau)}.
+M_{n+1}=qM_n+M_0,\qquad
+M_n=M_0\frac{1-q^{n+1}}{1-q}.
 $$
 
-The same decay factor removes any initial difference between two runs, justifying the settled cycle in Step 2. At ten seconds $M(T)\approx18.674\,\mathrm{K}$. Both the cold test and the mean pass, yet repeated pulses exceed the limit.
-
-**Step 6 — ALGEBRA.** Let $L=18\,\mathrm{K}$. Since $A<L$, there is room for some residual heat. The peak criterion becomes
+**Step 4 — DOMAIN.** Since $0<q<1$, the maxima increase to $M=M_0/(1-q)$. At $T=10$ this is approximately $18.67378$. The upper bound must hold on every period, which is equivalent to $M\le18$ even though no finite maximum equals $M$. Hence
 
 $$
-\begin{aligned}
-M(T)\le L
-&\iff \exp(-T/\tau)\le 1-A/L\\
-&\iff T\ge -\tau\ln(1-A/L)\approx10.6648\,\mathrm{s}.
-\end{aligned}
+e^{-T/10}\le1-M_0/18,\qquad T\ge-10\ln(1-M_0/18)\approx10.6648.
 $$
 
-This bound exceeds $d$. The shortest idle time is therefore about $5.665\,\mathrm{s}$. If the cold pulse alone reached or exceeded $L$, no finite idle time would suffice for repeated operation.
+This endpoint exceeds $5$ and is the least feasible period.
 
-**Step 7 — CHECK.** At $T=d$ the input is continuous and the formula gives $M(d)=P_0/G=30\,\mathrm{K}$. For very long waits it returns the isolated peak $A$. At $T=11\,\mathrm{s}$ it gives $17.694\,\mathrm{K}$, so an integer-second timer can meet the requirement at the cost of throughput. [E1-002](ENGINEERING.md#e1-002--keeping-the-production-rate) keeps the ten-second cycle and changes how the heat is delivered.
+**Step 5 — ALGEBRA.** For the means integrate the derivative piecewise over a full period. The intermediate values of $y$ cancel by continuity, so
+
+$$
+\frac1T\int_{nT}^{(n+1)T}y(t)\,dt
+=\frac{10}{T}\bigl(15-y((n+1)T)+y(nT)\bigr).
+$$
+
+For $n\ge1$, $y(nT)=M_{n-1}e^{-(T-5)/10}$ converges. The difference of the two endpoint values tends to zero. The limiting mean is $150/T$, or $15$ at $T=10$.
+
+**Step 6 — CHECK.** At $T=5$ the function increases toward $30$, and the limiting mean and maximum both equal $30$. As $T\to\infty$ the maximum approaches $M_0$ while the mean vanishes. [E1-002](ENGINEERING.md#e1-002--equal-areas-over-unequal-intervals) holds the period fixed and varies the length of the nonzero interval.
 
 ### E1-002
 
-**Step 1 — SETUP.** The settled cycle loses exactly $E$ to ambient. Thus the mean rise is $E/(GT)$ for every width. The timing still matters. With a short pulse, almost all the energy arrives close to switch-off. Spreading it out gives some of it time to leave before the peak.
+**Step 1 — SETUP.** The unweighted area of every nonzero interval is $15$. At the upper limit $t=10n+d$, however, the weight is one, while at the start of the last interval it is $e^{-ad}$. Increasing $d$ spreads the same area over smaller weights.
 
-**Step 2 — CHOICE.** Measure time backward from switch-off. An energy increment deposited $u$ seconds ago contributes its initial temperature increment multiplied by $\exp(-Gu/C)$. This weight follows directly from the balance. With $a=G/C$ and observation time $t$, multiplying by $\exp(as)$ at time $s$ gives
-
-$$
-\begin{aligned}
-\frac{d}{ds}\left(\exp(as)\theta(s)\right)&=\exp(as)P(s)/C,\\
-\theta(t)&=\frac{1}{C}\int_0^t P(s)\exp(-a(t-s))\,ds.
-\end{aligned}
-$$
-
-Integration across the switches is valid piece by piece because $\theta$ is continuous. On each powered segment the rise moves toward $E/(Gd)$ from below, and it decays while idle. The peak occurs at switch-off, or at the end of the cycle for continuous input.
-
-**Step 3 — ALGEBRA.** At a pulse end the newest energy has ages from $0$ to $d$. The preceding pulse has ages from $T$ to $T+d$. Counting back $j$ periods multiplies each contribution by $\exp(-ajT)$. From a cold start the partial sums increase to
+**Step 2 — CHOICE.** Use $u=t-s$ to measure distance from the upper endpoint. The nonzero intervals in the new coordinate are $[10j,10j+d]$ for $j=0,\ldots,n$, up to endpoints. The integral on each reduces to a multiple of the first,
 
 $$
 \begin{aligned}
-M(d,G)
-&=\frac{E}{Cd}\sum_{j=0}^{\infty}\exp(-ajT)\int_0^d\exp(-au)\,du\\
-&=\frac{E}{C(1-\exp(-aT))}\,R(d,G),\\
-R(d,G)&=\frac{1}{d}\int_0^d\exp(-au)\,du
-=\frac{1-\exp(-ad)}{ad}.
+y_d(10n+d)
+&=\frac{15}{d}\sum_{j=0}^n\int_{10j}^{10j+d}e^{-au}\,du\\
+&=\frac{15}{d}\sum_{j=0}^n e^{-10aj}\int_0^d e^{-av}\,dv .
 \end{aligned}
 $$
 
-Here $E/C$ has units of kelvin. Both the mean retained fraction $R$ and the factor accounting for earlier pulses are dimensionless.
-
-**Step 4 — DOMAIN.** For $G>0$ the series converges. Each energy increment of positive age retains less heat at larger $G$. Comparing the positive integrals term by term therefore locates the largest peak at $G=0.36\,\mathrm{W/K}$. At $G=0$ the fixture would gain $E/C$ each cycle with no steady value.
-
-**Step 5 — CALCULUS.** To compare the discrete settings, allow $0<d\le T$ temporarily. At fixed $G$, increasing $d$ adds an older, cooler contribution to the average. For $0<d<T$,
+**Step 3 — DOMAIN.** Since $a>0$, the geometric ratio lies strictly between zero and one. Summing and taking the limit gives
 
 $$
-\begin{aligned}
-\frac{\partial}{\partial d}\left(R(d,G)\right)
-&=\frac{d\exp(-ad)-\int_0^d\exp(-au)\,du}{d^2}\\
-&=\frac{\exp(-ad)-R(d,G)}{d}<0.
-\end{aligned}
+M(d,a)=\frac{15R(d,a)}{1-e^{-10a}},\qquad
+R(d,a)=\frac1d\int_0^d e^{-av}\,dv=\frac{1-e^{-ad}}{ad}.
 $$
 
-The endpoint value of a strictly decreasing weight lies below its average. Continuity extends the ordering to $d=T$. At fixed power $P_0$, the factor $E/d$ would instead stay at $P_0$. Extending the pulse would add a positive integral without diluting the earlier input, so the peak would grow.
+Increasing $a$ decreases $R$ and increases the denominator of $M$. Thus $a=0.09$ gives the greatest value in the specified interval. At $a=0$ each term would contribute $15$ and the limit would diverge.
 
-**Step 6 — DECISION.** Substitution in $M(d,G)$ gives the neighboring settings on each side of the limit.
+**Step 4 — CALCULUS.** At fixed $a$ we can vary $d$ continuously before restricting to integers. For $0<d<10$,
 
-| Conductance in $\mathrm{W/K}$ | Last failing width and peak | First passing width and peak |
-|---|---|---|
-| $0.40$ | $5\,\mathrm{s}$ at $18.674\,\mathrm{K}$ | $6\,\mathrm{s}$ at $17.844\,\mathrm{K}$ |
-| $0.36$ | $8\,\mathrm{s}$ at $18.018\,\mathrm{K}$ | $9\,\mathrm{s}$ at $17.324\,\mathrm{K}$ |
+$$
+\frac{\partial}{\partial d}\left(R(d,a)\right)
+=\frac{de^{-ad}-\int_0^d e^{-av}\,dv}{d^2}
+=\frac{e^{-ad}-R(d,a)}{d}<0.
+$$
 
-The nominal choice leaves four seconds idle. Covering the specified conductance range leaves only one. Rounding the eight-second prediction to a whole kelvin before comparing would accept a failing setting.
+The endpoint of a strictly decreasing function lies below its average. By continuity this ordering extends to $d=10$.
 
-**Step 7 — CHECK.** At $d=T$ the pulse fills the cycle and the expression reduces to $E/(GT)$, exactly the mean. At the lowest conductance this gives $16.667\,\mathrm{K}$, confirming that a solution is possible. If even continuous delivery exceeded the limit, changing the width alone could never work.
+**Step 5 — ALGEBRA.** It suffices to compare consecutive values straddling the bound. Substitution gives
 
-**Discussion.** In [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints), both ends of an interval move and the weights inside it change. Which terms account for entering and leaving the interval, and which describe changes to what was already inside?
+$$
+\begin{array}{c|cc}
+a & M(d-1,a) & M(d,a)\\ \hline
+0.10 & M(5,0.10)\approx18.674 & M(6,0.10)\approx17.844\\
+0.09 & M(8,0.09)\approx18.018 & M(9,0.09)\approx17.324
+\end{array}
+$$
+
+The smallest choices are $6$ and $9$, respectively. The value at $8$ for the smaller $a$ would look acceptable if rounded to a whole number.
+
+**Step 6 — CHECK.** At $d=10$ the expression reduces to $15/(10a)$, as direct integration of a constant input confirms. For height $3$ the limit becomes $3\int_0^d e^{-av}\,dv/(1-e^{-10a})$. Its derivative in $d$ is $3e^{-ad}/(1-e^{-10a})>0$. Extending an integral of a positive function and extending an average of a decreasing function have opposite effects.
+
+**Discussion.** In [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints) both endpoints move. Which terms come from the moving limits?
 
 ### E1-003
 
-**Step 1 — SETUP.** On a rising ramp, earlier samples are smaller than the force at the display time. Stretching the average farther into the past should make that discrepancy larger. The ripple can vanish even while this bias remains.
-
-**Step 2 — CHOICE.** Pair each early sample with a late one. Their ramp deviations from the midpoint have equal magnitudes and opposite signs. With $m=t-W/2$ and $u=s-m$,
+**Step 1 — SETUP.** Put $m=t-W/2$. With $s=m+u$, the linear deviations on the two sides of $m$ have opposite signs,
 
 $$
-\begin{aligned}
-\frac{1}{W}\int_{t-W}^t F(s)\,ds
-&=\frac{1}{W}\int_{-W/2}^{W/2}(F(m)+bu)\,du\\
-&=F(m)=F(t)-bW/2.
-\end{aligned}
+\frac1W\int_{t-W}^t F(s)\,ds
+=\frac1W\int_{-W/2}^{W/2}(F(m)+bu)\,du=F(m).
 $$
 
-Only the stamp $m$ works for every slope. The permitted age $W/2\le0.020\,\mathrm{s}$ therefore limits the window to $40\,\mathrm{ms}$.
+Holding the cosine fixed and varying $b$ forces $t-h=m$, hence $h=W/2$. This condition must hold for every slope even though a constant alone would leave $h$ undetermined.
 
-**Step 3 — TRICK.** The same pairing helps with the ripple. Set $\psi=2\pi f m+\phi$. The identity
-
-$$
-\cos(\psi+2\pi fu)+\cos(\psi-2\pi fu)=2\cos(\psi)\cos(2\pi fu)
-$$
-
-separates the phase at the center from the cancellation across the window. Thus
+**Step 2 — CHOICE.** The same symmetry isolates the part of the cosine that survives. Set $\psi=2\pi f m+\phi$. In $\cos(\psi+2\pi fu)$ the term $-\sin\psi\sin(2\pi fu)$ integrates to zero. Thus
 
 $$
 \begin{aligned}
 B_W(t)-F(m)
-&=\frac{2A\cos(\psi)}{W}\int_0^{W/2}\cos(2\pi fu)\,du\\
-&=A\cos(\psi)\frac{\sin(\pi fW)}{\pi fW}.
+&=\frac{4\cos\psi}{W}\int_0^{W/2}\cos(2\pi fu)\,du\\
+&=2\cos\psi\,\frac{\sin(\pi fW)}{\pi fW}.
 \end{aligned}
 $$
 
-**Step 4 — DOMAIN.** Here $fW>0$ counts cycles. Cancellation for every $\phi$ requires $\sin(\pi fW)=0$, since a phase with $\cos(\psi)=1$ is always possible. At $50\,\mathrm{Hz}$ this gives $W=n/50$ seconds for positive integers $n$. The age limit leaves exactly one or two cycles.
+**Step 3 — DOMAIN.** Since $\phi$ is arbitrary, $\cos\psi$ can equal one. At $f=50$ the necessary and sufficient condition for cancellation is $50W$ a positive integer. The upper bound on $h$ gives $W\le0.04$. The pairs are therefore $(0.02,0.01)$ and $(0.04,0.02)$.
 
-| Width | Age of the force estimate | Largest ramp error if stamped at $t$ |
-|---|---|---|
-| $20\,\mathrm{ms}$ | $10\,\mathrm{ms}$ | $4(0.010)\,\mathrm{N}=40\,\mathrm{mN}$ |
-| $40\,\mathrm{ms}$ | $20\,\mathrm{ms}$ | $4(0.020)\,\mathrm{N}=80\,\mathrm{mN}$ |
+**Step 4 — ALGEBRA.** At $f=50$ the difference from the value at the right endpoint is $F(t-h)-F(t)=-bh$. Its greatest magnitude is $4h$, attained with $|b|=4$. This gives $0.04$ and $0.08$, respectively.
 
-**Step 5 — ALGEBRA.** Correcting the clock fixes the ramp error. At $49\,\mathrm{Hz}$ a cycle no longer fits the chosen window. Take $\phi=-2\pi f m$ for the width being tested. The two possible residual magnitudes are
+For $f=49$ choose $\phi=-2\pi f m$ for the width being tested. The errors relative to $F(m)$ have magnitudes
 
 $$
-\begin{aligned}
-2\frac{|\sin(0.98\pi)|}{0.98\pi}\,\mathrm{N}&\approx40.79\,\mathrm{mN},\\
-2\frac{|\sin(1.96\pi)|}{1.96\pi}\,\mathrm{N}&\approx40.71\,\mathrm{mN}.
-\end{aligned}
+\frac{2|\sin(0.98\pi)|}{0.98\pi}\approx0.04079,\qquad
+\frac{2|\sin(1.96\pi)|}{1.96\pi}\approx0.04071.
 $$
 
-Each is an allowed failure. Doubling the width nearly doubles both the uncancelled fraction of a cycle and the time over which it is averaged. Little improves near this cancellation frequency.
+Both exceed $0.002$. Doubling $W$ nearly doubles the small numerator as well as the denominator.
 
-**Step 6 — CHECK.** For a very slow ripple, $fW$ tends to zero and the multiplier tends to one. Every sample then sees almost the same offset, as expected. At exactly $50\,\mathrm{Hz}$ a full cycle has zero signed area from any starting phase. A test at that one frequency would miss the failure. [E1-004](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) changes how much weight each sample receives while keeping the same maximum delay.
+**Step 5 — CHECK.** This near equality follows exactly from $\sin(2v)=2\sin v\cos v$. Doubling the width multiplies the maximum cosine error over $\phi$ by $|\cos(\pi fW)|$, close to one here. [E1-004](ENGINEERING.md#e1-004--two-averages-with-the-same-midpoint) changes the weights while retaining the same midpoint and endpoints.
 
 ### E1-004
 
-**Step 1 — SETUP.** The long average weights every instant equally. In the two-stage version an instant near the center is included in almost every inner average, while an instant near an edge appears in very few. The two contributions to the error are imperfect cancellation of the ripple and distortion of the force itself.
-
-**Step 2 — CHOICE.** A sample in the second version has passed through two delays. Calling them $u$ and $v$ gives a sample age of $u+v$. Thus
+**Step 1 — SETUP.** Write $m=t-W$. A single average of width $2W$ treats every point equally. For the repeated average,
 
 $$
-(B_W(B_W y))(t)=\frac{1}{W^2}\int_0^W\int_0^W y(t-u-v)\,dv\,du.
+(B_W(B_W y))(t)=\frac1{W^2}\int_0^W\int_0^W y(t-u-v)\,dv\,du .
 $$
 
-For age $r=u+v$, the allowed $u$ range is $\max(0,r-W)\le u\le\min(r,W)$. Integrating over that range gives the weight per second
+A narrow strip of the square with $u+v$ near $W$ has greater area than one of the same width near zero.
+
+**Step 2 — CHOICE.** For fixed $u$ substitute $r=u+v$. At fixed $r$, the possible $u$ satisfy $\max(0,r-W)\le u\le\min(r,W)$. The integrand is continuous on the original square, so we can integrate in this new order. The resulting integral is $\int_0^{2W}y(t-r)w(r)\,dr$ with
 
 $$
 w(r)=\begin{cases}
@@ -329,138 +260,106 @@ r/W^2 & 0\le r\le W,\\
 \end{cases}
 $$
 
-The weight is triangular, with area one and center $W$. Both versions reproduce a straight ramp exactly at $m=t-W$. All these integrals have continuous integrands on compact intervals or rectangles, so changing the order of integration is valid.
+This triangle has area one and is symmetric about $W$. Both averages reproduce affine functions at $m$.
 
-**Step 3 — TRICK.** For the ripple alone, write $c(s)=\cos(2\pi f s+\phi)$ and $h(f)=\sin(\pi fW)/(\pi fW)$. Direct integration and the sine difference identity give
+**Step 3 — TRICK.** For $c(s)=\cos(2\pi f s+\phi)$, direct integration gives
 
 $$
 \begin{aligned}
 (B_W c)(s)
 &=\frac{\sin(2\pi f s+\phi)-\sin(2\pi f(s-W)+\phi)}{2\pi fW}\\
-&=h(f)c(s-W/2),\\
-(B_W(B_W c))(t)&=h(f)^2 c(m).
+&=Hc(s-W/2),\qquad H=\frac{\sin(\pi fW)}{\pi fW}.
 \end{aligned}
 $$
 
-The first stage leaves a sinusoid of the same frequency. The second attenuates that remaining sinusoid by the same factor. A single long average instead multiplies $c(m)$ by $\sin(2\pi fW)/(2\pi fW)$.
-
-**Step 4 — DOMAIN.** Throughout the specified band $0.98\le fW\le1.02$. Since $|\sin(x)|\le |x|$,
+For the second average the multiplier $H$ is constant and the shift is repeated. Thus
 
 $$
-|h(f)|=\frac{|\sin(\pi(fW-1))|}{\pi fW}
-\le\frac{0.02}{0.98}.
+(B_W(B_W c))(t)=H^2c(m),\qquad
+(B_{2W}c)(t)=\frac{\sin(2\pi fW)}{2\pi fW}c(m).
 $$
 
-The two-stage ripple error is at most $2(0.02/0.98)^2\,\mathrm{N}<0.834\,\mathrm{mN}$ for every phase. For the long average, a constant force, $f=49\,\mathrm{Hz}$ and $\phi=-2\pi f m$ give $2|\sin(1.96\pi)|/(1.96\pi)$ newtons, over $40\,\mathrm{mN}$. This already rules out the long average.
+**Step 4 — DOMAIN.** For $0.98\le fW\le1.02$, use $|\sin v|\le |v|$ after subtracting $\pi$ inside the sine. Then $|H|\le0.02/0.98$. The cosine contributes at most $2(0.02/0.98)^2<0.000834$ to the repeated average. For the wider average choose $F=0$, $f=49$ and $\phi=-2\pi f m$. Its error is $2|\sin(1.96\pi)|/(1.96\pi)>0.04$, so that guarantee fails.
 
-**Step 5 — APPROXIMATION.** Curvature can bias even a perfectly centered reading. At offset $x$ from $m$, Taylor's theorem bounds the departure from the tangent by
-
-$$
-\left|F(m+x)-F(m)-x\left.\frac{d}{ds}\left(F(s)\right)\right|_{s=m}\right|
-\le\frac{K}{2}x^2,\qquad |x|\le W.
-$$
-
-The triangular weight is symmetric, so the linear term integrates to zero. Its mean square time offset is
+**Step 5 — APPROXIMATION.** Taylor's theorem bounds the error from replacing $F(m+x)$ by its tangent at $m$ by $15x^2$. The linear term vanishes by symmetry. The weighted second moment is
 
 $$
 \begin{aligned}
 \int_0^{2W}(r-W)^2w(r)\,dr
-&=\frac{2}{W^2}\int_0^W x^2(W-x)\,dx\\
-&=\frac{2}{W^2}\left(\frac{W^4}{3}-\frac{W^4}{4}\right)
-=\frac{W^2}{6}.
+&=\frac2{W^2}\int_0^W x^2(W-x)\,dx\\
+&=\frac2{W^2}\left(\frac{W^4}{3}-\frac{W^4}{4}\right)=\frac{W^2}{6}.
 \end{aligned}
 $$
 
-**Step 6 — ALGEBRA.** The force bias is therefore at most $KW^2/12=30(0.020)^2/12\,\mathrm{N}=1\,\mathrm{mN}$. Even if the bias and ripple reinforce each other, the total is below $1.834\,\mathrm{mN}$. The two-stage version meets the target when stamped at $t-W$.
+The contribution from curvature is at most $15W^2/6=0.001$. The total error is less than $0.001834$, so the repeated average meets the bound.
 
-**Step 7 — CHECK.** For $F(s)=K(s-m)^2/2$, the true center value is zero and the triangular average is exactly $KW^2/12$. A uniform average gives $K\int_{-W}^W x^2\,dx/(4W)=KW^2/6$, twice as much. This numerical advantage depends on smooth force variation. A sudden impact falls outside the curvature assumption. The calculation also assumes continuous averages. A sampled implementation needs its own weights and timing check.
-
-**Discussion.** In [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching), replace elapsed time by distance along an aperture. Which location plays the role of the time stamp? What spatial phase change would cancel a uniform signal?
+**Step 6 — CHECK.** For $F(s)=15(s-m)^2$ and $f=50$ the cosine cancels and the repeated average attains the curvature bound exactly. A direct uniform average gives $15W^2/3=0.002$, twice as much. In [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching) the same sine ratio arises from integrating a complex exponential.
 
 ### E1-005
 
-**Step 1 — SETUP.** The relative gauge reads zero if both carriages move together. In that motion the tie has no extension and exerts no force. Even a very stiff tie could let the tool move with the rest of the fixture.
+**Step 1 — SETUP.** At the given point $x_2=0.75-0.50=0.25$. A small difference could mean that both coordinates are small, or that they are close to some common nonzero value. To distinguish these cases we need their sum as well.
 
-**Step 2 — CHOICE.** Imagine drawing a boundary around both carriages. The tie forces are internal and cancel in the total balance. For relative motion they act in opposite directions and reinforce each other in the difference. Adding and subtracting gives
-
-$$
-\begin{aligned}
-k(x_1+x_2)&=F,\\
-k(x_1-x_2)+2c(x_1-x_2)&=F.
-\end{aligned}
-$$
-
-Thus the mean travel $m$ and gauge reading $g$ satisfy
+**Step 2 — CHOICE.** Adding cancels the two terms involving $c$. Subtracting makes them reinforce one another. With $S=x_1+x_2$ and $D=x_1-x_2$,
 
 $$
-m=\frac{x_1+x_2}{2}=\frac{F}{2k},\qquad
-g=x_1-x_2=\frac{F}{k+2c}.
+kS=100,\qquad (k+2c)D=100.
 $$
 
-**Step 3 — ALGEBRA.** Initially $x_2=(0.75-0.50)\,\mathrm{mm}=0.25\,\mathrm{mm}$. The two balances now give
+The given values imply $S=1$ and $D=1/2$, so $k=100$ and $k+2c=200$. Thus the original $c$ is $50$.
+
+**Step 3 — DOMAIN.** The coefficients $k$ and $k+2c$ are positive throughout the stated domain. Both equations have unique solutions. Inverting the sum and difference gives
 
 $$
-\begin{aligned}
-k&=\frac{100\,\mathrm{N}}{(0.75+0.25)\,\mathrm{mm}}=100\,\mathrm{N/mm},\\
-k+2c&=\frac{100\,\mathrm{N}}{0.50\,\mathrm{mm}}=200\,\mathrm{N/mm},\\
-c&=\frac{200-100}{2}\,\mathrm{N/mm}=50\,\mathrm{N/mm}.
-\end{aligned}
+x_1=\frac{50}{k}+\frac{50}{k+2c},\qquad
+x_2=\frac{50}{k}-\frac{50}{k+2c}.
 $$
 
-**Step 4 — CALCULUS.** Under the same load, varying the tie changes only the difference. Reconstructing each travel at fixed $F,k$ gives
+The common term remains fixed as $c$ varies.
+
+**Step 4 — CALCULUS.** For fixed $k$ the derivatives are
 
 $$
-\begin{aligned}
-x_1(c)&=\frac{F}{2k}+\frac{F}{2(k+2c)},&
-x_2(c)&=\frac{F}{2k}-\frac{F}{2(k+2c)},\\
-\frac{d}{dc}\left(x_1(c)\right)&=-\frac{2F}{2(k+2c)^2},&
-\frac{d}{dc}\left(x_2(c)\right)&=\frac{F}{(k+2c)^2}.
-\end{aligned}
+\frac{d}{dc}\left(x_1(c)\right)=-\frac{100}{(k+2c)^2},\qquad
+\frac{d}{dc}\left(x_2(c)\right)=\frac{100}{(k+2c)^2}.
 $$
 
-The loaded carriage moves less by exactly the amount the other moves more. At the original setting the first slope is $-100/200^2=-0.0025\,\mathrm{mm^2/N}$. Its magnitude decreases as the tie stiffens. Extending this initial slope to a large change would overstate the benefit.
+At $c=0$ take right derivatives. At the original point the slopes are $-0.0025$ and $0.0025$. Their sum is zero, as required by the constant sum of the coordinates.
 
-**Step 5 — ALGEBRA.** Halving the reading requires doubling $k+2c$. Hence $100+2c=400$ in $\mathrm{N/mm}$, giving $c=150\,\mathrm{N/mm}$. Now
+**Step 5 — ALGEBRA.** To halve $D$ from $1/2$ to $1/4$, double its denominator from $200$ to $400$. With $k=100$ this means $c=150$. The coordinates become $x_1=0.625$ and $x_2=0.375$.
 
-$$
-x_1=(0.50+0.125)\,\mathrm{mm}=0.625\,\mathrm{mm},\qquad
-x_2=(0.50-0.125)\,\mathrm{mm}=0.375\,\mathrm{mm}.
-$$
+For every finite $c\ge0$ we have $x_1=0.5+50/(100+2c)>0.5$. The second term tends to zero as $c\to\infty$. Hence $0.5$ is the unattained infimum and $0.415$ is impossible.
 
-**Step 6 — DOMAIN.** For all finite $c\ge0$ both denominators are positive and $x_1(c)>F/(2k)$. Even as $c$ tends to infinity the tool still moves $0.50\,\mathrm{mm}$ in the limit. The $0.415\,\mathrm{mm}$ requirement is impossible with this adjustment alone. A gauge referenced to the bench would reveal the remaining motion.
-
-**Step 7 — CHECK.** With the new tie, the second bench spring carries $100(0.375)=37.5$ newtons, exactly the tie force $150(0.25)$. The first bench spring carries $62.5$ newtons. Their sum closes the original load balance. At the opposite extreme $c=0$, only the loaded carriage moves, by $F/k$. [E1-006](ENGINEERING.md#e1-006--where-should-the-extra-springs-go) allows the bench springs to change as well.
+**Step 6 — CHECK.** Direct substitution gives $100(0.625)+150(0.25)=100$ and $100(0.375)-150(0.25)=0$. At the other extreme, $c=0$ gives $(1,0)$. In [E1-006](ENGINEERING.md#e1-006--the-larger-of-two-coordinates) both denominators change, so improving one can worsen the other.
 
 ### E1-006
 
-**Step 1 — SETUP.** Under equal loading the carriages move together, so putting modules into the tie buys nothing in that test. Under a load on one side the tie transfers part of the force to the other support. A design based on the equal-load test alone could miss the travel limit.
+**Step 1 — SETUP.** Interchanging $\lambda$ with $1-\lambda$ interchanges the coordinates. At $\lambda=1/2$ the coordinates agree. Away from that midpoint one coordinate increases at the expense of the other. To track the larger one, use
 
-**Step 2 — CHOICE.** Both carriages must pass. The larger travel is the mean plus half the absolute difference. Adding the rows of the balance measures the first contribution, and subtracting measures the second. Thus
+$$
+\max(x_1,x_2)=\frac{x_1+x_2+|x_1-x_2|}{2}.
+$$
+
+**Step 2 — CHOICE.** Addition and subtraction isolate exactly the expressions in this identity,
 
 $$
 \begin{aligned}
-k(x_1+x_2)&=F(\lambda+1-\lambda)=F,\\
-(k+2c)(x_1-x_2)&=F(\lambda-(1-\lambda))=F(2\lambda-1),\\
-\max(x_1,x_2)&=\frac{F}{2k}+\frac{F|2\lambda-1|}{2(k+2c)}.
+k(x_1+x_2)&=100,\\
+(k+2c)(x_1-x_2)&=100(2\lambda-1),\\
+\max(x_1,x_2)&=\frac{50}{k}+\frac{50|2\lambda-1|}{k+2c}.
 \end{aligned}
 $$
 
-**Step 3 — DOMAIN.** For $0\le n\le10$, the stiffnesses in $\mathrm{N/mm}$ are
+For fixed $n$, the maximum occurs at either endpoint $\lambda=0,1$ since $|2\lambda-1|\le1$.
+
+**Step 3 — DOMAIN.** Extend the formulas to real $0\le n\le10$. Both $k(n)=100+10n$ and $D(n)=k(n)+2c(n)=600-30n$ are positive, so the coordinates are unique. The function to minimize is
 
 $$
-\begin{aligned}
-k(n)&=100+10n,\qquad c(n)=50+10(20-2n)=250-20n,\\
-D(n)&=k(n)+2c(n)=600-30n.
-\end{aligned}
+X(n)=50\left(\frac1{k(n)}+\frac1{D(n)}\right).
 $$
 
-Both $D(n)$ and $k(n)$ are positive. The determinant is $(k+c)^2-c^2=k(k+2c)>0$, so the travels are unique. Also $D(n)\ge k(n)$ and $|2\lambda-1|\le1$, so even the smaller travel is nonnegative. The largest possible travel occurs with all the load on either side. In millimeters it is
+Increasing $n$ decreases the first term but increases the second.
 
-$$
-X(n)=50\left(\frac{1}{k(n)}+\frac{1}{D(n)}\right).
-$$
-
-**Step 4 — CALCULUS.** Moving two modules from the tie to the supports increases $k$ by $10$ but decreases $D$ by $30$. Treating $n$ as continuous on the allowed interval compares the two effects at the current stiffnesses. This gives
+**Step 4 — CALCULUS.** Compute the rates of change with respect to the continuous variable,
 
 $$
 \begin{aligned}
@@ -471,29 +370,18 @@ $$
 \end{aligned}
 $$
 
-The minimum occurs where the reduction in mean travel just offsets the increase in relative travel. The positive stiffnesses give the balance condition $D(n)=\sqrt{3}\,k(n)$.
+The derivative vanishes when $D(n)=\sqrt3\,k(n)$. Solving gives $n_*=(600-100\sqrt3)/(30+10\sqrt3)\approx9.01924$.
 
-**Step 5 — ALGEBRA.** Solving $600-30n=\sqrt{3}(100+10n)$ gives
-
-$$
-n_*=\frac{600-100\sqrt{3}}{30+10\sqrt{3}}\approx9.019.
-$$
-
-The slope increases through zero here. The best integer must be either $9$ or $10$. Substituting the actual module counts also shows how little margin is available.
-
-| Modules per support | Modules on tie | Worst travel in $\mathrm{mm}$ |
-|---|---|---|
-| $0$ | $20$ | $50(1/100+1/600)=0.583333\ldots$ |
-| $9$ | $2$ | $50(1/190+1/330)=0.414673\ldots$ |
-| $10$ | $0$ | $50(1/200+1/300)=0.416666\ldots$ |
-
-**Step 6 — DECISION.** Install nine modules on each support and two on the tie. The ideal model meets the target by about $0.000327\,\mathrm{mm}$. A display rounded to two decimal places cannot establish that margin. This model supplies no allowance for stiffness tolerances. If the split is always equal, the relative term vanishes and $50/k(n)$ is smallest at $n=10$, giving $0.250\,\mathrm{mm}$.
-
-**Step 7 — CHECK.** With the chosen allocation and full load on side 1, $k=190$ and $c=70$. Eliminating $x_2$ directly from the second row gives $260x_2=70x_1$. The first row then yields
+**Step 5 — ALGEBRA.** The derivative is strictly increasing, so $X$ decreases to $n_*$ and increases afterward. The only integer candidates for the minimum are $9$ and $10$. To test the bound at all smaller integers it suffices to check $8$ as well,
 
 $$
-x_1=\frac{100(260)}{260^2-70^2}\,\mathrm{mm}
-=\frac{26000}{62700}\,\mathrm{mm}.
+\begin{aligned}
+X(8)&=50(1/180+1/360)\approx0.416667,\\
+X(9)&=50(1/190+1/330)\approx0.414673,\\
+X(10)&=50(1/200+1/300)\approx0.416667.
+\end{aligned}
 $$
 
-This reproduces the maximum without separating the motions. In [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response), try loading both coordinates equally before changing just one. Which load excites the motion that loses its restoring force?
+Only $9$ meets the bound. At fixed $\lambda=1/2$ the difference vanishes, so the objective is $50/k(n)$ and its minimum is $0.25$ at $n=10$.
+
+**Step 6 — CHECK.** With $n=9$ and $\lambda=1$, the second row gives $260x_2=70x_1$. Substitution into the first gives $x_1=26000/(260^2-70^2)=26000/62700$, recovering $X(9)$. In [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response), which combination of coordinates can become unbounded as a denominator tends to zero?

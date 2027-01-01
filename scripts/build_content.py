@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INTRO_SOURCES = (("NOTATION_STANDARD.md", "notation", "Notational conventions"),
                  ("METHODS_REFERENCE.md", "methods", "Calculus methods reference"))
 MAIN_SETS = (("ELECTRICAL_ENGINEERING.md", "receiver", "E2", "Zeros, bounds and oscillatory integrals"),
-             ("ENGINEERING.md", "engineering", "E1", "Engineering decisions on a test stand"),
+             ("ENGINEERING.md", "engineering", "E1", "Averages and coupled equations"),
              ("DIFFERENTIATION_MIXED.md", "nonlinear-scalars", "D4", "Nonlinear scalar and parameter problems"),
              ("DIFFERENTIATION_FIELDS.md", "fields-and-geometry", "D3", "Fields and geometric constraints"),
              ("INTEGRATION_MIXED.md", "parameter-integrals", "I4", "Parameter integrals and geometric accumulation"),
@@ -384,6 +384,8 @@ CLOSING_STEPS = {
     'E2-001': 4, 'E2-002': 4, 'E2-003': 4, 'E2-004': 4,
     'E2-005': 5, 'E2-006': 4, 'E2-007': 5, 'E2-008': 4,
     'E2-009': 4, 'E2-010': 4, 'E2-011': 4, 'E2-012': 5,
+    'E1-001': 4, 'E1-002': 4, 'E1-003': 4, 'E1-004': 4,
+    'E1-005': 4, 'E1-006': 4,
     'D4-004': 5, 'D4-006': 5, 'D4-007': 5, 'D4-014': 6,
     'D3-001': 5, 'D3-002': 4, 'D3-003': 5, 'D3-004': 4,
     'D3-007': 5, 'D3-011': 5, 'D3-014': 6, 'D3-017': 8,
@@ -493,7 +495,7 @@ def build():
         page += '## Complete solution\n\n<details class="solution"><summary>Open the complete worked solution</summary>\n\n' + style_algebra(solution) + '\n\n</details>\n\n'
         collection = '/reference-exercises' if chapter in REFERENCE_CODES else '/practice'
         if identifier in EXPERIMENTS:
-            page += f'[Check a prediction on the interactive test stand](/test-stand#{EXPERIMENTS[identifier]})\n\n'
+            page += f'[Optional application on the interactive test stand](/test-stand#{EXPERIMENTS[identifier]})\n\n'
         page += f'[Quick reference](/generated/quick-reference) · [Methods](/generated/methods) · [Choose another problem]({collection})\n'
         (ROOT / "site/problems" / f"{identifier.lower()}.md").write_text(site_links(page))
     (ROOT / 'site/generated/problem-index.json').write_text(json.dumps(index, indent=2) + '\n')

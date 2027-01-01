@@ -8,7 +8,7 @@ See [the beta plan](BETA_PLAN.md) for the review criteria.
 Starting from `1d88788`, Codex recast the engineering problems as
 calculus questions. The earlier reviews below refer to the earlier text.
 The new statements, hints and derivations are author work. The following
-checks provide numerical evidence, not an independent mathematical review.
+checks provide numerical evidence for the derivations.
 External reviews and reader trials remain open.
 
 | ID | Derivation | Numerical check |
@@ -25,11 +25,39 @@ External reviews and reader trials remain open.
 | E2-010 | Optimize the sizes, then match first moments. | All 63 sizes and moments through degree two. |
 | E2-011 | Use monotonicity of Gaussian tails. | Direct quadrature in rescaled coordinates and powers at 68 and 69. |
 | E2-012 | Separate the product and compare secant slopes. | One-dimensional quadrature over the sum and a second check of the exponential integral. |
+| E1-001 | Locate maxima of a periodic convolution and integrate the derivative for its mean. | Time stepping checks the first and limiting maxima, mean and critical period. |
+| E1-002 | Compare the endpoint of a decreasing function with its average. | Time stepping covers each integer width at three decay rates and both normalizations. |
+| E1-003 | Pair points around the midpoint and integrate the cosine. | Quadrature checks the two widths at the given value and a nearby value. |
+| E1-004 | Integrate over a square and bound the weighted Taylor remainder. | Nested quadrature compares the two averages on a quadratic plus a cosine. |
+| E1-005 | Separate sum and difference, then differentiate. | Elimination and finite differences check the coordinates and slopes. |
+| E1-006 | Bound the larger coordinate before continuous and integer minimization. | Direct elimination at all eleven integers and 101 fractions per integer. |
 
 [Opening-set tests](../tests/test_receiver.py) include the earlier
 dimensional models for comparison. The 28-page excerpt passed the printed
 statement, step and hint checks. Visual inspection of its rendered pages
 covered the contents, six diagrams, solutions and hints.
+The [second-set tests](../tests/test_engineering.py) use the equivalent
+differential equation or the original equations in the optional example.
+For E1-001 and E1-002 the rate in the integral equals the conductance
+divided by four and the integrand's input is the power divided by four.
+
+For the complete revision, all 81 internal links in the 41-page review
+and 441 in the 274-page book resolved. The introduction or cover linked
+to each revised problem. The hints and return destinations matched.
+The six additional pairs of solution pages, their hints and selected
+worksheets were inspected as rendered images. PDFium comparisons at 72 dpi
+matched all 274 extracted pages to the book and all 110 worksheets to
+their pages in the combined file.
+
+All 58 Python tests, three JavaScript tests and 1,445 existing numerical
+comparisons passed. The site check covered 135 HTML pages and 16,489
+rendered expressions. In Chromium at widths of 320 and 1240 pixels, all
+18 revised practice pages opened with the three hints and worked solution
+closed. Keyboard input opened all four panels. Both downloads on every
+page and six print links on the downloads page yielded 84 files matching
+the generated originals across the two widths. Wide formulas can scroll
+within the page on narrow screens. Physical phone and paper trials are
+still pending.
 
 ## Engineering print downloads · January 1, 2027
 

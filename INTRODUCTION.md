@@ -25,11 +25,14 @@ changes between two problems.
 - In [E2-011](ELECTRICAL_ENGINEERING.md#e2-011--one-bound-and-a-changing-exponent) and [E2-012](ELECTRICAL_ENGINEERING.md#e2-012--a-moving-lower-limit-in-a-repeated-integral), follow a small change through a large
   power. What happens when the base changes with the exponent?
 
-## Other experiments
+## Related problems
 
-- Check heat accumulation in [E1-001](ENGINEERING.md#e1-001--the-first-pulse-passes) and [E1-002](ENGINEERING.md#e1-002--keeping-the-production-rate). Compare the changing interval in [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints).
-- Compare the force readings in [E1-003](ENGINEERING.md#e1-003--what-time-belongs-on-the-force-reading) and [E1-004](ENGINEERING.md#e1-004--two-readings-with-the-same-delay) with spatial averaging in [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching).
-- Vary the load on two carriages in [E1-005](ENGINEERING.md#e1-005--a-smaller-gap-and-a-moving-tool) and [E1-006](ENGINEERING.md#e1-006--where-should-the-extra-springs-go). Try the coupled system in [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response).
+- Compare successive maxima in [E1-001](ENGINEERING.md#e1-001--a-first-maximum-and-a-limiting-maximum) and [E1-002](ENGINEERING.md#e1-002--equal-areas-over-unequal-intervals). What does moving an
+  endpoint contribute in [D4-006](DIFFERENTIATION_MIXED.md#d4-006--an-integral-with-two-moving-endpoints)?
+- In [E1-003](ENGINEERING.md#e1-003--where-an-average-belongs) and [E1-004](ENGINEERING.md#e1-004--two-averages-with-the-same-midpoint), which terms cancel by symmetry? Look for the
+  same sine ratio in [I3-004](INTEGRATION_DOMAINS.md#i3-004--a-finite-aperture-integral-at-phase-matching).
+- In [E1-005](ENGINEERING.md#e1-005--a-difference-that-tends-to-zero) and [E1-006](ENGINEERING.md#e1-006--the-larger-of-two-coordinates), what can a difference tell you about two
+  coordinates? Compare the denominators in [D3-007](DIFFERENTIATION_FIELDS.md#d3-007--a-coupled-field-response).
 
 ## Working through a problem
 

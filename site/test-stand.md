@@ -1,8 +1,9 @@
 # Explore the test stand
 
-Predict what will change before moving a control. These experiments use the
-same idealized models as the six problems. Each readout comes from the model
-and can be compared with a hand calculation.
+These optional experiments give physical interpretations of E1-001
+through E1-006. The calculus problems are self-contained. Each display
+uses a mathematical model, so you can compare a prediction with the curve
+before changing a control.
 
 <script setup>
 import { computed, ref } from 'vue'
@@ -24,8 +25,10 @@ const travel = computed(() => fixture(modules.value, load.value))
 
 ## Heating
 
-The controller supplies 60 J every ten seconds. If you spread those joules
-over more seconds, what happens to the peak? What happens to the mean?
+The controller supplies 60 J every ten seconds. In E1-002, divide the
+conductance by 4 to obtain the exponent coefficient and take the width
+in seconds. The resulting integral measures the temperature rise in kelvin.
+If you spread those joules over more seconds, what happens to the peak? What happens to the mean?
 
 <div class="instrument">
   <label>Pulse width · {{ width }} s
@@ -74,14 +77,17 @@ frequency drifts away from 50 Hz?
   <output>After two stages, approximately <strong>{{ (2 - error.twice).toFixed(3) }} mN</strong> remains for curvature.</output>
 </div>
 
-These are peak ripple errors over all phases. Compare the
+The display shows the maximum error over all phases in millinewtons.
+Multiply the absolute error in E1-003 or E1-004 by 1000 for this scale. Compare the
 remaining allowance with the curvature bound in E1-004.
 
 [Time stamps · E1-003](/problems/e1-003) · [Two averages · E1-004](/problems/e1-004)
 
 ## Motion
 
-Divide the 100 N load equally between the two carriages. With twenty
+In E1-006 the two coordinates are displacements in millimeters.
+The fraction on carriage 1 is the parameter $\lambda$. Start with the
+100 N load divided equally between the two carriages. With twenty
 modules available, adding one per support takes two away from the tie.
 Can both carriages move while the relative gauge stays at zero?
 

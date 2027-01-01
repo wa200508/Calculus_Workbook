@@ -24,31 +24,22 @@ On a narrow screen, scroll sideways within a long equation or table to see the r
   coefficients or the points in an average.
 - [E2-011](/problems/e2-011) and [E2-012](/problems/e2-012) · Trace the
   effect of a large exponent on a small tail integral.
+- [E1-001](/problems/e1-001) and [E1-002](/problems/e1-002) · Compare the
+  maximum and mean of a function defined by an integral.
+- [E1-003](/problems/e1-003) and [E1-004](/problems/e1-004) · Change the
+  weights in a moving average while keeping its midpoint fixed.
+- [E1-005](/problems/e1-005) and [E1-006](/problems/e1-006) · Vary the
+  coefficients of a system and minimize the larger coordinate.
 
-## Further work in electrical engineering
+The optional [interactive test stand](/test-stand) illustrates these last
+three pairs with examples of heating, force measurements and motion.
 
-- At the input, compare the slope at [waveguide cutoff](/problems/d3-001)
-  with what a phase display shows [at a wrap](/problems/d3-003) or
-  [at a zero](/problems/d4-013).
-- For the field solver, follow the [gradient near a source](/problems/d3-002)
-  and the [integral over a panel containing that source](/problems/i3-014).
-- For coherent averaging, change the shape of the receiving region from
-  [a line](/problems/i3-004) to [a disk](/problems/i4-011).
+## Connections across chapters
 
-## Other applications
-
-Try the [interactive test stand](/test-stand) for the next three pairs.
-
-- **Heat left in the fixture.** [Slow the cycle](/problems/e1-001) or
-  [spread out the energy](/problems/e1-002). Which setting still works when
-  cooling is weaker than expected?
-- **Force on the display.** [Choose the time stamp](/problems/e1-003),
-  then [compare two loggers](/problems/e1-004) that use the same data.
-  Why does one suppress more ripple? Try the same idea on
-  [an aperture](/problems/i3-004).
-- **Tool travel.** [Read a relative gauge](/problems/e1-005) and
-  [allocate twenty springs](/problems/e1-006). What kind of motion
-  can the gauge miss? Try [a different coupled system](/problems/d3-007).
+- **Sensitivity near special points.** Compare [a square root near zero](/problems/d3-001),
+  [a phase discontinuity](/problems/d3-003) and [a zero of a complex function](/problems/d4-013).
+- **Integrals over different regions.** Compare [an interval](/problems/i3-004)
+  with [a disk](/problems/i4-011). Which terms vanish by symmetry?
 - **Near a source.** Start with [a singular vertex](/problems/i3-007), move
   the observation point [above the panel](/problems/i4-006), then
   [vary the weight](/problems/i3-018). Which features of the limit survive?
