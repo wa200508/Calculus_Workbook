@@ -3,6 +3,22 @@
 **PDF downloads** · [Receiver review, 29 pages](docs/review-copies/3f38917/electrical-review.pdf)
 · [Full draft, 275 pages](docs/review-copies/3f38917/electrical-workbook.pdf)
 
+[Open the published practice index](https://wa200508.github.io/Calculus_Workbook/practice.html) ·
+[24 reference exercises](https://wa200508.github.io/Calculus_Workbook/reference-exercises.html) ·
+[Print the published set](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
+
+The published site tracks `main` and covers the original 92 problems.
+The [local preview](#preview-locally) on this branch includes 86 mixed
+problems and 24 reference exercises, including the receiver and test stand.
+
+Choose **Worksheet PDF** on any practice page to print the question with
+space for your work. **Book PDF with solution** gives the corresponding
+pages from the same edition. The engineering downloads page includes all
+110 worksheets in one PDF and a ZIP of 113 numbered files. Sort those
+files by name to assemble the full draft in print order.
+
+## About the workbook
+
 Begin with [the receiver](ELECTRICAL_ENGINEERING.md). A network analyzer
 shows a perfect center match. Will every manufactured input pass across
 the band? Each pair asks how a familiar calculation changes when the
@@ -25,8 +41,9 @@ to change the heating schedule, ripple frequency or spring arrangement.
 The interactive controls run in the reading site. Each problem is also
 self-contained on paper.
 
-To build the draft PDF, run `pnpm content` followed by
-`latexmk -pdf -outdir=build calculus_workbook.tex` with TeX Live installed.
+With the [print tools](docs/DEVELOPMENT.md#printable-problems) installed,
+run `pnpm content` to build the book and the print set in
+`site/public/downloads/print/`.
 Run `python3 scripts/build_receiver_review.py` for the receiver excerpt.
 
 | Start with an observation | Change the constraint | Carry the idea further |
@@ -44,14 +61,12 @@ Run `python3 scripts/build_receiver_review.py` for the receiver excerpt.
 ## Original release · v0.4.0-beta.1
 
 These published links cover the original 92 problems. The engineering
-chapter is available on this branch.
+chapters are available on this branch.
 
 [Workbook PDF · 234 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_workbook.pdf) ·
 [Quick reference PDF · 4 pages](https://github.com/wa200508/Calculus_Workbook/releases/download/v0.4.0-beta.1/calculus_quick_reference.pdf) ·
 [Release notes](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1)
 
-[Read the complete book online](https://wa200508.github.io/Calculus_Workbook/generated/book.html)
-or [practice with the answers hidden](https://wa200508.github.io/Calculus_Workbook/practice.html).
 The [December review](docs/EDITORIAL_REVIEW_2026-12-29.md) covers the mathematics,
 prose, print layout and practice pages. Errors may remain. When reporting a
 correction, please include the problem ID, step number and edition.
@@ -60,9 +75,12 @@ correction, please include the problem ID, step number and edition.
 
 ## Preview locally
 
-Requirements: Node.js 22+, Python 3.10+, and pnpm 10.11.0.
+Local builds use Node.js 22+, Python 3.10+, pnpm 10.11.0 and
+[LaTeX with latexmk](docs/DEVELOPMENT.md#printable-problems).
+GitHub Actions installs the tools and publishes the site on pushes to main.
 
 ```sh
+python3 -m pip install -r requirements-print.txt
 pnpm install --frozen-lockfile
 pnpm dev
 ```

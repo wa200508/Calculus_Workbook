@@ -17,6 +17,17 @@ JavaScript tests passed along with the numerical suites and production
 site check of 135 pages. Independent analytical and reader reviews of
 this chapter are pending. These files are for feedback on the branch.
 
+### Printing from the engineering practice pages
+
+The print tools from `main` at `01a2b1b` now cover all 110 problems.
+Each practice page offers a one-page worksheet and an extract of the
+engineering book with its solution. The downloads page also provides a
+combined worksheet PDF, the complete draft and a ZIP of 113 numbered
+PDFs in book order. All 49 Python and three JavaScript tests, the
+numerical suites, the 135-page site check and the PDF layout checks
+passed. See [print verification](docs/BETA_REVIEW.md#engineering-print-downloads--january-1-2027)
+for the rendering comparisons and keyboard downloads.
+
 ## Earlier test stand draft · revision `5962098`
 
 The [test stand](ENGINEERING.md) opens the mixed sets with E1-001 through
@@ -45,6 +56,15 @@ and offline comparisons of the three models.
 ## Original edition · December 30, 2026
 
 The remainder of this record describes [v0.4.0-beta.1](https://github.com/wa200508/Calculus_Workbook/releases/tag/v0.4.0-beta.1).
+
+### Printing from the published practice pages
+
+The [practice index](https://wa200508.github.io/Calculus_Workbook/practice.html)
+and [reference exercises](https://wa200508.github.io/Calculus_Workbook/reference-exercises.html)
+on GitHub Pages track `main`. Its [print downloads](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
+include 92 worksheets and 95 numbered PDFs. The rendering comparison on
+`main` matched all 234 assembled pages to the original book. The tagged
+release assets are unchanged.
 
 ## Beta manuscript
 
@@ -77,7 +97,7 @@ since alpha.7 to their published IDs.
 
 ## Verification
 
-- All 23 automated tests and 1,445 maintained numerical comparisons passed.
+- All 27 automated tests and 1,445 maintained numerical comparisons passed.
   The comparisons supplement the mathematical arguments.
 - Both PDFs compiled. The print checks matched the 609 numbered solution
   steps and all 276 hints to the manuscript, verified the running headers

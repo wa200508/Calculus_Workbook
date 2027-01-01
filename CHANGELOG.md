@@ -1,5 +1,12 @@
 # Development log
 
+## Unreleased · January 1, 2027
+
+- Link the practice index at the top of the README and provide two PDF downloads for every problem. The worksheet leaves space to work by hand. The original pages include the worked solution.
+- Add a combined worksheet PDF and a ZIP with all workbook pages in print order. Generate and check the files in the GitHub Pages build.
+- Include all 18 engineering problems in the draft print set. The draft
+  downloads use the same page numbers as the full engineering workbook.
+
 ## Electrical engineering draft · January 1, 2027
 
 - Open the workbook with receiver problems on impedance matching, tolerance

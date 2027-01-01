@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+import json
 import os
 import re
 import sys
@@ -43,6 +44,7 @@ class Page(HTMLParser):
         self.links, self.ids, self.math_count, self.errors = [], set(), 0, []
         self._step_stack = []
         self.panels = []
+        self.downloads = set()
         self._panel = None
         self._in_summary = False
 
@@ -52,6 +54,8 @@ class Page(HTMLParser):
             self.ids.add(attrs['id'])
         if tag == 'a' and attrs.get('href'):
             self.links.append(attrs['href'])
+            if 'download' in attrs:
+                self.downloads.add(attrs['href'])
         if tag in ('script', 'img') and attrs.get('src'):
             self.links.append(attrs['src'])
         if tag == 'link' and attrs.get('rel') in ('stylesheet', 'modulepreload'):
@@ -90,6 +94,11 @@ class Page(HTMLParser):
             self.panels.append(self._panel)
             self._panel = None
 
+    def check_print_links(self, identifier, base, filename):
+        for asset in (identifier + '-worksheet.pdf', filename):
+            if f'{base}downloads/print/{asset}' not in self.downloads:
+                self.errors.append(f'Missing download for {identifier}: {asset}')
+
     def check_content(self, expected, practice=False):
         if self.math_count != expected:
             self.errors.append(f'Expected {expected} rendered formulas, found {self.math_count}')
@@ -115,12 +124,17 @@ def check(dist, base='/'):
     if not pages:
         raise ValueError('No built HTML pages found')
     errors = []
+    index = json.loads((ROOT / 'site/generated/print-index.json').read_text())
     for name, expected in expected_math().items():
         page = pages.get((dist / name).resolve())
         if page is None:
             errors.append(f'{name}: missing manuscript page')
         else:
-            page.check_content(expected, practice=name.startswith('problems/'))
+            practice = name.startswith('problems/')
+            page.check_content(expected, practice=practice)
+            if practice:
+                key = Path(name).stem.upper()
+                page.check_print_links(key, base, index[key]['file'])
     for path, page in pages.items():
         errors.extend(f'{path.relative_to(dist.resolve())}: {error}' for error in page.errors)
         for link in page.links:

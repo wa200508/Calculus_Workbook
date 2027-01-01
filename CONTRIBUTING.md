@@ -31,7 +31,8 @@ state the structure and hypotheses relevant to the actual problem.
 
 ## Development
 
-Use Node.js 22 or later, Python 3.10 or later, and pnpm 10.11.0. Run `pnpm install
+Use Node.js 22 or later, Python 3.10 or later, and pnpm 10.11.0.
+[Install the print tools](docs/DEVELOPMENT.md#printable-problems). Run `pnpm install
 --frozen-lockfile`, then `pnpm dev`. Before submitting, run `pnpm check` and
 `git diff --exit-code -- calculus_workbook.tex` to check generated-source freshness.
 Preview the changed equations and interactions. A successful build is not a

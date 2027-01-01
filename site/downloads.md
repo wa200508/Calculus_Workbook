@@ -9,6 +9,27 @@ import { withBase } from 'vitepress'
 - [Read the complete book online](/generated/book)
 - [Read the quick reference online](/generated/quick-reference)
 
+## Print by problem
+
+Open a [mixed problem](/practice) or a [reference exercise](/reference-exercises)
+to download a single worksheet or the original book pages with the solution.
+
+- <a :href="withBase('/downloads/print/worksheets.pdf')" download>All 110 worksheets in one PDF</a> · One question per page, with writing space and no answers.
+- <a :href="withBase('/downloads/print/workbook-in-order.zip')" download>Complete book in numbered PDF files (ZIP)</a> · Includes the 110 worked problems and all three sections below.
+
+### Assemble a printed copy
+
+Keep the **Book PDF with solution** files. Their four-digit prefixes give the
+order of the pages in the PDF, counting the cover as page one. The printed
+page numbers start later. To complete the book, add these three files once.
+
+<!--@include: ./generated/print-sections.inc-->
+
+Sort the files by name and print in that order. For double-sided printing,
+combine the files before printing to avoid blank backs between problems.
+Use the <a :href="withBase('/downloads/print/engineering-workbook.pdf')" download>complete engineering PDF</a>
+for continuous bookmarks and links between the problems and hints.
+
 ## Editable files
 
 The following files are generated from the manuscript used for this site.
@@ -48,7 +69,7 @@ You can print any reading page using your browser. The complete
 controls. The downloadable LaTeX source can be compiled with a TeX distribution.
 
 The following PDFs preserve the original 92-problem beta edition. The new
-engineering problems appear in the draft sources above. The four-page
+engineering problems appear in the draft downloads above. The four-page
 reference is unchanged.
 
 <!--@include: ./generated/release.inc-->

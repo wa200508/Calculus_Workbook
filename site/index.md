@@ -41,5 +41,6 @@ when [the noise level is unknown](/problems/e2-012).
   [choose where to add springs](/problems/e1-006).
 
 The [engineering draft](/generated/book) includes 110 worked problems.
-[Download draft sources or the original beta PDFs](/downloads).
+[Print worksheets and worked problems](/downloads#print-by-problem) or
+[download the sources and original beta PDFs](/downloads).
 [Read the accuracy and sharing notice](/about).

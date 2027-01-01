@@ -1,0 +1,27 @@
+% One US Letter sheet per statement. The book itself is never reflowed.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,enumitem,fancyhdr,hyperref}
+\usepackage[margin=0.85in,headheight=15pt,headsep=19pt,footskip=30pt]{geometry}
+\definecolor{Ink}{HTML}{244A73}
+\hypersetup{pdftitle={Calculus for electrical engineers — Worksheets (draft based on v@VERSION@)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily Calculus: A Worked Review}
+\fancyhead[R]{\small\sffamily\color{Ink}Practice worksheet}
+\fancyfoot[L]{\footnotesize\sffamily Calculus Workbook contributors \quad / \quad CC BY-SA 4.0}
+\fancyfoot[R]{\footnotesize\sffamily Engineering draft \quad / \quad Based on v@VERSION@}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\worksheet}[3]{%
+  {\sffamily\bfseries\color{Ink}#1\hfill\normalfont\small\sffamily #3\par}
+  {\sffamily\LARGE\bfseries #2\par}\medskip}
+\newcommand{\workspace}{%
+  \par\bigskip
+  {\sffamily\bfseries\color{Ink}Your work\par}
+  \nointerlineskip
+  \begingroup\color{black!19}\cleaders\vbox to 24pt{\vfil\hrule height 0.3pt width \linewidth}\vfill\endgroup
+  \clearpage}
+\begin{document}

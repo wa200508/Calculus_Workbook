@@ -1,6 +1,7 @@
 # Develop, review, and publish
 
-Use Node.js 22+, Python 3.10+, and pnpm 10.11.0. Run `pnpm install --frozen-lockfile`
+Use Node.js 22+, Python 3.10+, pnpm 10.11.0 and
+[the print tools](#printable-problems). Run `pnpm install --frozen-lockfile`
 then `pnpm dev` and open the printed local URL. Theme edits refresh immediately.
 After editing a root manuscript file, run `pnpm content` in another terminal;
 the server picks up the generated pages.
@@ -37,6 +38,35 @@ cover and page numbers.
 The website shell lives in `site/`; styling and navigation are in
 `site/.vitepress/`. Generated pages, dependency folders, and build products are
 ignored by Git. Avoid committing credentials or local runtime folders.
+
+## Printable problems
+
+GitHub Pages hosts the practice pages and static downloads. Readers need
+only a browser. For local development, install the TeX packages used in
+`.github/workflows/site.yml`. On Ubuntu with Python in a virtual environment,
+run these commands before `pnpm dev` or `pnpm check`.
+
+```sh
+sudo apt-get install latexmk lmodern texlive-latex-extra texlive-fonts-recommended poppler-utils
+python3 -m pip install -r requirements-print.txt
+```
+
+`pnpm content` generates the manuscript and runs `scripts/build_print.py`.
+The latter compiles the book and uses its bookmarks to find each statement.
+Every problem must begin on its own page. The opening, the intervening
+identities appendix and the closing hints and sources are separate files.
+Each filename starts with its physical position in the PDF, counting from
+the cover. A worksheet points to the printed page numbers instead. The
+worksheet compiler receives only the statements and places each on a
+single page. Changes to the question, the answer and the layout can all
+affect page ranges, so regenerate the set together.
+
+The generator checks the extracted page dimensions and PDF drawing commands
+against the book, verifies the worksheet IDs, and creates the ordered ZIP.
+The production site check requires the correct two download links on every
+problem page. Check the links in a browser as well, including a mobile width.
+The numbered set is for print assembly. Links to pages outside an individual
+extract require the complete book.
 
 ## GitHub connection
 

@@ -487,7 +487,7 @@ def build():
         chapter = identifier.split('-')[0]
         index.append({'id': identifier, 'title': title, 'chapter': chapter,
                       'chapterTitle': CHAPTER_TITLES[chapter], 'chapterLink': '/generated/' + CHAPTER_SLUGS[chapter], 'reference': chapter in REFERENCE_CODES, 'link': f'/problems/{identifier.lower()}'})
-        page = f'# {identifier} — {title}\n\n{prompt}\n\n## Hints\n\n'
+        page = f'# {identifier} — {title}\n\n<ProblemDownloads id="{identifier}" />\n\n{prompt}\n\n## Hints\n\n'
         for number, hint in enumerate(hint_list, 1):
             page += f'::: details Hint {number}\n\n{hint}\n\n:::\n\n'
         page += '## Complete solution\n\n<details class="solution"><summary>Open the complete worked solution</summary>\n\n' + style_algebra(solution) + '\n\n</details>\n\n'
