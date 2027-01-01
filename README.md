@@ -1,6 +1,7 @@
 # Calculus for electrical engineers
 
 **PDF downloads** · [Receiver review, 29 pages](docs/review-copies/3f38917/electrical-review.pdf)
+· [All 110 worksheets, questions only](docs/review-copies/a97ac88/electrical-worksheets.pdf)
 · [Full draft, 275 pages](docs/review-copies/3f38917/electrical-workbook.pdf)
 
 [Open the published practice index](https://wa200508.github.io/Calculus_Workbook/practice.html) ·
