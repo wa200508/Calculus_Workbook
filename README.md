@@ -7,6 +7,10 @@
 [Read the full book](https://wa200508.github.io/Calculus_Workbook/generated/book.html) ·
 [Print the full set](https://wa200508.github.io/Calculus_Workbook/downloads.html#print-by-problem)
 
+Use **Edition** above the problem list to switch between **Main** and
+[**For engineers**](https://wa200508.github.io/Calculus_Workbook/for-engineers/practice.html).
+The engineering draft adds 18 problems and an interactive test stand.
+
 Open any problem, such as [D4-001](https://wa200508.github.io/Calculus_Workbook/problems/d4-001.html),
 and choose **Worksheet PDF** to work by hand without seeing the answer.
 Choose **Book PDF with solution** to keep the original typeset pages.
@@ -37,7 +41,7 @@ correction, please include the problem ID, step number and edition.
 
 Local builds use Node.js 22+, Python 3.10+, pnpm 10.11.0 and
 [LaTeX with latexmk](docs/DEVELOPMENT.md#printable-problems).
-GitHub Actions installs the tools and publishes the site on pushes to main.
+GitHub Actions installs these tools and republishes both editions when either branch changes.
 
 ```sh
 python3 -m pip install -r requirements-print.txt
@@ -84,9 +88,10 @@ its layout.
 
 ## Publishing and contribution
 
-GitHub Actions checks pushes and pull requests. Successful `main` builds publish
-to GitHub Pages after its source is set to GitHub Actions. Pull requests provide a
-site artifact for review. A separate workflow produces the book and four-page reference PDFs, checks their
+GitHub Actions builds both editions when either branch changes. The main
+edition stays at the original URL and the engineering edition lives under
+`/for-engineers/`. Pull requests provide separate site artifacts for review.
+A separate workflow produces the book and four-page reference PDFs, checks their
 printable margins and reference-sheet length, and attaches both to prereleases. The
 repository name determines the Pages base path automatically.
 

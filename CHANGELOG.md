@@ -1,5 +1,13 @@
 # Development log
 
+## Interactive editions · January 2, 2027
+
+Use the edition menu to switch between [Main](https://wa200508.github.io/Calculus_Workbook/practice.html)
+and [For engineers](https://wa200508.github.io/Calculus_Workbook/for-engineers/practice.html).
+The 92 shared problems keep their IDs. The engineering draft adds 18 problems
+and an interactive test stand. Each edition has its own search index and
+print downloads. The original beta release remains unchanged.
+
 ## Unreleased · January 1, 2027
 
 - Link the practice index at the top of the README and provide two PDF downloads for every problem. The worksheet leaves space to work by hand. The original pages include the worked solution.
