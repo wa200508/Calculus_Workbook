@@ -83,11 +83,27 @@ without a personal access token or hosting secret. The repository name determine
 the base path, including account-root Pages repositories. Use `SITE_BASE=/path/`
 for another deployment path.
 
-Successful pushes to `main` build, check, and deploy. Pull requests build and check
-without production deployment. Every successful build provides a `reading-site`
-artifact. To review one, extract it and serve it with `python3 -m http.server 8080`.
-If built for `/repository-name/`, put the extracted files inside a directory named
-`repository-name`, serve its parent, and open that path in the browser.
+## Two editions on GitHub Pages
+
+The main edition lives at the Pages root. The engineering draft uses
+`for-engineers/` beneath that root. Both branches include the same
+`site.yml` workflow. A push to `for-engineers` requests a run on `main`
+using `workflow_dispatch`. Only `main` publishes to the protected Pages
+environment. To refresh both editions manually, run the site workflow on
+`main`. Pull requests build both editions for review without deploying.
+
+The workflow builds and checks each branch in a separate job with its own
+`SITE_BASE`, search index and PDFs. It publishes the two trees in one Pages
+artifact. For a local production preview, set `SITE_BASE` to
+`/Calculus_Workbook/` on main and `/Calculus_Workbook/for-engineers/` on
+the engineering branch. Serve the two outputs at those paths on one origin.
+In single-site development mode, the selector opens the other edition on
+GitHub Pages.
+
+The selector retains shared page paths. Engineering-only problems, their
+chapter pages and the test stand return to the main practice index. When
+adding edition-specific routes, update `site/.vitepress/theme/edition.js`
+and run `node --test tests/edition.test.js` on both branches.
 
 The separate `pdf.yml` workflow regenerates the manuscript, installs the TeX
 compiler, builds both PDFs, and provides a `calculus-workbook-pdf` artifact

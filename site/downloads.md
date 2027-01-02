@@ -6,6 +6,8 @@ import { withBase } from 'vitepress'
 
 ## Engineering draft
 
+- <a :href="withBase('/downloads/print/engineering-workbook.pdf')" download>Engineering workbook PDF · 274 pages</a>
+
 - [Read the complete book online](/generated/book)
 - [Read the quick reference online](/generated/quick-reference)
 

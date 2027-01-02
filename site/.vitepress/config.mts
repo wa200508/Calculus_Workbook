@@ -22,7 +22,8 @@ const chapterSidebar = (reference: boolean) => chapters
 const repo = process.env.GITHUB_REPOSITORY
 const owner = repo?.split('/')[0]
 const name = repo?.split('/')[1]
-const base = process.env.SITE_BASE ?? (name && name !== `${owner}.github.io` ? `/${name}/` : '/')
+const root = name && name !== `${owner}.github.io` ? `/${name}/` : '/'
+const base = process.env.SITE_BASE ?? (repo ? root + 'for-engineers/' : '/')
 if (!base.startsWith('/') || !base.endsWith('/')) throw new Error('SITE_BASE must start and end with /')
 
 export default defineConfig({
@@ -94,7 +95,7 @@ export default defineConfig({
       copyright: '© 2026–2027 Calculus Workbook contributors'
     },
     ...(repo ? {
-      socialLinks: [{ icon: 'github', link: `https://github.com/${repo}` }]
+      socialLinks: [{ icon: 'github', link: `https://github.com/${repo}/tree/for-engineers` }]
     } : {})
   }
 })

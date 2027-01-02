@@ -38,8 +38,9 @@ Use Node.js 22 or later, Python 3.10 or later, and pnpm 10.11.0.
 Preview the changed equations and interactions. A successful build is not a
 certificate of mathematical correctness.
 
-Pull requests are built and checked and provide a downloadable site artifact.
-Production publication occurs only from the main branch. See docs/DEVELOPMENT.md.
+Pull requests build both editions. Pushes to either `main` or `for-engineers`
+refresh the combined site through the protected `main` deployment. See
+[the deployment guide](docs/DEVELOPMENT.md#two-editions-on-github-pages).
 
 By submitting work you own and intend to contribute, you agree it can be distributed
 under CC BY-SA 4.0 for educational content and MIT for software, as specified in
